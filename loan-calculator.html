@@ -579,7 +579,7 @@
 
     $('loanResLabel').textContent = label;
     $('loanMonthly').innerHTML = Math.round(headAmount).toLocaleString('ko-KR') + '<small>원</small>';
-    $('loanSub').textContent = '총 상환액 ' + manwon(res.total) + ' · 총 이자 ' + manwon(res.totalInterest);
+    $('loanSub').textContent = '총 상환액 ' + koreanMoney(res.total) + ' · 총 이자 ' + koreanMoney(res.totalInterest);
 
     var showRange = mode === 'principal';
     $('kvLast').hidden = !showRange;
@@ -599,9 +599,9 @@
 
     var lower = loanAt(principal, Math.max(0, rate - 0.5), years, mode);
     var shorter = loanAt(principal, rate, Math.max(1, years - 5), mode);
-    $('loanLower').textContent = '이자 ' + manwon(res.totalInterest - lower.totalInterest) + ' 절약';
+    $('loanLower').textContent = '이자 ' + koreanMoney(res.totalInterest - lower.totalInterest) + ' 절약';
     $('loanShorter').textContent = years > 5
-      ? '이자 ' + manwon(res.totalInterest - shorter.totalInterest) + ' 절약'
+      ? '이자 ' + koreanMoney(res.totalInterest - shorter.totalInterest) + ' 절약'
       : '5년 미만은 계산하지 않습니다';
 
     $('loanBasis').textContent = (mode === 'equal' ? '원리금균등' : mode === 'principal' ? '원금균등' : '만기일시')
