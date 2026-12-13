@@ -600,6 +600,21 @@ details.qa .a p + p { margin-top: 8px; }
   .section { padding: 34px 0; }
 }
 
+/* 좁은 화면에서는 내비게이션을 헤더 아래 줄로 내려 항목이 잘리지 않게 한다 */
+@media (max-width: 720px) {
+  .header-inner {
+    flex-wrap: wrap; padding-top: 9px; padding-bottom: 6px; row-gap: 4px;
+    min-height: 0;
+  }
+  .brand { order: 1; }
+  .theme-toggle { order: 2; margin-left: auto; }
+  .nav {
+    order: 3; flex-basis: 100%; margin-left: -9px;
+    padding-bottom: 2px; border-top: 1px solid var(--border); padding-top: 6px;
+  }
+  .nav a { font-size: 13.5px; padding: 7px 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
