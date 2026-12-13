@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인테리어·주택 대출 이자 &amp; 중개수수료 계산기 | 인테리어 계산소</title>
+<meta name="description" content="대출 금액·금리·기간을 넣으면 원리금균등·원금균등·만기일시별 월 상환액과 총 이자를 계산합니다. 매매·전세·월세 중개보수 상한요율과 한도액도 바로 확인하세요.">
+<meta name="keywords" content="대출 이자 계산기, 원리금균등, 원금균등, 중개수수료 계산기, 복비 계산, 중개보수 상한요율, 인테리어 대출">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/loan-calculator.html">
+<meta name="theme-color" content="#0e7c6b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인테리어 계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="인테리어·주택 대출 이자 &amp; 중개수수료 계산기">
+<meta property="og:description" content="월 상환액과 총 이자를 상환 방식별로 비교하고, 매매·전세·월세 중개보수 상한을 확인하세요.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/loan-calculator.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대출 이자 &amp; 중개수수료 계산기">
+<meta name="twitter:description" content="월 상환액과 총 이자를 상환 방식별로 비교하고, 중개보수 상한을 확인하세요.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "인테리어·주택 대출 이자 및 중개수수료 계산기",
+  "url": "https://woomin199-ctrl.github.io/loan-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "대출 금액·금리·기간을 입력하면 상환 방식별 월 상환액과 총 이자를 계산하고, 부동산 거래의 중개보수 상한요율과 한도액을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "인테리어 계산소", "url": "https://woomin199-ctrl.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "3억 원을 연 4.5%로 10년 빌리면 월 이자는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원리금균등상환 기준 월 약 311만원, 총 이자 약 7,310만원입니다. 원금균등상환은 첫 달 363만원에서 마지막 달 251만원으로 줄어들며 총 이자는 약 6,806만원, 만기일시상환은 매달 이자 112만 5천원만 내고 총 이자가 약 1억 3,500만원입니다." } },
+    { "@type": "Question", "name": "중개수수료 상한은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "거래금액에 상한요율을 곱하고, 구간별 한도액이 있으면 한도까지만 받을 수 있습니다. 예를 들어 5억 원 매매는 0.4%인 200만원, 3억 원 전세는 0.3%인 90만원입니다. 부가세는 별도입니다." } },
+    { "@type": "Question", "name": "월세 계약의 중개수수료는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "거래금액을 보증금 + (월세 × 100)으로 환산해 계산합니다. 이 금액이 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다. 예를 들어 보증금 500만원, 월세 40만원이면 5,000만원 미만이라 3,300만원으로 계산해 0.5%, 16만 5천원이 상한입니다." } },
+    { "@type": "Question", "name": "중개수수료를 상한보다 많이 냈는데 돌려받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상한요율을 넘겨 받은 중개보수는 공인중개사법 위반이므로 초과분 반환을 요구할 수 있습니다. 계약서와 현금영수증·세금계산서를 근거로 중개사무소에 요청하고, 해결되지 않으면 해당 지자체 부동산 중개 담당 부서에 신고할 수 있습니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="인테리어 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="tile-calculator.html">타일 자재비</a>
+      <a href="flooring-calculator.html">도배·장판</a>
+      <a href="loan-calculator.html" aria-current="page">대출·중개보수</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span aria-hidden="true">/</span><span>대출 이자 &amp; 중개수수료 계산기</span>
+    </nav>
+    <h1>대출 이자 &amp; 중개수수료 계산기</h1>
+    <p class="lead">
+      인테리어 자금을 빌릴 때 실제로 얼마를 갚게 되는지, 집을 사고팔 때 중개보수가 얼마인지.
+      두 가지를 한 페이지에서 계산합니다.
+    </p>
+
+    <div class="tabs-bar">
+      <div class="segmented" role="tablist" aria-label="계산기 선택">
+        <button type="button" role="tab" id="tabLoan" aria-controls="panelLoan" aria-selected="true">대출 이자</button>
+        <button type="button" role="tab" id="tabFee" aria-controls="panelFee" aria-selected="false">중개수수료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 대출 이자 ========== -->
+  <div class="wrap" id="panelLoan">
+    <div class="calc-layout">
+
+      <div class="calc-col">
+        <section class="panel" aria-labelledby="l1">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <h2 id="l1">대출 조건</h2>
+          </div>
+
+          <div class="field">
+            <label for="loanAmount">대출 금액</label>
+            <div class="input-group">
+              <input type="number" id="loanAmount" value="30000" step="100" min="100" max="2000000" inputmode="numeric">
+              <span class="unit">만원</span>
+            </div>
+            <span class="field-sub" id="loanAmountHint"></span>
+          </div>
+
+          <div class="field">
+            <label for="loanRate">연 이자율</label>
+            <div class="input-group">
+              <input type="number" id="loanRate" value="4.5" step="0.01" min="0" max="30" inputmode="decimal">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loanTerm">대출 기간</label>
+            <div class="input-group">
+              <input type="number" id="loanTerm" value="10" step="1" min="1" max="50" inputmode="numeric">
+              <span class="unit">년</span>
+            </div>
+            <div class="chips" role="group" aria-label="기간 빠른 선택">
+              <button class="chip" type="button" data-term="5">5년</button>
+              <button class="chip" type="button" data-term="10" aria-pressed="true">10년</button>
+              <button class="chip" type="button" data-term="20">20년</button>
+              <button class="chip" type="button" data-term="30">30년</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="repayType">상환 방식</label>
+            <select id="repayType">
+              <option value="equal" selected>원리금균등 — 매달 같은 금액 (가장 일반적)</option>
+              <option value="principal">원금균등 — 원금을 똑같이 나눠 갚음, 초반 부담 큼</option>
+              <option value="bullet">만기일시 — 이자만 내다가 만기에 원금 상환</option>
+            </select>
+            <span class="field-sub">은행에서 실제로 쓰는 계산식 그대로입니다. 거치기간은 반영하지 않습니다.</span>
+          </div>
+        </section>
+
+        <div class="note-box mt-16">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
+          <p>실제 대출에는 인지세, 근저당 설정비, 중도상환수수료가 붙습니다. 계산 결과는 <b>원리금만</b> 반영한 값입니다.</p>
+        </div>
+      </div>
+
+      <div class="result-col">
+        <section class="result-card" aria-labelledby="loanResLabel" aria-live="polite">
+          <div class="result-top">
+            <p class="label" id="loanResLabel">월 상환액</p>
+            <p class="amount" id="loanMonthly">0<small>원</small></p>
+            <p class="sub" id="loanSub">총 상환액 0원 · 총 이자 0원</p>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span class="k">대출 원금</span><span class="v" id="loanPrincipal">0원</span></div>
+            <div class="kv" id="kvFirst" hidden><span class="k">첫 달 납입액</span><span class="v" id="loanFirst">0원</span></div>
+            <div class="kv" id="kvLast" hidden><span class="k">마지막 달 납입액</span><span class="v" id="loanLast">0원</span></div>
+            <div class="kv"><span class="k">총 이자</span><span class="v" id="loanInterest">0원</span></div>
+            <div class="kv strong"><span class="k">총 상환액</span><span class="v" id="loanTotal">0원</span></div>
+
+            <div class="bar" aria-hidden="true">
+              <span class="seg-p" id="barPrincipal" style="width:70%"></span>
+              <span class="seg-i" id="barInterest" style="width:30%"></span>
+            </div>
+            <div class="bar-legend">
+              <span><i style="background:var(--brand)"></i>원금 <b id="legendPrincipal">0%</b></span>
+              <span><i style="background:#e0a33a"></i>이자 <b id="legendInterest">0%</b></span>
+            </div>
+
+            <table class="mini-table mt-16" aria-label="금리 변화에 따른 비교">
+              <tbody>
+                <tr><td>금리 0.5%p 낮추면</td><td id="loanLower">-</td></tr>
+                <tr><td>기간 5년 줄이면</td><td id="loanShorter">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-note">
+            <p id="loanBasis">원리금균등 · 10년 · 연 4.5% 기준</p>
+          </div>
+        </section>
+
+        <div class="ad-slot-wrap">
+          <!-- 애드센스 광고 영역입니다. 승인 후 주석을 풀고 ca-pub-… / data-ad-slot 값을 채우세요.
+          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+          <div class="ad-slot">
+            <span class="ad-label">ADVERTISEMENT</span>
+            <p>광고 영역</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== 중개수수료 ========== -->
+  <div class="wrap hidden" id="panelFee">
+    <div class="calc-layout">
+
+      <div class="calc-col">
+        <section class="panel" aria-labelledby="b1">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <h2 id="b1">거래 조건</h2>
+            <span class="hint">공인중개사법 상한요율 기준</span>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="dealLabel">거래 종류</span>
+            <div class="segmented" role="tablist" aria-labelledby="dealLabel">
+              <button type="button" role="tab" data-deal="sale" aria-selected="true">매매·교환</button>
+              <button type="button" role="tab" data-deal="lease" aria-selected="false">전세·월세</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="propertyType">중개 대상</label>
+            <select id="propertyType">
+              <option value="house" selected>주택 (아파트·빌라·단독·다세대)</option>
+              <option value="officetel">주거용 오피스텔 (전용 85㎡ 이하)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dealAmount" id="dealAmountLabel">매매가</label>
+            <div class="input-group">
+              <input type="number" id="dealAmount" value="50000" step="100" min="100" max="5000000" inputmode="numeric">
+              <span class="unit">만원</span>
+            </div>
+            <span class="field-sub" id="dealAmountHint"></span>
+          </div>
+
+          <div class="field hidden" id="rentField">
+            <label for="rentAmount">월세</label>
+            <div class="input-group">
+              <input type="number" id="rentAmount" value="0" step="5" min="0" max="10000" inputmode="numeric">
+              <span class="unit">만원</span>
+            </div>
+            <span class="field-sub">월세가 있으면 거래금액을 보증금 + (월세 × 100)으로 환산합니다.</span>
+          </div>
+
+          <div class="note-box">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
+            <p>아래 금액은 법이 정한 <b>상한</b>입니다. 실제로는 이 범위 안에서 중개사와 협의해 정합니다. 시·도 조례에 따라 세부 요율이 다를 수 있습니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col">
+        <section class="result-card" aria-labelledby="feeResLabel" aria-live="polite">
+          <div class="result-top">
+            <p class="label" id="feeResLabel">중개보수 상한 (한쪽 기준)</p>
+            <p class="amount" id="feeMax">0<small>원</small></p>
+            <p class="sub" id="feeSub">거래금액 0원 · 상한요율 0%</p>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span class="k">거래금액</span><span class="v" id="feeDeal">0원</span></div>
+            <div class="kv"><span class="k">적용 상한요율</span><span class="v" id="feeRate">0%</span></div>
+            <div class="kv"><span class="k">한도액</span><span class="v" id="feeCap">없음</span></div>
+            <div class="kv"><span class="k">부가세 포함 (일반과세자)</span><span class="v" id="feeVat">0원</span></div>
+            <div class="kv strong"><span class="k">매도·임대인 / 매수·임차인 각각</span><span class="v" id="feePerSide">0원</span></div>
+            <table class="mini-table mt-16" aria-label="참고 금액">
+              <tbody>
+                <tr><td>상한의 80%로 협의하면</td><td id="feeEight">-</td></tr>
+                <tr><td>부가세 포함 합계 (양쪽)</td><td id="feeBoth">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-note">
+            <p id="feeBasis">주택 매매 · 상한요율 기준 (부가세 별도)</p>
+          </div>
+        </section>
+
+        <div class="ad-slot-wrap">
+          <!-- 애드센스 광고 영역입니다. 승인 후 주석을 풀고 ca-pub-… / data-ad-slot 값을 채우세요.
+          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+          <div class="ad-slot">
+            <span class="ad-label">ADVERTISEMENT</span>
+            <p>광고 영역</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section guide">
+    <div class="wrap">
+      <div class="guide-grid">
+        <article class="prose">
+
+          <h2 id="repay">상환 방식 3가지, 총액이 이렇게 달라집니다</h2>
+          <p>
+            같은 금액, 같은 금리, 같은 기간이라도 <strong>갚는 방식</strong>에 따라 총 이자가 달라집니다.
+            은행 창구에서 "원리금균등으로 할까요?"라고 물을 때 이 차이를 모르면 손해를 봅니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>3억 원 · 연 4.5% · 10년 기준 예시</caption>
+              <thead><tr><th>구분</th><th class="num">월 납입액</th><th class="num">총 이자</th><th>특징</th></tr></thead>
+              <tbody>
+                <tr><td>원리금균등</td><td class="num">약 311만원</td><td class="num">약 7,310만원</td><td>매달 같은 금액, 가장 일반적</td></tr>
+                <tr><td>원금균등</td><td class="num">363만원 → 251만원</td><td class="num">약 6,806만원</td><td>초반 부담 크고 갈수록 줄어듦, 이자 가장 적음</td></tr>
+                <tr><td>만기일시</td><td class="num">112만 5천원</td><td class="num">약 1억 3,500만원</td><td>매달 이자만, 만기에 3억 원 일시 상환</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            원리금균등과 원금균등의 총 이자 차이는 약 500만원입니다. 원금균등은 빌린 돈을 매달 똑같이 나눠 갚기 때문에
+            이자가 붙는 원금이 빨리 줄어들고, 그만큼 이자가 적습니다. 대신 첫 달 납입액이 커서
+            초반 현금 흐름이 빡빡합니다.
+          </p>
+          <p>
+            만기일시는 월 부담이 가장 적지만, 만기에 원금을 한꺼번에 갚아야 합니다.
+            인테리어 자금처럼 <strong>1~2년 안에 정산될 돈</strong>에는 맞지만, 주택담보대출에 쓰면
+            만기 연장을 반복하면서 이자만 계속 내는 구조가 됩니다.
+          </p>
+
+          <h2 id="reduce">이자를 줄이는 현실적인 방법</h2>
+          <ul>
+            <li><strong>기간을 줄입니다.</strong> 3억 원을 연 4.5%로 빌릴 때 기간을 10년에서 7년으로 줄이면 총 이자는 약 2,280만원 줄지만, 월 납입액은 약 106만원 늘어납니다. 늘어난 금액을 감당할 수 있는지가 기준입니다.</li>
+            <li><strong>중도상환을 활용합니다.</strong> 중도상환수수료는 보통 3년간 0.7~1.4%이고, 3년이 지나면 면제됩니다. 수수료를 내고 갚는 게 이자보다 유리한 경우가 많습니다.</li>
+            <li><strong>금리인하요구권을 씁니다.</strong> 승진, 연봉 상승, 재직 기간 증가, 신용등급 상승이 있으면 은행에 요구할 수 있습니다. 연 1회 이상 신청 가능하고, 거절돼도 비용이 없습니다.</li>
+            <li><strong>거치기간을 피합니다.</strong> 거치기간에는 이자만 내서 원금이 줄지 않습니다. 1년 거치를 두면 총 이자가 수백만원 늘어납니다.</li>
+            <li><strong>대환을 검토합니다.</strong> 다른 금융기관의 금리가 1%p 이상 낮다면, 중도상환수수료와 인지세·설정비를 계산해도 이득인 경우가 있습니다.</li>
+          </ul>
+
+          <h2 id="interior-loan">인테리어 자금, 어떤 대출이 유리한가</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>인테리어 자금 조달 방법 비교 (2026년 초 기준 대략적 범위)</caption>
+              <thead><tr><th>방법</th><th class="num">금리</th><th class="num">한도</th><th>유의점</th></tr></thead>
+              <tbody>
+                <tr><td>신용대출</td><td class="num">4~7%</td><td class="num">연봉의 1~1.5배</td><td>한도가 작고 금리가 높음, DSR 영향 큼</td></tr>
+                <tr><td>주택담보대출 (추가 담보)</td><td class="num">3~5%</td><td class="num">주택 담보 여력</td><td>기존 대출이 있으면 한도가 줄어듦, 설정비 발생</td></tr>
+                <tr><td>전세자금대출</td><td class="num">2~4%</td><td class="num">보증금의 80%</td><td>인테리어 목적 사용 불가</td></tr>
+                <tr><td>카드론·리볼빙</td><td class="num">10~20%</td><td class="num">수백만원</td><td>단기 급전 외에는 권하지 않음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            인테리어 업체가 제휴 금융사를 연결해 주는 경우가 있습니다. 편리하지만 금리가 일반 대출보다 높은 경우가 많으니,
+            <strong>총 상환액</strong>을 기준으로 다른 대출과 비교해 보세요. 업체가 "공사비 할인"을 조건으로 제휴 대출을 권하면,
+            할인액과 이자 차액을 함께 계산해야 실제 이득을 알 수 있습니다.
+          </p>
+
+          <h2 id="fee-rate">중개보수는 어떻게 정해지나</h2>
+          <p>
+            부동산 중개보수는 협의로 정하는 것이 원칙이지만, <strong>공인중개사법 시행규칙이 정한 상한</strong>을 넘을 수 없습니다.
+            상한은 거래금액 구간별로 요율이 정해져 있고, 일부 구간에는 한도액이 붙습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>주택 중개보수 상한요율 (2021. 10. 19. 개편, 시·도 조례 기준)</caption>
+              <thead><tr><th>거래금액</th><th class="num">매매·교환</th><th class="num">임대차</th></tr></thead>
+              <tbody>
+                <tr><td>5천만원 미만</td><td class="num">0.6% (한도 25만)</td><td class="num">0.5% (한도 20만)</td></tr>
+                <tr><td>5천만원 ~ 1억원 미만</td><td class="num">0.5% (한도 80만)</td><td class="num">0.4% (한도 30만)</td></tr>
+                <tr><td>1억원 ~ 2억원 미만</td><td class="num">0.5% (한도 80만)</td><td class="num">0.3%</td></tr>
+                <tr><td>2억원 ~ 6억원 미만</td><td class="num">0.4%</td><td class="num">0.3%</td></tr>
+                <tr><td>6억원 ~ 9억원 미만</td><td class="num">0.4%</td><td class="num">0.4%</td></tr>
+                <tr><td>9억원 ~ 12억원 미만</td><td class="num">0.5%</td><td class="num">0.4%</td></tr>
+                <tr><td>12억원 ~ 15억원 미만</td><td class="num">0.6%</td><td class="num">0.5%</td></tr>
+                <tr><td>15억원 이상</td><td class="num">0.7%</td><td class="num">0.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            요율은 상한이므로 반드시 그만큼 내야 하는 것은 아닙니다. 실제로는 상한의 70~80% 수준에서 협의되는 경우가 흔합니다.
+            다만 중개보수는 매도인과 매수인이 <strong>각각</strong> 부담하는 구조이고, 부가세는 별도입니다.
+          </p>
+
+          <h2 id="fee-example">중개보수 계산 예시</h2>
+          <ul>
+            <li><strong>매매 5억원</strong> — 2억~9억 구간 0.4% 적용, 상한 200만원. 부가세 포함 220만원.</li>
+            <li><strong>전세 3억원</strong> — 1억~6억 구간 0.3% 적용, 상한 90만원. 한도액이 없어 그대로 적용.</li>
+            <li><strong>보증금 1,000만원 / 월세 50만원</strong> — 1,000 + (50 × 100) = 6,000만원. 5천만~1억 구간 0.4%, 한도 30만원. 계산값 24만원이 한도보다 작으므로 <strong>24만원</strong>.</li>
+            <li><strong>보증금 500만원 / 월세 40만원</strong> — 500 + (40 × 100) = 4,500만원으로 5천만원 미만이라 다시 계산: 500 + (40 × 70) = 3,300만원. 0.5% = <strong>16만 5천원</strong>.</li>
+          </ul>
+          <p>
+            구간 경계에서는 금액이 조금만 넘어도 요율이 계단처럼 올라갑니다. 매매 8억 9,900만원은 0.4%로 359만 6천원이지만,
+            9억원이 되면 0.5%가 적용돼 450만원입니다. 100만원 차이로 중개보수가 90만원 늘어나는 셈이라,
+            경계 근처 거래라면 요율을 미리 확인하는 편이 좋습니다.
+          </p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq">
+            <details class="qa">
+              <summary>중개보수에 부가세가 붙는 게 맞나요?</summary>
+              <div class="a"><p>
+                중개사무소가 일반과세자라면 중개보수의 10%를 부가세로 별도 청구할 수 있습니다.
+                간이과세자라면 부가세가 붙지 않거나 금액이 다릅니다. 계약 전에 사무소의 과세 유형을 확인하고,
+                현금영수증이나 세금계산서를 받아 두세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>전세를 월세로 바꾸면 중개보수가 달라지나요?</summary>
+              <div class="a"><p>
+                네. 월세 계약은 보증금 + (월세 × 100)으로 환산한 금액에 요율을 적용합니다.
+                보증금이 낮아도 월세가 높으면 거래금액이 커져 중개보수가 올라갈 수 있습니다.
+                계산기에서 '전세·월세'를 선택하고 월세를 입력하면 자동으로 환산됩니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>오피스텔은 요율이 다른가요?</summary>
+              <div class="a"><p>
+                전용면적 85㎡ 이하이면서 전용 입식 부엌, 전용 수세식 화장실, 목욕시설을 갖춘 주거용 오피스텔은
+                매매 0.5%, 임대차 0.4%가 상한입니다. 이 요건을 갖추지 못하면 주택 외로 분류돼 0.9% 이내에서 협의합니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>원리금균등과 원금균등, 결국 어느 쪽이 유리한가요?</summary>
+              <div class="a"><p>
+                총 이자만 보면 원금균등이 유리합니다. 다만 초반 납입액이 커서 여유 자금이 줄고,
+                그 돈을 다른 곳에 쓸 기회비용이 생깁니다. 초반 현금 흐름이 빠듯하면 원리금균등으로 시작해
+                여유가 생길 때 중도상환하는 방식이 현실적입니다.
+              </p></div>
+            </details>
+          </div>
+
+          <hr>
+          <p class="small">
+            대출 계산은 원리금 상환만 반영하며, 인지세·설정비·중도상환수수료·보증료는 포함하지 않습니다.
+            중개보수 요율은 공인중개사법 시행규칙과 시·도 조례를 기준으로 하며, 실제 금액은 협의로 정해집니다.
+          </p>
+
+        </article>
+
+        <aside class="toc" aria-label="목차">
+          <h3>이 페이지 목차</h3>
+          <ol>
+            <li><a href="#repay">상환 방식 3가지</a></li>
+            <li><a href="#reduce">이자 줄이는 방법</a></li>
+            <li><a href="#interior-loan">인테리어 자금 대출</a></li>
+            <li><a href="#fee-rate">중개보수 요율표</a></li>
+            <li><a href="#fee-example">계산 예시</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap ad-slot-wrap">
+    <!-- 애드센스 광고 영역입니다. 승인 후 주석을 풀고 ca-pub-… / data-ad-slot 값을 채우세요.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-slot">
+      <span class="ad-label">ADVERTISEMENT</span>
+      <p>광고 영역</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+      </a>
+      <p>인테리어 자재비와 평수, 대출·중개보수를 계산하는 무료 도구 모음입니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
+          <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
+          <li><a href="loan-calculator.html">대출 이자</a></li>
+          <li><a href="loan-calculator.html#fee">중개수수료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li><a href="mailto:woomin199@gmail.com">woomin199@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 인테리어 계산소. 모든 계산 결과는 참고용 추정치입니다.</p>
+    <p>표시된 금액은 실제 견적·계약 조건과 다를 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js" defer></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function manwon(n) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만원'; }
+  function koreanMoney(n) {
+    var eok = Math.floor(n / 100000000);
+    var man = Math.round((n % 100000000) / 10000);
+    var out = '';
+    if (eok > 0) out += eok.toLocaleString('ko-KR') + '억 ';
+    if (man > 0) out += man.toLocaleString('ko-KR') + '만';
+    if (!out) out = '0';
+    return out.trim() + ' 원';
+  }
+
+  /* ---------- 대출 이자 ---------- */
+  function loanAt(principal, annualRatePct, years, mode) {
+    var n = Math.max(1, Math.round(years * 12));
+    var r = (annualRatePct / 100) / 12;
+    var first = 0, last = 0, totalInterest = 0, monthlySame = 0;
+
+    if (mode === 'equal') {
+      monthlySame = r === 0 ? principal / n : principal * r / (1 - Math.pow(1 + r, -n));
+      first = last = monthlySame;
+      totalInterest = monthlySame * n - principal;
+    } else if (mode === 'principal') {
+      var pPart = principal / n;
+      first = pPart + principal * r;
+      last = pPart + pPart * r;
+      totalInterest = r * principal * (n + 1) / 2;
+    } else {
+      monthlySame = principal * r;
+      first = last = monthlySame;
+      totalInterest = principal * r * n;
+    }
+    return {
+      first: first, last: last, monthlySame: monthlySame,
+      totalInterest: totalInterest, total: principal + totalInterest
+    };
+  }
+
+  function calcLoan() {
+    var principal = Math.max(0, num($('loanAmount').value, 30000) * 10000);
+    var rate = Math.max(0, Math.min(30, num($('loanRate').value, 4.5)));
+    var years = Math.max(1, Math.min(50, num($('loanTerm').value, 10)));
+    var mode = $('repayType').value;
+
+    var res = loanAt(principal, rate, years, mode);
+
+    $('loanAmountHint').textContent = '약 ' + koreanMoney(principal) + ' (1억 = 10,000만원)';
+    $('loanPrincipal').textContent = won(principal);
+
+    var label, headAmount;
+    if (mode === 'equal') { label = '월 상환액 (매달 동일)'; headAmount = res.monthlySame; }
+    else if (mode === 'principal') { label = '첫 달 납입액'; headAmount = res.first; }
+    else { label = '월 이자 (만기 원금 별도)'; headAmount = res.first; }
+
+    $('loanResLabel').textContent = label;
+    $('loanMonthly').innerHTML = Math.round(headAmount).toLocaleString('ko-KR') + '<small>원</small>';
+    $('loanSub').textContent = '총 상환액 ' + manwon(res.total) + ' · 총 이자 ' + manwon(res.totalInterest);
+
+    var showFirst = mode === 'principal';
+    $('kvFirst').hidden = !showFirst;
+    $('kvLast').hidden = !showFirst;
+    if (showFirst) {
+      $('loanFirst').textContent = won(res.first);
+      $('loanLast').textContent = won(res.last);
+    }
+
+    $('loanInterest').textContent = won(res.totalInterest);
+    $('loanTotal').textContent = won(res.total);
+
+    var pPct = res.total > 0 ? principal / res.total * 100 : 100;
+    var iPct = 100 - pPct;
+    $('barPrincipal').style.width = pPct.toFixed(1) + '%';
+    $('barInterest').style.width = iPct.toFixed(1) + '%';
+    $('legendPrincipal').textContent = pPct.toFixed(1) + '%';
+    $('legendInterest').textContent = iPct.toFixed(1) + '%';
+
+    var lower = loanAt(principal, Math.max(0, rate - 0.5), years, mode);
+    var shorter = loanAt(principal, rate, Math.max(1, years - 5), mode);
+    $('loanLower').textContent = '이자 ' + manwon(res.totalInterest - lower.totalInterest) + ' 절약';
+    $('loanShorter').textContent = years > 5
+      ? '이자 ' + manwon(res.totalInterest - shorter.totalInterest) + ' 절약'
+      : '5년 미만은 계산하지 않습니다';
+
+    $('loanBasis').textContent = (mode === 'equal' ? '원리금균등' : mode === 'principal' ? '원금균등' : '만기일시')
+      + ' · ' + years + '년 · 연 ' + rate + '% 기준';
+  }
+
+  ['loanAmount', 'loanRate', 'loanTerm', 'repayType'].forEach(function (id) {
+    $(id).addEventListener('input', calcLoan);
+    $(id).addEventListener('change', calcLoan);
+  });
+
+  var termChips = document.querySelectorAll('.chip[data-term]');
+  termChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      $('loanTerm').value = chip.getAttribute('data-term');
+      termChips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      calcLoan();
+    });
+  });
+
+  /* ---------- 중개수수료 ---------- */
+  var SALE_TABLE = [
+    { upTo: 5000, rate: 0.006, cap: 250000 },
+    { upTo: 20000, rate: 0.005, cap: 800000 },
+    { upTo: 90000, rate: 0.004, cap: 0 },
+    { upTo: 120000, rate: 0.005, cap: 0 },
+    { upTo: 150000, rate: 0.006, cap: 0 },
+    { upTo: Infinity, rate: 0.007, cap: 0 }
+  ];
+  var LEASE_TABLE = [
+    { upTo: 5000, rate: 0.005, cap: 200000 },
+    { upTo: 10000, rate: 0.004, cap: 300000 },
+    { upTo: 60000, rate: 0.003, cap: 0 },
+    { upTo: 120000, rate: 0.004, cap: 0 },
+    { upTo: 150000, rate: 0.005, cap: 0 },
+    { upTo: Infinity, rate: 0.006, cap: 0 }
+  ];
+
+  var deal = 'sale';
+
+  function feeCalc() {
+    var propertyType = $('propertyType').value;
+    var amountMan = Math.max(0, num($('dealAmount').value, 50000));
+    var rentMan = deal === 'lease' ? Math.max(0, num($('rentAmount').value, 0)) : 0;
+    var dealMan = amountMan;
+
+    if (deal === 'lease' && rentMan > 0) {
+      dealMan = amountMan + rentMan * 100;
+      if (dealMan < 5000) dealMan = amountMan + rentMan * 70;
+    }
+
+    var rate = 0, cap = 0, bracketNote = '';
+    if (propertyType === 'officetel') {
+      rate = deal === 'sale' ? 0.005 : 0.004;
+      cap = 0;
+      bracketNote = '주거용 오피스텔';
+    } else {
+      var table = deal === 'sale' ? SALE_TABLE : LEASE_TABLE;
+      for (var i = 0; i < table.length; i++) {
+        if (dealMan < table[i].upTo) { rate = table[i].rate; cap = table[i].cap; break; }
+      }
+      bracketNote = '주택 ' + (deal === 'sale' ? '매매' : '임대차');
+    }
+
+    var raw = Math.floor(dealMan * 10000 * rate);
+    var capped = cap > 0 && raw > cap;
+    var fee = capped ? cap : raw;
+
+    $('feeMax').innerHTML = Math.round(fee).toLocaleString('ko-KR') + '<small>원</small>';
+    $('feeSub').textContent = '거래금액 ' + manwon(dealMan * 10000) + ' · 상한요율 ' + (rate * 100).toFixed(1) + '%';
+    $('feeDeal').textContent = koreanMoney(dealMan * 10000);
+    $('feeRate').textContent = (rate * 100).toFixed(1) + '%';
+    $('feeCap').textContent = capped
+      ? won(cap) + ' (한도 적용)'
+      : (cap > 0 ? won(cap) + ' 이내' : '없음');
+    $('feeVat').textContent = won(fee * 1.1);
+    $('feePerSide').textContent = won(fee);
+    $('feeEight').textContent = won(fee * 0.8);
+    $('feeBoth').textContent = won(fee * 1.1 * 2);
+
+    $('feeResLabel').textContent = '중개보수 상한 (한쪽 기준)';
+    $('feeBasis').textContent = bracketNote + ' · ' + (deal === 'sale' ? '매매' : '임대차')
+      + ' 상한요율 기준 (부가세 별도)';
+
+    $('dealAmountHint').textContent = '약 ' + koreanMoney(amountMan * 10000)
+      + (deal === 'lease' && rentMan > 0 ? ' · 월세 포함 환산 ' + koreanMoney(dealMan * 10000) : '');
+    $('dealAmountLabel').textContent = deal === 'sale' ? '매매가' : '보증금';
+  }
+
+  ['dealAmount', 'rentAmount', 'propertyType'].forEach(function (id) {
+    $(id).addEventListener('input', feeCalc);
+    $(id).addEventListener('change', feeCalc);
+  });
+
+  var dealBtns = document.querySelectorAll('[data-deal]');
+  dealBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      deal = btn.getAttribute('data-deal');
+      dealBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      btn.setAttribute('aria-selected', 'true');
+      $('rentField').classList.toggle('hidden', deal !== 'lease');
+      feeCalc();
+    });
+  });
+
+  /* ---------- 탭 ---------- */
+  function showTab(name, push) {
+    var isLoan = name === 'loan';
+    $('panelLoan').classList.toggle('hidden', !isLoan);
+    $('panelFee').classList.toggle('hidden', isLoan);
+    $('tabLoan').setAttribute('aria-selected', isLoan ? 'true' : 'false');
+    $('tabFee').setAttribute('aria-selected', isLoan ? 'false' : 'true');
+    if (push && history.replaceState) {
+      history.replaceState(null, '', isLoan ? location.pathname : '#fee');
+    }
+  }
+  $('tabLoan').addEventListener('click', function () { showTab('loan', true); });
+  $('tabFee').addEventListener('click', function () { showTab('fee', true); });
+
+  calcLoan();
+  feeCalc();
+
+  if (location.hash === '#fee') showTab('fee', false);
+})();
+</script>
+</body>
+</html>

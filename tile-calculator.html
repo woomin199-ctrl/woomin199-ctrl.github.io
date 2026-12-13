@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>욕실·타일 자재비 계산기 — 박스 수량·부자재·시공비 | 인테리어 계산소</title>
+<meta name="description" content="욕실 평수와 타일 규격(300×600, 600×600, 300×300)을 넣으면 필요 박스 수량, 부자재, 순수 자재비와 예상 시공비가 바로 계산됩니다. 로스율 10~15% 반영.">
+<meta name="keywords" content="타일 계산기, 욕실 타일 수량, 타일 박스 계산, 타일 자재비, 300x600 타일, 타일 로스율">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/tile-calculator.html">
+<meta name="theme-color" content="#0e7c6b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인테리어 계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="욕실·타일 자재비 계산기 — 박스 수량·부자재·시공비">
+<meta property="og:description" content="평수와 타일 규격만 넣으면 박스 수량과 자재비가 바로 나옵니다. 로스율 10~15% 자동 반영.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/tile-calculator.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="욕실·타일 자재비 계산기">
+<meta name="twitter:description" content="평수와 타일 규격만 넣으면 박스 수량과 자재비가 바로 나옵니다.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "욕실·타일 자재비 계산기",
+  "url": "https://woomin199-ctrl.github.io/tile-calculator.html",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "욕실 평수, 타일 규격, 자재 등급, 로스율을 입력하면 필요 타일 박스 수량과 부자재, 예상 자재비·시공비를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "인테리어 계산소", "url": "https://woomin199-ctrl.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "1.5평 욕실에 타일은 몇 박스 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "300×600 타일 기준으로 1.5평 욕실의 벽과 바닥을 모두 시공하면 약 17~18박스(1박스 1.44㎡)입니다. 벽 면적은 천장 높이 2.2m 기준으로 계산하며, 문과 창문 자리는 약 1.8㎡를 빼고 계산합니다." } },
+    { "@type": "Question", "name": "로스율은 10%와 15% 중 무엇을 골라야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "300각 규격으로 코너가 4개인 일반 욕실이면 10%면 충분합니다. 600×600 대형 타일이거나 배관·문턱 등 잘라 내는 부분이 많고, 타일을 대각선(헤링본·사선)으로 깔면 15~20%를 잡습니다." } },
+    { "@type": "Question", "name": "타일 자재비에 시공비는 포함되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "계산기에서 '순수 자재비 합계'는 타일 박스와 부자재만 더한 금액입니다. 아래 '예상 총액'은 여기에 평당 시공 인건비를 더한 값이며, 철거·폐기물 처리·방수 공사는 포함되지 않습니다." } },
+    { "@type": "Question", "name": "같은 타일을 나중에 추가로 살 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "타일은 생산 로트(색 번호)가 바뀌면 미세하게 색이 다릅니다. 시공 후 파손에 대비해 1~2박스를 남겨 두는 것이 좋고, 여유분은 로스율 안에 포함해 주문하는 편이 안전합니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="인테리어 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="tile-calculator.html" aria-current="page">타일 자재비</a>
+      <a href="flooring-calculator.html">도배·장판</a>
+      <a href="loan-calculator.html">대출·중개보수</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span aria-hidden="true">/</span><span>욕실·타일 자재비 계산기</span>
+    </nav>
+    <h1>욕실·타일 자재비 계산기</h1>
+    <p class="lead">
+      평수와 타일 규격만 넣으면 필요 박스 수량과 부자재, 예상 자재비가 바로 나옵니다.
+      벽과 바닥을 따로 계산하고, 파손·절단 여유분(로스율)까지 반영합니다.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+
+      <div class="calc-col">
+        <section class="panel" aria-labelledby="s1">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <h2 id="s1">공간 크기</h2>
+            <span class="hint">1평 = 3.3058㎡</span>
+          </div>
+
+          <div class="field">
+            <label for="pyeong">욕실 바닥 평수</label>
+            <div class="input-group">
+              <input type="number" id="pyeong" value="1.5" step="0.1" min="0.5" max="60" inputmode="decimal">
+              <span class="unit">평</span>
+            </div>
+            <div class="chips" role="group" aria-label="평수 빠른 선택">
+              <button class="chip" type="button" data-pyeong="1.2">원룸 욕실 1.2평</button>
+              <button class="chip" type="button" data-pyeong="1.5" aria-pressed="true">표준 1.5평</button>
+              <button class="chip" type="button" data-pyeong="2.0">큰 욕실 2.0평</button>
+              <button class="chip" type="button" data-pyeong="3.0">화장실+샤워 3.0평</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wallHeight">천장 높이</label>
+            <div class="input-group">
+              <input type="number" id="wallHeight" value="2.2" step="0.1" min="1.8" max="4" inputmode="decimal">
+              <span class="unit">m</span>
+            </div>
+            <span class="field-sub">아파트 욕실은 보통 2.1~2.4m입니다. 벽 타일 면적에만 반영됩니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="areaType">시공 부위</label>
+            <select id="areaType">
+              <option value="both" selected>바닥 + 벽 전체 (가장 일반적)</option>
+              <option value="floor">바닥 타일만</option>
+              <option value="wall">벽 타일만 (덧방·교체)</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="s2">
+          <div class="panel-head">
+            <span class="step">2</span>
+            <h2 id="s2">자재와 옵션</h2>
+          </div>
+
+          <div class="field">
+            <label for="tileSize">타일 규격</label>
+            <select id="tileSize">
+              <option value="300" selected>300×600각 — 대중적, 가성비 좋음 (1박스 1.44㎡)</option>
+              <option value="600">600×600각 포세린 — 고급형, 이음새 적음 (1박스 1.44㎡)</option>
+              <option value="300s">300×300각 — 바닥 전용, 배수 구배 잡기 쉬움 (1박스 0.99㎡)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="grade">자재 등급</label>
+            <select id="grade">
+              <option value="standard" selected>실속형 — 국산·OEM 도기질/자기질</option>
+              <option value="luxury">고급형 — 이탈리아·스페인 수입 포세린</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="loss">로스율 (파손·절단 여유분)</label>
+            <select id="loss">
+              <option value="10" selected>10% — 기본, 코너 4개 이하 직사각 시공</option>
+              <option value="15">15% — 600각 대형, 코너·배관 많음</option>
+              <option value="20">20% — 사선(헤링본)·패턴 시공</option>
+            </select>
+            <span class="field-sub">타일은 자르고 남은 조각을 다른 곳에 쓰기 어려워 면적보다 여유 있게 주문합니다.</span>
+          </div>
+        </section>
+
+        <div class="note-box mt-16">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
+          <p>벽 면적은 바닥 면적에서 역산한 둘레(정사각형 가정)로 계산하고, 문·환기창 자리 <b>1.8㎡</b>를 빼고 있습니다. 실제 치수와 다르면 수량이 조금 달라질 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="result-col">
+        <section class="result-card" aria-labelledby="resultTitle" aria-live="polite">
+          <div class="result-top">
+            <p class="label" id="resultTitle">예상 자재비 + 기본 시공비</p>
+            <p class="amount" id="resTotal">0<small>원</small></p>
+            <p class="sub" id="resTotalSub">자재비 0원 + 인건비 0원</p>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span class="k">총 시공 면적 (벽+바닥)</span><span class="v" id="resArea">0㎡</span></div>
+            <div class="kv"><span class="k">로스 포함 주문 면적</span><span class="v" id="resAreaLoss">0㎡</span></div>
+            <div class="kv"><span class="k">필요 타일 박스</span><span class="v" id="resBox">0박스</span></div>
+            <div class="kv"><span class="k">부자재 (압착시멘트·줄눈·에폭시)</span><span class="v" id="resSub">0세트</span></div>
+            <div class="kv strong"><span class="k">순수 자재비 합계</span><span class="v" id="resMaterialCost">0원</span></div>
+
+            <table class="mini-table" aria-label="계산 내역">
+              <tbody>
+                <tr><td>타일</td><td id="rowTile">-</td></tr>
+                <tr><td>부자재</td><td id="rowSub">-</td></tr>
+                <tr><td>시공 인건비</td><td id="rowLabor">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-note">
+            <p id="resBasis">300×600각 · 실속형 · 로스 10% 기준</p>
+          </div>
+        </section>
+
+        <div class="ad-slot-wrap">
+          <!-- 애드센스 광고 영역입니다. 승인 후 주석을 풀고 ca-pub-… / data-ad-slot 값을 채우세요.
+          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+          <div class="ad-slot">
+            <span class="ad-label">ADVERTISEMENT</span>
+            <p>광고 영역</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section guide">
+    <div class="wrap">
+      <div class="guide-grid">
+        <article class="prose">
+
+          <h2 id="why-loss">타일은 왜 면적보다 많이 사야 할까</h2>
+          <p>
+            욕실 벽 20㎡에 300×600 타일을 붙인다고 해서 20㎡만 주문하면 공사가 끝나지 않습니다.
+            타일은 벽 모서리, 배관이 지나가는 자리, 문턱, 배수구 주변에서 반드시 잘라 써야 하고,
+            <strong>잘라 낸 나머지 조각은 다른 위치에 맞지 않는 경우가 대부분</strong>이기 때문입니다.
+          </p>
+          <p>
+            게다가 타일은 생산 로트(색 번호)가 바뀌면 같은 제품이라도 색이 미세하게 다릅니다.
+            공사 중 한 장이 깨졌을 때 매장에 같은 로트가 없으면, 눈에 띄는 자리에 색이 다른 타일이 들어갑니다.
+            그래서 현장에서는 처음부터 10~20%를 더 주문하고, 남은 타일은 창고에 보관해 두었다가
+            나중에 파손됐을 때 씁니다.
+          </p>
+
+          <h2 id="loss-rate">로스율, 10%와 15% 중 무엇을 고를까</h2>
+          <p>로스율은 "면적 대비 몇 %를 더 주문할 것인가"입니다. 현장 경험으로 나눠 보면 이렇습니다.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>시공 형태별 권장 로스율</caption>
+              <thead><tr><th>시공 형태</th><th>권장 로스율</th><th>이유</th></tr></thead>
+              <tbody>
+                <tr><td>300×600각, 직사각형 욕실</td><td class="num">10%</td><td>코너가 4개뿐이고 절단 손실이 적음</td></tr>
+                <tr><td>600×600각 대형 타일</td><td class="num">15%</td><td>한 장이 크고 두꺼워 절단·파손 손실이 큼</td></tr>
+                <tr><td>배관·문턱·샤워부스가 많은 욕실</td><td class="num">15%</td><td>잘라 내는 지점이 많아 재사용이 어려움</td></tr>
+                <tr><td>사선·헤링본 등 패턴 시공</td><td class="num">20%</td><td>대각선 절단으로 버리는 조각이 많음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            계산기에서 1.5평 욕실(벽+바닥, 300×600)을 넣으면 총 시공 면적이 약 22.7㎡로 나옵니다.
+            여기에 10%를 더하면 25.0㎡, 1박스가 1.44㎡이므로 <strong>18박스</strong>가 필요합니다.
+            실제로 이 정도 욕실을 시공하면 15~18박스를 쓰고 1~2박스가 남는 경우가 많습니다.
+          </p>
+
+          <h2 id="tile-size">타일 규격, 무엇을 고르면 좋을까</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>욕실 타일 규격 비교</caption>
+              <thead><tr><th>규격</th><th>장점</th><th>단점</th><th>이런 집에</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>300×600</strong></td>
+                  <td>가격이 가장 무난하고 시공이 빠름. 줄눈이 적당해 미끄럽지 않음</td>
+                  <td>줄눈이 눈에 띔</td>
+                  <td>가장 일반적인 아파트 욕실</td>
+                </tr>
+                <tr>
+                  <td><strong>600×600</strong></td>
+                  <td>이음새가 적어 넓어 보이고 고급스러움</td>
+                  <td>단가 높음, 절단 손실 큼, 바닥 배수 구배 잡기 어려움</td>
+                  <td>넓은 욕실, 호텔형 인테리어</td>
+                </tr>
+                <tr>
+                  <td><strong>300×300</strong></td>
+                  <td>바닥 구배(물 빠짐) 잡기 쉬움, 미끄럼 저항 좋음</td>
+                  <td>줄눈이 많아 청소 부담</td>
+                  <td>바닥 전용, 샤워 부스</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            벽은 300×600이나 600×600, 바닥은 300×300이나 300×600을 쓰는 조합이 흔합니다.
+            바닥에 600×600을 깔면 배수구 쪽으로 물이 흐르는 구배를 만들기 어려워
+            시공사가 별도 배수 트렌치를 제안하는 경우가 많습니다.
+          </p>
+
+          <h2 id="materials">부자재는 무엇이고 왜 따로 계산하나</h2>
+          <p>
+            타일만 사면 벽에 붙지 않습니다. 계산기의 부자재 세트는 5㎡당 1세트(약 15,000원) 기준으로 잡았고,
+            실제로는 아래 항목이 들어갑니다.
+          </p>
+          <ul>
+            <li><strong>압착시멘트 또는 타일본드</strong> — 타일을 벽에 붙이는 접착재. 5㎡당 1포(20kg) 정도 소요됩니다.</li>
+            <li><strong>줄눈재</strong> — 타일 사이를 메우는 재료. 2~3kg이면 일반 욕실 하나에 충분합니다.</li>
+            <li><strong>에폭시(줄눈 대체)</strong> — 곰팡이에 강해 욕실에 많이 씁니다. 줄눈재보다 비싸지만 오래갑니다.</li>
+            <li><strong>방수재·실리콘</strong> — 바닥과 벽 경계, 배관 주변 마감. 보통 시공비에 포함되지만 별도 청구하는 업체도 있습니다.</li>
+          </ul>
+          <p>
+            견적서에 "부자재 별도"라고 적혀 있다면 위 항목이 얼마인지 확인하세요.
+            자재비의 10~15% 수준이면 일반적이지만, 30%를 넘으면 항목을 따져 볼 필요가 있습니다.
+          </p>
+
+          <h2 id="process">욕실 타일 공사는 며칠 걸릴까</h2>
+          <ol>
+            <li><strong>철거·반출 (1일)</strong> — 기존 타일을 떼고 폐기물을 내립니다. 이 단계에서 방수층이 손상됩니다.</li>
+            <li><strong>방수 (1~2일 + 건조 24시간)</strong> — 액체방수 2~3회 도포. 건조 시간을 줄이면 나중에 아래층 누수가 생깁니다.</li>
+            <li><strong>타일 시공 (1~2일)</strong> — 담구기·접착·줄눈 순서. 600각은 하루에 다 못 붙이는 경우가 많습니다.</li>
+            <li><strong>줄눈·에폭시·실리콘 마감 (1일)</strong> — 마감 후 24시간은 물을 쓰지 않습니다.</li>
+          </ol>
+          <p>1.5평 욕실 기준 <strong>5~7일</strong>이 평균입니다. 3일 만에 끝난다는 업체는 방수 건조를 생략했을 가능성이 있어 확인이 필요합니다.</p>
+
+          <h2 id="checklist">견적서에서 확인할 항목</h2>
+          <ul class="checklist">
+            <li><b>철거비와 폐기물 처리비</b>가 포함되어 있는지 (보통 20~40만원)</li>
+            <li><b>방수 공사</b>가 별도인지, 액체방수 몇 회인지</li>
+            <li><b>부자재</b>가 자재비에 포함인지 별도인지</li>
+            <li><b>양중비</b>(엘리베이터 없이 계단 운반)와 <b>주차비</b>가 붙는지</li>
+            <li>타일 <b>로스율</b>과 여유분을 누가 부담하는지 (남은 타일 소유권)</li>
+            <li><b>줄눈·코너 마감</b> 방식과 <b>A/S 기간</b>(보통 1년)</li>
+          </ul>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq">
+            <details class="qa">
+              <summary>계산된 금액이 실제 견적과 2배 차이 납니다.</summary>
+              <div class="a"><p>
+                계산기의 인건비는 평당 40만원(최소 50만원) 기준의 <strong>타일 시공만</strong> 반영한 값입니다.
+                실제 견적에는 철거, 방수, 폐기물 처리, 양중, 줄눈 마감이 더해지고, 여기에 업체 마진이 붙습니다.
+                욕실 하나 전체 공사비는 보통 250~500만원 선이며, 자재 등급과 철거 범위에 따라 크게 달라집니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>벽 타일만 덧방(기존 타일 위에 붙이기)하면 얼마나 아끼나요?</summary>
+              <div class="a"><p>
+                철거·폐기물·방수 비용이 빠지므로 전체 공사비의 30~40%를 아낄 수 있습니다.
+                다만 기존 타일 면이 고르지 않으면 접착이 떨어지고, 벽 두께가 두꺼워져 수전·문틀 위치가 어긋날 수 있습니다.
+                계산기에서 '벽 타일만'을 선택하면 벽 면적만 계산됩니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>타일을 인터넷에서 직접 사면 더 싼가요?</summary>
+              <div class="a"><p>
+                자재비만 보면 10~20% 저렴한 경우가 있지만, 파손 시 교환·추가 주문이 늦고
+                시공사가 자기 자재에 붙이는 A/S를 거절할 수 있습니다. 직접 구매한다면 여유분을 더 넉넉히(20%) 잡고,
+                시공 전에 수량과 파손 여부를 전부 검수하세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>욕실 평수는 어떻게 재나요?</summary>
+              <div class="a"><p>
+                가로 × 세로(m) ÷ 3.3058이 평수입니다. 예를 들어 1.8m × 2.7m면 4.86㎡로 약 1.47평입니다.
+                아파트 도면의 '욕실' 표기 면적도 참고할 수 있지만, 실제 타일 면적은 벽 두께와 마감재 때문에 조금 작습니다.
+              </p></div>
+            </details>
+          </div>
+
+          <hr>
+          <p class="small">
+            이 계산기의 단가는 2025~2026년 수도권 기준 일반 시공의 대략적인 범위입니다.
+            자재 등급·지역·현장 여건에 따라 달라지므로 계약 전 업체의 서면 견적을 기준으로 판단하세요.
+          </p>
+
+        </article>
+
+        <aside class="toc" aria-label="목차">
+          <h3>이 페이지 목차</h3>
+          <ol>
+            <li><a href="#why-loss">타일을 더 사는 이유</a></li>
+            <li><a href="#loss-rate">로스율 10% vs 15%</a></li>
+            <li><a href="#tile-size">타일 규격 비교</a></li>
+            <li><a href="#materials">부자재 항목</a></li>
+            <li><a href="#process">공사 기간</a></li>
+            <li><a href="#checklist">견적서 체크리스트</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap ad-slot-wrap">
+    <!-- 애드센스 광고 영역입니다. 승인 후 주석을 풀고 ca-pub-… / data-ad-slot 값을 채우세요.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-slot">
+      <span class="ad-label">ADVERTISEMENT</span>
+      <p>광고 영역</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+      </a>
+      <p>인테리어 자재비와 평수, 대출·중개보수를 계산하는 무료 도구 모음입니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
+          <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
+          <li><a href="loan-calculator.html">대출 이자</a></li>
+          <li><a href="loan-calculator.html#fee">중개수수료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li><a href="mailto:woomin199@gmail.com">woomin199@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 인테리어 계산소. 모든 계산 결과는 참고용 추정치입니다.</p>
+    <p>표시된 금액은 실제 견적·계약 조건과 다를 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js" defer></script>
+<script>
+(function () {
+  var PYEONG_M2 = 3.3058;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    pyeong: $('pyeong'), wallHeight: $('wallHeight'), areaType: $('areaType'),
+    tileSize: $('tileSize'), grade: $('grade'), loss: $('loss')
+  };
+
+  var TILE = {
+    '300':  { area: 1.44, name: '300×600각' },
+    '600':  { area: 1.44, name: '600×600각' },
+    '300s': { area: 0.99, name: '300×300각' }
+  };
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function ceil1(n) { return Math.ceil(n * 10) / 10; }
+
+  function calculate() {
+    var pyeong = Math.max(0.1, num(els.pyeong.value, 1.5));
+    var height = Math.min(4, Math.max(1.5, num(els.wallHeight.value, 2.2)));
+    var areaType = els.areaType.value;
+    var tileKey = els.tileSize.value;
+    var grade = els.grade.value;
+    var lossRate = num(els.loss.value, 10) / 100;
+
+    // 바닥 면적 (1평 = 3.3058㎡)
+    var floorM2 = pyeong * PYEONG_M2;
+    // 둘레를 정사각형으로 가정해 벽 면적 산출, 문·환기창 1.8㎡ 제외
+    var perimeter = Math.sqrt(floorM2) * 4;
+    var wallM2 = Math.max(0, perimeter * height - 1.8);
+
+    var totalM2 = areaType === 'both' ? floorM2 + wallM2
+                : areaType === 'floor' ? floorM2
+                : wallM2;
+
+    var orderM2 = totalM2 * (1 + lossRate);
+
+    var boxArea = TILE[tileKey].area;
+    var boxCount = Math.max(1, Math.ceil(orderM2 / boxArea));
+    var subCount = Math.max(1, Math.ceil(orderM2 / 5));
+
+    var boxPrice = (grade === 'luxury' || tileKey === '600') ? 52000 : 28000;
+    var subPrice = 15000;
+
+    var tileCost = boxCount * boxPrice;
+    var subCost = subCount * subPrice;
+    var materialCost = tileCost + subCost;
+    var laborCost = Math.max(500000, Math.round(pyeong * 400000));
+    var totalCost = materialCost + laborCost;
+
+    $('resArea').textContent = totalM2.toFixed(1) + '㎡ (' + (totalM2 / PYEONG_M2).toFixed(1) + '평)';
+    $('resAreaLoss').textContent = orderM2.toFixed(1) + '㎡ (' + Math.round(lossRate * 100) + '% 포함)';
+    $('resBox').textContent = boxCount + '박스';
+    $('resSub').textContent = '약 ' + subCount + '세트';
+    $('resMaterialCost').textContent = won(materialCost);
+
+    var totalText = Math.round(totalCost).toLocaleString('ko-KR');
+    $('resTotal').innerHTML = totalText + '<small>원</small>';
+    $('resTotalSub').textContent = '자재비 ' + Math.round(materialCost).toLocaleString('ko-KR')
+      + '원 + 인건비 ' + Math.round(laborCost).toLocaleString('ko-KR') + '원';
+
+    $('rowTile').textContent = boxCount + '박스 × ' + boxPrice.toLocaleString('ko-KR') + '원 = ' + won(tileCost);
+    $('rowSub').textContent = subCount + '세트 × ' + subPrice.toLocaleString('ko-KR') + '원 = ' + won(subCost);
+    $('rowLabor').textContent = '평당 40만원 · 최소 50만원 = ' + won(laborCost);
+
+    $('resBasis').textContent = TILE[tileKey].name + ' · '
+      + (grade === 'luxury' ? '고급형' : '실속형') + ' · 로스 ' + Math.round(lossRate * 100) + '% · 천장 ' + height + 'm 기준';
+  }
+
+  Object.keys(els).forEach(function (k) {
+    els[k].addEventListener('input', calculate);
+    els[k].addEventListener('change', calculate);
+  });
+
+  var chips = document.querySelectorAll('.chip[data-pyeong]');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      els.pyeong.value = chip.getAttribute('data-pyeong');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      calculate();
+    });
+  });
+
+  calculate();
+})();
+</script>
+</body>
+</html>

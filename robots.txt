@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Google AdSense 광고 크롤러
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://woomin199-ctrl.github.io/sitemap.xml
