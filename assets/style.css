@@ -592,7 +592,8 @@ details.qa .a p + p { margin-top: 8px; }
 .btn-ghost:hover { border-color: var(--brand-line); color: var(--brand-strong); }
 
 @media (max-width: 560px) {
-  .wrap { padding: 0 16px; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .page-head { padding-top: 24px; }
   .panel { padding: 18px; }
   .result-top, .result-body, .result-note { padding-left: 18px; padding-right: 18px; }
   .brand-text small { display: none; }
