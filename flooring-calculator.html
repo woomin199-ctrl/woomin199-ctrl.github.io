@@ -515,6 +515,11 @@
     var labor = (wall ? wall.labor : 0) + (floor ? floor.labor : 0);
     var total = material + labor;
 
+    $('resTitle').textContent = (wall && floor) ? '도배 + 바닥 예상 비용'
+      : wall ? '도배 예상 비용'
+      : floor ? '바닥 예상 비용'
+      : '자재를 선택하면 계산됩니다';
+
     $('resTotal').innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
     $('resSubTotal').textContent = '자재 ' + Math.round(material).toLocaleString('ko-KR') + '원 + 시공 '
       + Math.round(labor).toLocaleString('ko-KR') + '원';

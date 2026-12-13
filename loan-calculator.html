@@ -170,7 +170,6 @@
           </div>
           <div class="result-body">
             <div class="kv"><span class="k">대출 원금</span><span class="v" id="loanPrincipal">0원</span></div>
-            <div class="kv" id="kvFirst" hidden><span class="k">첫 달 납입액</span><span class="v" id="loanFirst">0원</span></div>
             <div class="kv" id="kvLast" hidden><span class="k">마지막 달 납입액</span><span class="v" id="loanLast">0원</span></div>
             <div class="kv"><span class="k">총 이자</span><span class="v" id="loanInterest">0원</span></div>
             <div class="kv strong"><span class="k">총 상환액</span><span class="v" id="loanTotal">0원</span></div>
@@ -582,11 +581,9 @@
     $('loanMonthly').innerHTML = Math.round(headAmount).toLocaleString('ko-KR') + '<small>원</small>';
     $('loanSub').textContent = '총 상환액 ' + manwon(res.total) + ' · 총 이자 ' + manwon(res.totalInterest);
 
-    var showFirst = mode === 'principal';
-    $('kvFirst').hidden = !showFirst;
-    $('kvLast').hidden = !showFirst;
-    if (showFirst) {
-      $('loanFirst').textContent = won(res.first);
+    var showRange = mode === 'principal';
+    $('kvLast').hidden = !showRange;
+    if (showRange) {
       $('loanLast').textContent = won(res.last);
     }
 
@@ -667,7 +664,7 @@
       for (var i = 0; i < table.length; i++) {
         if (dealMan < table[i].upTo) { rate = table[i].rate; cap = table[i].cap; break; }
       }
-      bracketNote = '주택 ' + (deal === 'sale' ? '매매' : '임대차');
+      bracketNote = deal === 'sale' ? '주택 매매·교환' : '주택 임대차';
     }
 
     var raw = Math.floor(dealMan * 10000 * rate);
@@ -675,7 +672,7 @@
     var fee = capped ? cap : raw;
 
     $('feeMax').innerHTML = Math.round(fee).toLocaleString('ko-KR') + '<small>원</small>';
-    $('feeSub').textContent = '거래금액 ' + manwon(dealMan * 10000) + ' · 상한요율 ' + (rate * 100).toFixed(1) + '%';
+    $('feeSub').textContent = '거래금액 ' + koreanMoney(dealMan * 10000) + ' · 상한요율 ' + (rate * 100).toFixed(1) + '%';
     $('feeDeal').textContent = koreanMoney(dealMan * 10000);
     $('feeRate').textContent = (rate * 100).toFixed(1) + '%';
     $('feeCap').textContent = capped
@@ -687,8 +684,7 @@
     $('feeBoth').textContent = won(fee * 1.1 * 2);
 
     $('feeResLabel').textContent = '중개보수 상한 (한쪽 기준)';
-    $('feeBasis').textContent = bracketNote + ' · ' + (deal === 'sale' ? '매매' : '임대차')
-      + ' 상한요율 기준 (부가세 별도)';
+    $('feeBasis').textContent = bracketNote + ' · 상한요율 기준 (부가세 별도)';
 
     $('dealAmountHint').textContent = '약 ' + koreanMoney(amountMan * 10000)
       + (deal === 'lease' && rentMan > 0 ? ' · 월세 포함 환산 ' + koreanMoney(dealMan * 10000) : '');
