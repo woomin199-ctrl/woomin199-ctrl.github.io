@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>욕실·타일 자재비 간편 계산기</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --text: #0f172a;
+      --subtext: #64748b;
+      --border: #e2e8f0;
+      --accent: #f0f9ff;
+      --success: #10b981;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --primary: #38bdf8;
+        --primary-hover: #0ea5e9;
+        --text: #f8fafc;
+        --subtext: #94a3b8;
+        --border: #334155;
+        --accent: #1e3a5f;
+      }
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 16px;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+      line-height: 1.5;
+    }
+    .header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      color: var(--subtext);
+      font-size: 13px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtext);
+      margin-bottom: 6px;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .btn-chip {
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .result-box {
+      background: var(--accent);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .result-header {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .result-item.highlight {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .result-total {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .result-total-label {
+      font-size: 12px;
+      color: var(--subtext);
+      margin-bottom: 2px;
+    }
+    .result-total-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .ad-placeholder {
+      background: rgba(100, 116, 139, 0.08);
+      border: 1px dashed var(--subtext);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--subtext);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <span class="badge">무료 계산기 도구</span>
+    <h1>욕실·타일 자재비 계산기</h1>
+    <p>평수만 넣으면 타일 수량과 예상 견적을 즉시 계산합니다</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">📐 1. 공간 크기 입력</div>
+    
+    <div class="form-group">
+      <label>공간 평수 (또는 바닥 면적)</label>
+      <div class="input-row">
+        <input type="number" id="pyeong" value="1.5" step="0.1" min="0.5" max="50">
+        <span style="align-self: center; font-weight: bold; width: 40px; text-align: center;">평</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn-chip" onclick="setPyeong(1.2)">원룸 욕실(1.2평)</button>
+        <button class="btn-chip active" onclick="setPyeong(1.5)">표준 욕실(1.5평)</button>
+        <button class="btn-chip" onclick="setPyeong(2.0)">큰 욕실(2.0평)</button>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 16px;">
+      <label>타일 시공 부위</label>
+      <select id="areaType" onchange="calculate()">
+        <option value="both" selected>바닥 + 벽 전체 (가장 일반적)</option>
+        <option value="floor">바닥 타일만 시공</option>
+        <option value="wall">벽 타일만 덧방 시공</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🧱 2. 자재 등급 및 옵션</div>
+    
+    <div class="form-group">
+      <label>타일 규격 (벽/바닥)</label>
+      <select id="tileSize" onchange="calculate()">
+        <option value="300" selected>300×600각 (대중적·가성비 우수)</option>
+        <option value="600">600×600각 포세린 (고급 호텔형)</option>
+        <option value="300s">300×300각 바닥 전용</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>자재 등급</label>
+      <select id="grade" onchange="calculate()">
+        <option value="standard" selected>실속형 (국산·OEM 도기질/자기질)</option>
+        <option value="luxury">고급형 (이태리/스페인 수입 포세린)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>로스율(파손·절단 여유분)</label>
+      <select id="loss" onchange="calculate()">
+        <option value="10" selected>10% (기본 직사각 시공)</option>
+        <option value="15">15% (코너가 많거나 600각 대형)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="result-box">
+    <div class="result-header">
+      <span>📊 예상 소요량 및 견적서</span>
+      <span style="font-size: 11px; background: white; color: var(--primary); padding: 2px 8px; border-radius: 99px;">실시간 자동 계산</span>
+    </div>
+
+    <div class="result-item">
+      <span>총 시공 면적 (벽+바닥)</span>
+      <strong id="resArea">0 m² (약 0평)</strong>
+    </div>
+    <div class="result-item">
+      <span>필요 타일 박스 수량</span>
+      <strong id="resBox" style="color: var(--primary);">0 박스 (여유분 포함)</strong>
+    </div>
+    <div class="result-item">
+      <span>부자재(압착시멘트·줄눈·에폭시)</span>
+      <strong id="resSub">0 포/세트</strong>
+    </div>
+
+    <div class="result-item highlight">
+      <span>순수 순수 자재비 합계</span>
+      <span id="resMaterialCost">0원</span>
+    </div>
+
+    <div class="result-total">
+      <div class="result-total-label">예상 자재비 + 기본 시공 인건비 기준</div>
+      <div class="result-total-value" id="resTotal">0원</div>
+    </div>
+  </div>
+
+  <div class="ad-placeholder">
+    📢 <strong>[구글 애드센스 광고 영역 예시]</strong><br>
+    웹사이트로 배포 시 이 위치에 자동 광고가 게재되어 방문자가 클릭·조회할 때마다 수익이 발생합니다.
+  </div>
+
+  <script>
+    function setPyeong(val) {
+      document.getElementById('pyeong').value = val;
+      const chips = document.querySelectorAll('.btn-chip');
+      chips.forEach(c => c.classList.remove('active'));
+      event.target.classList.add('active');
+      calculate();
+    }
+
+    document.getElementById('pyeong').addEventListener('input', calculate);
+
+    function calculate() {
+      const pyeong = parseFloat(document.getElementById('pyeong').value) || 0;
+      const areaType = document.getElementById('areaType').value;
+      const tileSize = document.getElementById('tileSize').value;
+      const grade = document.getElementById('grade').value;
+      const lossRate = (parseFloat(document.getElementById('loss').value) || 10) / 100;
+
+      // 바닥 면적 (1평 = 3.3058 m2)
+      const floorM2 = pyeong * 3.3058;
+      // 일반적인 욕실 벽면적 계산 (가로 세로 비율 약 1.4:1.6 기준, 높이 2.2m)
+      const perimeter = Math.sqrt(floorM2) * 4;
+      const wallM2 = (perimeter * 2.2) - 1.8; // 문·환기창 제외
+
+      let totalM2 = 0;
+      if (areaType === 'both') totalM2 = floorM2 + wallM2;
+      else if (areaType === 'floor') totalM2 = floorM2;
+      else if (areaType === 'wall') totalM2 = wallM2;
+
+      const realM2WithLoss = totalM2 * (1 + lossRate);
+
+      // 1박스당 시공 면적 (300*600 = 약 1.44m2, 600*600 = 1.44m2)
+      const boxCount = Math.ceil(realM2WithLoss / 1.44);
+      const subCount = Math.ceil(realM2WithLoss / 5.0); // 5m2당 부자재 1세트
+
+      // 단가 기준
+      let boxPrice = 28000; // 실속형 박스당 28,000원
+      if (grade === 'luxury' || tileSize === '600') boxPrice = 52000; // 고급형
+
+      const subPrice = 15000; // 부자재 포당 15,000원
+      const materialCost = (boxCount * boxPrice) + (subCount * subPrice);
+      
+      // 시공비 (평당 또는 품수 기준 약 45~70만 원)
+      const laborCost = Math.max(500000, Math.round(pyeong * 400000));
+      const totalCost = materialCost + laborCost;
+
+      document.getElementById('resArea').innerText = totalM2.toFixed(1) + ' m² (' + (totalM2 / 3.3058).toFixed(1) + '평)';
+      document.getElementById('resBox').innerText = boxCount + ' 박스';
+      document.getElementById('resSub').innerText = '약 ' + subCount + ' 세트';
+      document.getElementById('resMaterialCost').innerText = materialCost.toLocaleString() + '원';
+      document.getElementById('resTotal').innerText = totalCost.toLocaleString() + '원';
+    }
+
+    calculate();
+  </script>
+</body>
+</html>
