@@ -1,4 +1,23 @@
+# 인테리어 계산소 — 검색로봇 정책
+# https://woomin199-ctrl.github.io/
+
+# 모든 검색로봇 허용
 User-agent: *
+Allow: /
+
+# 네이버 검색로봇 (Yeti) — 네이버 서치어드바이저 수집용
+User-agent: Yeti
+Allow: /
+
+# 다음 검색로봇 (Daumoa)
+User-agent: Daumoa
+Allow: /
+
+# Google 검색 및 이미지 검색
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 # Google AdSense 광고 크롤러
