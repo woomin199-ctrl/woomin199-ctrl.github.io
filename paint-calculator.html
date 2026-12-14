@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>페인트 소요량 계산기 — 도장 면적·리터·캔 수 계산 | 인테리어 계산소</title>
-<meta name="description" content="방 치수나 바닥 면적을 넣으면 문·창을 공제한 도장 면적과 필요한 페인트 리터(L), 1L·4L·18L 캔 수를 계산합니다. 수성·에나멜·우레탄별 소요량과 자재비 비교.">
+<meta name="description" content="방 치수나 바닥 면적을 넣으면 문·창을 공제한 도장 면적과 필요한 페인트 리터(L), 1L·4L·18L 캔 수를 계산합니다. 수성·에나멜·우레탄별 소요량과 자재비, 전문가 시공 인건비(최소 일당 25만원)와 셀프 자재비를 나눠 보여줍니다.">
 <meta name="keywords" content="페인트 소요량 계산기, 도장 면적 계산, 페인트 리터 계산, 페인트 캔 수, 수성페인트 소요량, 에나멜 페인트, 젯소 프라이머, 셀프 페인트">
 <meta name="author" content="인테리어 계산소">
 <meta name="robots" content="index,follow">
@@ -59,7 +59,9 @@
     { "@type": "Question", "name": "젯소(프라이머)는 꼭 발라야 하나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "신규 석고보드, 흡수가 심한 콘크리트, 기존 색이 진한 벽, 얼룩·곰팡이 자국 위에 칠할 때는 젯소가 필수입니다. 젯소 없이 바로 칠하면 페인트가 흡수돼 얼룩이 올라오고 소비량이 30% 이상 늘어납니다. 이미 도장된 깨끗한 벽을 같은 색으로 덧칠하는 경우에는 생략할 수 있습니다." } },
     { "@type": "Question", "name": "1L, 4L, 18L 캔 중 무엇을 사는 게 유리한가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "면적이 넓으면 18L 말통이 리터당 단가가 15%가량 저렴합니다. 다만 개봉 후 남은 페인트는 6개월 이상 보관하기 어렵고 굳으면 버려야 합니다. 필요한 양의 90%를 큰 캔으로 사고 나머지를 1L·4L로 채우는 방식이 낭비가 적습니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "면적이 넓으면 18L 말통이 리터당 단가가 15%가량 저렴합니다. 다만 개봉 후 남은 페인트는 6개월 이상 보관하기 어렵고 굳으면 버려야 합니다. 필요한 양의 90%를 큰 캔으로 사고 나머지를 1L·4L로 채우는 방식이 낭비가 적습니다." } },
+    { "@type": "Question", "name": "페인트 시공비(인건비)는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2025~2026년 도장 일당은 25만~30만원이고, 방 한 칸만 칠해도 하루를 비워야 해서 최소 25만원부터 시작합니다. 도장 면적 평당 품값은 수성 약 1.4만원, 유성 에나멜 약 2.4만원, 우레탄·에폭시 약 3만원(2회 기준)입니다. 24평 아파트 벽면 전체를 수성 2회로 칠하면 인건비 66만원 안팎, 자재·젯소·부자재까지 128만원 선입니다." } }
   ]
 }
 </script>
@@ -101,6 +103,7 @@
     <h1>페인트 소요량 계산기</h1>
     <p class="lead">
       벽 면적에서 문·창을 빼고, 도장 횟수와 페인트 종류에 따라 <strong>필요한 리터(L)와 캔 수</strong>를 계산합니다.
+      <strong>전문가 시공(최소 일당 25만원 포함)</strong>과 <strong>셀프 시공(자재비만)</strong>을 나눠 볼 수 있고,
       셀프 페인팅 준비물과 젯소가 필요한 경우도 아래 가이드에 정리했습니다.
     </p>
   </div>
@@ -223,6 +226,15 @@
           </div>
 
           <div class="field">
+            <span class="field-label" id="buildLabel">시공 방식</span>
+            <div class="segmented" role="tablist" aria-labelledby="buildLabel">
+              <button type="button" role="tab" data-work="pro" aria-selected="true">전문가 시공</button>
+              <button type="button" role="tab" data-work="self" aria-selected="false">셀프 시공</button>
+            </div>
+            <span class="field-sub" id="buildHint">전문가 시공은 도장 품값(최소 일당 25만원, 방 한 칸도 같은 기준)까지 포함한 견적입니다. 셀프 시공은 자재·부자재만 계산합니다.</span>
+          </div>
+
+          <div class="field">
             <span class="field-label" id="coatLabel">도장 횟수</span>
             <div class="segmented" role="tablist" aria-labelledby="coatLabel">
               <button type="button" role="tab" data-coat="1" aria-selected="false">1회</button>
@@ -260,7 +272,7 @@
             <div class="kv"><span class="k">캔 구성</span><span class="v" id="resCans">-</span></div>
             <div class="kv"><span class="k">페인트 자재비</span><span class="v" id="resPaintCost">0원</span></div>
             <div class="kv"><span class="k">젯소 + 부자재</span><span class="v" id="resExtraCost">0원</span></div>
-            <div class="kv"><span class="k">인건비</span><span class="v" id="resLabor">0원</span></div>
+            <div class="kv"><span class="k">인건비 (최소 일당 25만원)</span><span class="v" id="resLabor">0원</span></div>
             <div class="kv strong"><span class="k">합계</span><span class="v" id="resSum">0원</span></div>
 
             <h3 class="mt-24" style="font-size:14px">도장 횟수별 소요량</h3>
@@ -380,6 +392,35 @@
             접착력이 떨어지므로 <strong>사포질 후 수성 젯소</strong>를 한 번 바르는 것이 안전합니다.
           </p>
 
+          <h2 id="labor">시공비(인건비)는 얼마인가</h2>
+          <p>
+            페인트 도장 인건비는 <strong>도장사 일당 × 투입 일수</strong>로 정해집니다. 2025~2026년 도장 일당은
+            25만~30만원 선이고, 방 한 칸만 칠해도 그날 하루를 비워야 해서 <strong>최소 25만원</strong>부터 시작합니다.
+            이 계산기는 도장 면적(문·창 공제 후, 벽+천장)에 아래 평당 품값을 곱하고 25만원 하한을 적용합니다.
+            셀프 시공을 선택하면 인건비 항목이 0원이 됩니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>도장 인건비 기준 (2회 도장, 도장 면적 평당)</caption>
+              <thead><tr><th>종류</th><th class="num">평당 품값</th><th class="num">1인 1일 시공량</th><th>메모</th></tr></thead>
+              <tbody>
+                <tr><td>수성페인트</td><td class="num">약 1.4만원</td><td class="num">약 60㎡</td><td>벽·천장 전면 도장</td></tr>
+                <tr><td>유성 에나멜</td><td class="num">약 2.4만원</td><td class="num">약 35㎡</td><td>문·창틀 위주, 건조가 느림</td></tr>
+                <tr><td>우레탄·에폭시</td><td class="num">약 3.0만원</td><td class="num">약 25㎡</td><td>피막이 두꺼워 손이 많이 감</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>방 한 칸 (4m × 3m, 문 2·창 2)</strong> — 도장 면적 24.8㎡(7.5평)로 최소 일당 25만원 + 자재·부자재 13만원 = <strong>약 38만원</strong></li>
+            <li><strong>24평 아파트 벽면 전체 (155㎡, 수성 2회, 젯소 포함)</strong> — 인건비 66만원 + 자재·젯소·부자재 62만원 = <strong>약 128만원</strong></li>
+            <li><strong>셀프 시공</strong> — 인건비 0원. 방 한 칸이면 자재·젯소·부자재 13만원 선이고, 대신 준비·보양·정리에 2~3일이 들고 퍼티와 사포 작업이 추가됩니다</li>
+          </ul>
+          <p>
+            퍼티·샌딩(하지 처리)은 위 금액에 포함되어 있지 않습니다. 크랙·몰딩 자국이 많은 벽은
+            하지 처리만 따로 10만~30만원이 붙고, 이 작업을 빼먹으면 도장 후에도 요철이 그대로 보입니다.
+            견적서에 <strong>퍼티·젯소·도장 횟수</strong>가 각각 적혀 있는지 확인하세요.
+          </p>
+
           <h2 id="supplies">셀프 페인팅 준비물</h2>
           <ul class="checklist">
             <li><b>롤러</b> — 벽면은 9인치(23cm) 또는 7인치, 좁은 곳은 4인치</li>
@@ -430,6 +471,15 @@
               </p></div>
             </details>
             <details class="qa">
+              <summary>페인트 시공비(인건비)는 얼마인가요?</summary>
+              <div class="a"><p>
+                도장 일당은 25만~30만원이고, 방 한 칸도 하루를 비우므로 <strong>최소 25만원</strong>부터 시작합니다.
+                도장 면적 평당으로 보면 수성 1.4만원, 에나멜 2.4만원, 우레탄 3만원(2회 기준) 선입니다.
+                24평 아파트 벽면 전체를 수성 2회로 칠하면 인건비 66만원 안팎, 자재까지 128만원 정도입니다.
+                퍼티·샌딩까지 필요하면 10만~30만원이 더 붙습니다.
+              </p></div>
+            </details>
+            <details class="qa">
               <summary>계산한 양보다 많이 사야 하나요?</summary>
               <div class="a"><p>
                 10% 정도 여유를 두면 충분합니다. 다만 캔 단위로만 팔기 때문에 6.7L가 필요하면
@@ -441,7 +491,8 @@
 
           <hr>
           <p class="small">
-            커버리지와 단가는 2025~2026년 국산 일반 페인트 기준의 대략적인 범위입니다.
+            커버리지와 단가는 2025~2026년 국산 일반 페인트와 시중 도장 견적 기준의 대략적인 범위입니다.
+            인건비는 도장사 일당 25만~30만원과 최소 출장 일당 25만원을 반영했고, 퍼티·샌딩·가구 이동·보양은 별도입니다.
             브랜드·등급·색상(진한 색은 소요량이 늘어남)에 따라 달라지므로 실제 구매 전 제품 표기를 확인하세요.
           </p>
 
@@ -459,6 +510,7 @@
             <li><a href="#area">도장 면적 계산</a></li>
             <li><a href="#types">종류별 소요량</a></li>
             <li><a href="#coats">1회 vs 2회</a></li>
+            <li><a href="#labor">시공비(인건비) 기준</a></li>
             <li><a href="#primer">젯소 필요 여부</a></li>
             <li><a href="#supplies">준비물 체크</a></li>
             <li><a href="#order">셀프 도장 순서</a></li>
@@ -529,10 +581,11 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var PAINT = {
-    water:    { name: '수성페인트', rate: 9,  priceL: 11500, laborPyeong: 25000, primer: true },
-    enamel:   { name: '유성 에나멜', rate: 11, priceL: 16500, laborPyeong: 33000, primer: true },
-    urethane: { name: '우레탄·에폭시', rate: 5, priceL: 19500, laborPyeong: 40000, primer: true }
+    water:    { name: '수성페인트', rate: 9,  priceL: 11500, laborPyeong: 14000, primer: true },
+    enamel:   { name: '유성 에나멜', rate: 11, priceL: 16500, laborPyeong: 24000, primer: true },
+    urethane: { name: '우레탄·에폭시', rate: 5, priceL: 19500, laborPyeong: 30000, primer: true }
   };
+  var MIN_LABOR = 250000;   // 도장 일당 하한 (방 한 칸도 하루를 비우므로)
   var PRIMER = { rate: 10, priceL: 9000 };
   var CANS = [
     { size: 18, factor: 0.85 },
@@ -540,7 +593,7 @@
     { size: 1,  factor: 1.05 }
   ];
 
-  var state = { mode: 'measure', coat: 2 };
+  var state = { mode: 'measure', coat: 2, build: 'pro' };
 
   function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
@@ -595,7 +648,7 @@
     return parts.length ? parts.join(' + ') : '—';
   }
 
-  function estimate(key, a, coats, withPrimer) {
+  function estimate(key, a, coats, withPrimer, build) {
     var p = PAINT[key];
     var liters = a.total > 0 ? (a.total * coats) / p.rate : 0;
     var pack = liters > 0 ? packCans(liters, p.priceL) : { i: 0, j: 0, k: 0, cost: 0, cans: 0, liters: 0 };
@@ -603,10 +656,15 @@
     var primerPack = primerL > 0 ? packCans(primerL, PRIMER.priceL) : { cost: 0 };
     var supplies = a.total > 0 ? 15000 + Math.round(a.total * 700) : 0;
     var coatFactor = coats === 1 ? 0.85 : coats === 3 ? 1.2 : 1;
-    var labor = Math.round((a.total / PYEONG_M2) * p.laborPyeong * coatFactor);
+    var labor = 0, minApplied = false;
+    if (build !== 'self' && a.total > 0) {
+      var raw = Math.round((a.total / PYEONG_M2) * p.laborPyeong * coatFactor);
+      labor = Math.max(MIN_LABOR, raw);
+      minApplied = labor > raw;
+    }
     var paintCost = Math.round(pack.cost);
     var extra = Math.round(primerPack.cost) + supplies;
-    return { key: key, name: p.name, liters: liters, pack: pack, paintCost: paintCost, primerCost: Math.round(primerPack.cost), supplies: supplies, extra: extra, labor: labor, total: paintCost + extra + labor };
+    return { key: key, name: p.name, liters: liters, pack: pack, paintCost: paintCost, primerCost: Math.round(primerPack.cost), supplies: supplies, extra: extra, labor: labor, minApplied: minApplied, total: paintCost + extra + labor };
   }
 
   function calc() {
@@ -614,24 +672,29 @@
     var key = $('paintType').value;
     var coats = state.coat;
     var primer = $('primerCheck').checked;
-    var r = estimate(key, a, coats, primer);
+    var r = estimate(key, a, coats, primer, state.build);
 
+    $('resTitle').textContent = state.build === 'self'
+      ? '페인트 예상 비용 (셀프 · 자재비)'
+      : '페인트 예상 비용 (자재 + 부자재 + 인건비)';
     $('resTotal').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
     $('resSubTotal').textContent = '자재 ' + Math.round(r.paintCost).toLocaleString('ko-KR')
       + '원 + 젯소·부자재 ' + Math.round(r.extra).toLocaleString('ko-KR')
-      + '원 + 인건비 ' + Math.round(r.labor).toLocaleString('ko-KR') + '원';
+      + '원 + 인건비 ' + (state.build === 'self' ? '0원(셀프)' : Math.round(r.labor).toLocaleString('ko-KR') + '원');
     $('resArea').textContent = a.total.toFixed(1) + '㎡ (' + (a.total / PYEONG_M2).toFixed(1) + '평)';
     $('resSplit').textContent = a.wall.toFixed(1) + '㎡ / ' + (a.ceiling ? a.ceiling.toFixed(1) + '㎡' : '없음');
     $('resLiters').textContent = r.liters.toFixed(1) + 'L (' + coats + '회 기준)';
     $('resCans').textContent = a.total > 0 ? canText(r.pack) + ' · ' + r.pack.liters + 'L' : '—';
     $('resPaintCost').textContent = won(r.paintCost);
     $('resExtraCost').textContent = won(r.extra) + (primer && a.total > 0 ? ' (젯소 포함)' : '');
-    $('resLabor').textContent = won(r.labor);
+    $('resLabor').textContent = state.build === 'self'
+      ? '— (셀프 시공)'
+      : won(r.labor) + (r.minApplied ? ' (최소 일당)' : '');
     $('resSum').textContent = won(r.total);
 
     var coatBody = '';
     [1, 2, 3].forEach(function (c) {
-      var e = estimate(key, a, c, primer);
+      var e = estimate(key, a, c, primer, state.build);
       var bold = (c === coats);
       coatBody += '<tr><td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>'
         + c + '회' + (c === 2 ? ' (권장)' : '') + '</td>'
@@ -642,7 +705,7 @@
 
     var typeBody = '';
     ['water', 'enamel', 'urethane'].forEach(function (k, i) {
-      var e = estimate(k, a, coats, primer);
+      var e = estimate(k, a, coats, primer, state.build);
       var bold = (k === key);
       typeBody += '<tr><td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>' + e.name + '</td>'
         + '<td>' + e.liters.toFixed(1) + 'L</td>'
@@ -660,7 +723,8 @@
         : '바닥 ' + num($('floorArea').value, 24).toFixed(1) + '평';
     }
     if (a.deduct > 0) basis += ' · 문 ' + a.doors + '개·창 ' + a.wins + '개 공제 ' + a.deduct.toFixed(1) + '㎡';
-    $('resBasis').textContent = basis + ' · ' + PAINT[key].name + ' ' + coats + '회 기준';
+    $('resBasis').textContent = basis + ' · ' + PAINT[key].name + ' ' + coats + '회 '
+      + (state.build === 'self' ? '· 셀프 시공(자재비만)' : '· 전문가 시공(최소 일당 25만원)');
 
     $('areaUnit').textContent = $('areaUnitSel').value === 'm2' ? '㎡' : '평';
   }
@@ -696,6 +760,19 @@
         : state.coat === 3
           ? '3회는 진한 색에서 밝은 색으로 바꿀 때, 신규 석고보드일 때 씁니다.'
           : '2회가 기본입니다. 피막이 두꺼워져 색이 균일해지고 걸레질에 견딥니다.';
+      calc();
+    });
+  });
+
+  var workBtns = document.querySelectorAll('[data-work]');
+  workBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.build = btn.getAttribute('data-work');
+      workBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      btn.setAttribute('aria-selected', 'true');
+      $('buildHint').textContent = state.build === 'self'
+        ? '셀프 시공은 페인트·젯소·부자재만 계산합니다. 롤러·브러시·마스킹·보양재는 부자재에 들어 있고, 퍼티·사포는 별도입니다.'
+        : '전문가 시공은 도장 품값(최소 일당 25만원, 방 한 칸도 같은 기준)까지 포함한 견적입니다. 퍼티·하지 처리 범위는 현장에서 협의합니다.';
       calc();
     });
   });

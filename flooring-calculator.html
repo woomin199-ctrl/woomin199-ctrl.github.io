@@ -52,13 +52,13 @@
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "24평 아파트 도배에 벽지가 몇 롤 필요한가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "전용면적 24평(약 79㎡) 기준으로 천장을 포함하면 실크벽지는 약 19롤, 합지벽지는 약 22롤입니다. 벽 면적을 전용면적의 2.2배로 잡고 무늬 로스 8%를 반영한 값이며, 실제로는 문·창 크기와 방 구성에 따라 1~3롤 차이가 납니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "전용면적 24평(약 79㎡) 기준으로 천장을 포함하면 실크벽지는 약 19롤, 합지벽지는 약 24롤입니다. 벽 면적을 전용면적의 2.2배로 잡고 천장과 무늬 로스 8%를 반영한 값이며, 실제로는 문·창 크기와 방 구성에 따라 1~3롤 차이가 납니다." } },
     { "@type": "Question", "name": "공급면적과 전용면적 중 무엇으로 계산해야 하나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "도배와 장판은 실제로 시공하는 전용면적 기준입니다. 공급면적은 계단·복도 같은 주거공용면적이 포함돼 보통 전용면적의 1.3배쯤 되므로, 공급면적으로 계산하면 자재를 30% 이상 과다 주문하게 됩니다." } },
     { "@type": "Question", "name": "장판과 강마루 중 어떤 게 나을까요?",
       "acceptedAnswer": { "@type": "Answer", "text": "물을 자주 쓰는 주방·욕실 인접 공간과 빠른 시공이 필요하면 장판이 낫고, 바닥 질감과 수명(15년 이상)을 중시하고 걸레질을 자주 한다면 강마루가 낫습니다. 비용은 24평 기준 장판 약 180만원, 강마루 약 350~400만원 수준으로 강마루가 두 배 정도입니다." } },
     { "@type": "Question", "name": "벽지 1롤은 몇 평인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "합지·실크 벽지 1롤은 폭 106cm, 길이 15~16m로 이론 면적이 약 16.5㎡(5평)입니다. 무늬 맞춤과 모서리 로스 때문에 실제 시공 가능 면적은 합지 약 13㎡, 실크 약 15㎡로 보는 것이 안전합니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "소폭 벽지는 폭 106cm에 합지 12.5m, 실크 15.5m라 이론 면적이 합지 13.3㎡, 실크 16.4㎡입니다. 무늬 맞춤과 모서리 로스 때문에 실제 시공 가능 면적은 합지 약 11.5㎡(3.5평), 실크 약 14.5㎡(4.4평)로 보는 것이 안전합니다." } }
   ]
 }
 </script>
@@ -175,7 +175,8 @@
 
           <div class="note-box">
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
-            <p>롤·박스 수량에는 로스(무늬 맞춤·절단)가 포함되어 있습니다. 자재 단가는 브랜드·두께에 따라 달라지는 <b>참고 단가</b>입니다.</p>
+            <p>롤·박스 수량에는 로스(무늬 맞춤·절단)가 포함되어 있습니다. 시공비는 <b>업체 시공(품값, 최소 일당 25만원)</b> 기준으로,
+            벽지·바닥 <b>철거비 평당 5천원</b>까지 넣었습니다. 걸레받이·몰딩 교체, 문컷팅, 가구 이동, 폐기물 처리비는 별도입니다. 자재 단가는 브랜드·등급에 따라 달라지는 <b>참고 단가</b>입니다.</p>
           </div>
         </section>
       </div>
@@ -185,22 +186,24 @@
           <div class="result-top">
             <p class="label" id="resTitle">도배 + 바닥 예상 비용</p>
             <p class="amount" id="resTotal">0<small>원</small></p>
-            <p class="sub" id="resSubTotal">자재 0원 + 시공 0원</p>
+            <p class="sub" id="resSubTotal">자재 0원 + 시공 0원 + 철거 0원</p>
           </div>
           <div class="result-body">
             <div class="kv"><span class="k">시공 면적 (전용 기준)</span><span class="v" id="resExcl">0평</span></div>
             <div class="kv"><span class="k">벽 면적</span><span class="v" id="resWallM2">0㎡</span></div>
             <div class="kv"><span class="k">벽지 소요량</span><span class="v" id="resRolls">0롤</span></div>
             <div class="kv"><span class="k">바닥재 소요량</span><span class="v" id="resFloorQty">0m</span></div>
-            <div class="kv strong"><span class="k">자재비 합계</span><span class="v" id="resMaterial">0원</span></div>
+            <div class="kv"><span class="k">자재비 합계</span><span class="v" id="resMaterial">0원</span></div>
+            <div class="kv"><span class="k">시공·철거 합계</span><span class="v" id="resLaborTotal">0원</span></div>
 
             <table class="mini-table" aria-label="자재와 시공비 내역">
               <thead><tr><th scope="col">항목</th><th scope="col">금액</th></tr></thead>
               <tbody>
-                <tr><td>벽지 자재</td><td id="rowWallMat">-</td></tr>
-                <tr><td>벽지 시공비</td><td id="rowWallLabor">-</td></tr>
+                <tr><td>벽지 자재·부자재</td><td id="rowWallMat">-</td></tr>
+                <tr><td>벽지 시공비 (품값)</td><td id="rowWallLabor">-</td></tr>
                 <tr><td>바닥 자재</td><td id="rowFloorMat">-</td></tr>
-                <tr><td>바닥 시공비</td><td id="rowFloorLabor">-</td></tr>
+                <tr><td>바닥 시공비 (품값)</td><td id="rowFloorLabor">-</td></tr>
+                <tr><td>철거·바탕 보수</td><td id="rowRemoval">-</td></tr>
               </tbody>
             </table>
 
@@ -262,14 +265,15 @@
 
           <h2 id="roll">벽지 1롤은 몇 평일까</h2>
           <p>
-            합지·실크 벽지 1롤은 폭 106cm, 길이 15~16m입니다. 곱하면 16.5㎡로 <strong>약 5평</strong>이지만,
-            이건 이론값입니다. 무늬를 맞추느라 잘라 버리는 부분과 모서리 로스가 있기 때문에
-            실제 시공 면적은 합지 13㎡, 실크 15㎡ 정도로 보는 것이 안전합니다.
+            소폭 벽지는 폭 106cm이고 길이는 합지 12.5m, 실크 15.5m입니다. 곱하면 합지 13.3㎡,
+            실크 16.4㎡지만 이건 이론값입니다. 무늬를 맞추느라 잘라 버리는 부분과 모서리 로스가 있어
+            실제 시공 면적은 <strong>합지 11.5㎡, 실크 14.5㎡</strong> 정도로 보는 것이 안전합니다.
+            광폭(1.8m)은 로스가 더 커 합지 23㎡, 실크 30㎡로 잡습니다.
           </p>
           <p>
             계산식은 <strong>벽 면적 × 1.08 ÷ 롤 유효면적</strong>입니다. 예를 들어 전용 24평 아파트의 벽 면적을
             174㎡(79㎡ × 2.2)로 잡고 천장 79㎡를 더하면 253㎡, 여기에 8%를 더한 273㎡가 필요 면적입니다.
-            실크(15㎡/롤)로는 19롤, 합지(13㎡/롤)로는 22롤이 나옵니다.
+            실크(14.5㎡/롤)로는 19롤, 합지(11.5㎡/롤)로는 24롤이 나옵니다.
           </p>
           <p>
             벽지마다 무늬 반복 폭이 달라서 같은 면적이라도 로스가 다릅니다. 큰 무늬나 가로 줄무늬 벽지는
@@ -319,8 +323,8 @@
 
           <h2 id="hidden-cost">견적서에서 빠지기 쉬운 항목</h2>
           <ul class="checklist">
-            <li><b>철거비</b> — 기존 벽지·장판 제거 (24평 기준 20~40만원)</li>
-            <li><b>초배지</b> — 벽면이 거칠 때 한 겹 더 바르는 작업, 별도 청구되는 경우 많음</li>
+            <li><b>철거비</b> — 기존 벽지·장판 제거. 계산기에는 평당 5천원(24평 12만원)을 넣었지만, 벽 상태가 나쁘면 퍼티·평탄화가 평당 1만~2만원 더 붙습니다</li>
+            <li><b>초배지</b> — 벽면이 거칠 때 한 겹 더 바르는 작업. 풀·부자재에 포함해 계산했지만, 퍼티까지 필요하면 추가됩니다</li>
             <li><b>걸레받이·몰딩</b> — 장판 교체 시 재사용 가능하지만 파손되면 교체비 발생</li>
             <li><b>문턱·콘센트 커버</b> — 바닥재 두께가 바뀌면 교체 필요</li>
             <li><b>가구 이동·짐 정리</b> — 보통 고객 부담. 붙박이장은 이동 불가</li>
@@ -329,7 +333,7 @@
 
           <h2 id="self">셀프 도배, 해볼 만할까</h2>
           <p>
-            24평 합지 도배를 직접 하면 자재비 30~50만원에 끝낼 수 있어 업체(100~130만원)보다 60~70만원을 아낄 수 있습니다.
+            24평 합지 도배를 직접 하면 자재·부자재 75~80만원에 끝낼 수 있어 업체 시공(150만원 안팎)보다 70만원 정도를 아낼 수 있습니다.
             다만 초보 기준 <strong>3~4일</strong>이 걸리고, 초배를 생략하거나 풀 농도를 잘못 맞추면
             1~2년 안에 들뜨거나 이음매가 벌어집니다.
           </p>
@@ -376,7 +380,8 @@
 
           <hr>
           <p class="small">
-            단가는 2025~2026년 수도권 기준 일반 자재와 시공의 대략적인 범위입니다.
+            단가는 2025~2026년 시중 현장 견적(수도권·경상권) 기준 일반 자재와 시공의 대략적인 범위입니다.
+            시공비는 업체 시공 품값(최소 일당 25만원)과 철거비 평당 5천원을 넣었고, 걸레받이·몰딩·문컷팅·폐기물 처리비는 빠져 있습니다.
             브랜드·두께·시공 범위에 따라 달라지므로 실제 계약 전 서면 견적을 기준으로 판단하세요.
           </p>
 
@@ -452,11 +457,15 @@
 (function () {
   var PYEONG_M2 = 3.3058;
   var WALL_K = 2.2;          // 벽 면적 계수 (문·창 제외 평균)
+  var SUPPLY_M2 = 1000;      // 풀·초배지·부직포·부자재 (도배 면적 ㎡당)
+  var REMOVAL_PER_PYEONG = 5000;  // 기존 벽지·바닥 철거 (바닥 평당)
+  var MIN_LABOR = 250000;    // 최소 출장 일당
   var $ = function (id) { return document.getElementById(id); };
 
+  // 2025~2026 현장 시세: 합지·실크 품값은 전용면적 평당 기준
   var WALLPAPER = {
-    jipji: { name: '합지', eff: 13, price: 22000, laborPerPyeong: 30000 },
-    silk:  { name: '실크', eff: 15, price: 48000, laborPerPyeong: 38000 }
+    jipji: { name: '합지', eff: 11.5, price: 22000, laborPerPyeong: 25000 },
+    silk:  { name: '실크', eff: 14.5, price: 48000, laborPerPyeong: 42000 }
   };
   var FLOOR = {
     jangpan:  { name: '장판', width: 1.8, pricePerM: 18000, laborPerPyeong: 40000 },
@@ -471,23 +480,35 @@
   function wallpaperCost(type, wallM2, exclusivePyeong) {
     var w = WALLPAPER[type];
     var rolls = Math.max(1, Math.ceil(wallM2 * 1.08 / w.eff));
-    var material = rolls * w.price + Math.round(wallM2 * 600); // 벽지 + 풀·부자재
-    var labor = Math.round(exclusivePyeong * w.laborPerPyeong);
-    return { kind: type, rolls: rolls, material: material, labor: labor, total: material + labor };
+    var paper = rolls * w.price;
+    var supply = Math.round(wallM2 * SUPPLY_M2); // 풀·초배지·부직포
+    var raw = Math.round(exclusivePyeong * w.laborPerPyeong);
+    var labor = Math.max(MIN_LABOR, raw);
+    var removal = Math.round(exclusivePyeong * REMOVAL_PER_PYEONG);
+    return { kind: type, rolls: rolls, paper: paper, supply: supply, material: paper + supply,
+      labor: labor, minApplied: labor > raw, removal: removal,
+      total: paper + supply + labor + removal };
   }
 
   function floorCost(type, floorM2, exclusivePyeong) {
     var f = FLOOR[type];
+    var material, labor, raw;
     if (type === 'jangpan') {
       var meters = Math.max(1, Math.ceil(floorM2 * 1.05 / f.width));
-      var material = meters * f.pricePerM;
-      var labor = Math.round(exclusivePyeong * f.laborPerPyeong);
-      return { kind: type, meters: meters, material: material, labor: labor, total: material + labor };
+      material = meters * f.pricePerM;
+      raw = Math.round(exclusivePyeong * f.laborPerPyeong);
+      labor = Math.max(MIN_LABOR, raw);
+      return { kind: type, meters: meters, material: material, labor: labor, minApplied: labor > raw,
+        removal: Math.round(exclusivePyeong * REMOVAL_PER_PYEONG),
+        total: material + labor + Math.round(exclusivePyeong * REMOVAL_PER_PYEONG) };
     }
     var boxes = Math.max(1, Math.ceil(floorM2 * 1.07 / f.boxArea));
-    var mat2 = boxes * f.boxPrice;
-    var labor2 = Math.round(exclusivePyeong * f.laborPerPyeong);
-    return { kind: type, boxes: boxes, material: mat2, labor: labor2, total: mat2 + labor2 };
+    material = boxes * f.boxPrice;
+    raw = Math.round(exclusivePyeong * f.laborPerPyeong);
+    labor = Math.max(MIN_LABOR, raw);
+    return { kind: type, boxes: boxes, material: material, labor: labor, minApplied: labor > raw,
+      removal: Math.round(exclusivePyeong * REMOVAL_PER_PYEONG),
+      total: material + labor + Math.round(exclusivePyeong * REMOVAL_PER_PYEONG) };
   }
 
   function calc() {
@@ -505,7 +526,8 @@
 
     var material = (wall ? wall.material : 0) + (floor ? floor.material : 0);
     var labor = (wall ? wall.labor : 0) + (floor ? floor.labor : 0);
-    var total = material + labor;
+    var removal = (wall ? wall.removal : 0) + (floor ? floor.removal : 0);
+    var total = material + labor + removal;
 
     $('resTitle').textContent = (wall && floor) ? '도배 + 바닥 예상 비용'
       : wall ? '도배 예상 비용'
@@ -514,7 +536,7 @@
 
     $('resTotal').innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
     $('resSubTotal').textContent = '자재 ' + Math.round(material).toLocaleString('ko-KR') + '원 + 시공 '
-      + Math.round(labor).toLocaleString('ko-KR') + '원';
+      + Math.round(labor).toLocaleString('ko-KR') + '원 + 철거 ' + Math.round(removal).toLocaleString('ko-KR') + '원';
     $('resExcl').textContent = exclusivePyeong.toFixed(1) + '평 (' + floorM2.toFixed(1) + '㎡)';
     $('resWallM2').textContent = withCeiling
       ? wallM2.toFixed(0) + '㎡ (천장 포함)'
@@ -523,7 +545,7 @@
     if (wall) {
       $('resRolls').textContent = wall.rolls + '롤 (' + WALLPAPER[wallSel].name + ')';
       $('rowWallMat').textContent = won(wall.material);
-      $('rowWallLabor').textContent = won(wall.labor);
+      $('rowWallLabor').textContent = won(wall.labor) + (wall.minApplied ? ' (최소 일당)' : '');
     } else {
       $('resRolls').textContent = '계산 안 함';
       $('rowWallMat').textContent = '—';
@@ -537,13 +559,15 @@
         $('resFloorQty').textContent = '강마루 ' + floor.boxes + '박스';
       }
       $('rowFloorMat').textContent = won(floor.material);
-      $('rowFloorLabor').textContent = won(floor.labor);
+      $('rowFloorLabor').textContent = won(floor.labor) + (floor.minApplied ? ' (최소 일당)' : '');
     } else {
       $('resFloorQty').textContent = '계산 안 함';
       $('rowFloorMat').textContent = '—';
       $('rowFloorLabor').textContent = '—';
     }
+    $('rowRemoval').textContent = removal ? won(removal) : '—';
     $('resMaterial').textContent = won(material);
+    $('resLaborTotal').textContent = won(labor + removal);
 
     // 같은 면적에서의 조합별 비교
     var jipji = wallpaperCost('jipji', wallM2, exclusivePyeong);

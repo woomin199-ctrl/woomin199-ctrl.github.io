@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>벽지 소요량 계산기 — 도배 롤 수·인건비(품) 견적 | 인테리어 계산소</title>
-<meta name="description" content="평수와 천장고만 넣으면 벽면적과 벽지 롤 수를 자동으로 계산합니다. 합지 소폭·광폭, 실크, 풀바른 벽지의 롤 수와 자재비·인건비(품)를 같은 면적에서 비교하세요.">
+<meta name="description" content="평수와 천장고만 넣으면 벽면적과 벽지 롤 수를 자동으로 계산합니다. 합지·실크, 풀바른 벽지, 셀프 시공의 자재비·품값·철거비를 2025~2026년 현장 시세로 비교하세요.">
 <meta name="keywords" content="벽지 소요량 계산기, 도배 롤 계산, 벽지 롤 수, 합지 광폭 롤 수, 실크벽지 롤, 풀바른 벽지, 도배 인건비, 도배 품값">
 <meta name="author" content="인테리어 계산소">
 <meta name="robots" content="index,follow">
@@ -58,8 +58,10 @@
       "acceptedAnswer": { "@type": "Answer", "text": "폭이 다릅니다. 소폭은 폭 106cm로 벽 높이만큼 잘라 쓰고 이음매가 벽마다 3~6장 생깁니다. 광폭은 폭 180cm라 이음매가 1~2장으로 줄고 시공이 빠르며 롤 수가 절반 가까이 줄어듭니다. 대신 광폭은 롤 단가가 높고, 벽 높이가 2.4m를 넘거나 곡면이 많은 집에서는 손실이 커집니다." } },
     { "@type": "Question", "name": "풀바른 벽지가 일반 도배보다 싼가요?",
       "acceptedAnswer": { "@type": "Answer", "text": "자재비는 롤당 8,000~10,000원 비싸지만 풀 칠하는 시간이 없어 인건비(품값)가 평당 4,000~6,000원 낮습니다. 24평 기준으로 총액 차이는 10만원 안쪽이고, 공정이 하루 빨리 끝나는 장점이 있습니다. 다만 벽면이 고르지 않으면 초배와 퍼티가 더 필요합니다." } },
-    { "@type": "Question", "name": "도배 인건비(품)는 보통 평당 얼마인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "2025~2026년 기준 합지 도배는 평당 2만5천~3만5천원, 실크는 평당 3만5천~4만5천원이 일반적입니다. 여기에 철거·초배·걸레받이·몰딩 작업이 붙으면 별도로 책정됩니다. 자재를 직접 사고 시공만 맡기는 '품만' 견적은 이 값에 가깝습니다." } }
+    { "@type": "Question", "name": "도배 인건비(품값)는 보통 평당 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2025~2026년 기준 도배사 일당은 25만~30만원이고, 품값만 보면 합지 도배는 전용면적 평당 2만5천원, 실크는 평당 4만~4만5천원 선입니다. 여기에 기존 벽지 철거·바탕면 보수가 평당 5천원 붙고, 방 하나 같은 작은 공간은 최소 출장비 25만원이 적용됩니다. 전용 27평 실크 전체 도배는 자재·부자재까지 250만~290만원입니다." } },
+    { "@type": "Question", "name": "27평 아파트 실크 도배는 얼마 정도인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용 27평(공급 34평형 안팎) 기준으로 실크벽지 업체 시공은 2025~2026년 시세로 250만~300만원 선입니다. 벽지 자재 약 106만원, 풀·초배지·부직포 약 29만원, 도배사 품값 약 113만원, 기존 벽지 철거·바탕면 보수 약 14만원으로 나뉩니다. 같은 면적 합지는 160만~180만원 선입니다." } }
   ]
 }
 </script>
@@ -101,7 +103,8 @@
     <h1>벽지 소요량 계산기</h1>
     <p class="lead">
       평수와 천장고만 넣으면 벽 면적이 나오고, 벽지 종류를 고르면 롤 수가 바로 나옵니다.
-      합지 소폭·광폭과 실크, 풀바른 벽지의 <strong>자재비와 인건비(품)</strong>를 같은 면적에서 비교해 보세요.
+      합지 소폭·광폭과 실크의 <strong>자재비·품값·철거비를 업체 시공 견적 기준</strong>으로 계산하고,
+      풀바른 벽지나 셀프 시공은 자재 중심으로 따로 볼 수 있습니다.
     </p>
   </div>
 
@@ -122,7 +125,7 @@
               <button type="button" role="tab" data-mode="pyeong" aria-selected="true">평수로 입력</button>
               <button type="button" role="tab" data-mode="measure" aria-selected="false">실측 치수로</button>
             </div>
-            <span class="field-sub" id="modeHint">평수만 알면 됩니다. 벽 면적은 바닥면적 × 2.2(벽 계수) × 천장고 보정으로 계산합니다.</span>
+            <span class="field-sub" id="modeHint">전용면적 기준입니다. 벽 면적은 바닥면적 × 2.2(벽 계수) × 천장고 보정으로 계산합니다.</span>
           </div>
 
           <div id="pyeongFields" class="field-group">
@@ -207,15 +210,16 @@
           <div class="field">
             <span class="field-label" id="workLabel">시공 방식</span>
             <div class="segmented" role="tablist" aria-labelledby="workLabel">
-              <button type="button" role="tab" data-work="normal" aria-selected="true">일반 도배(풀 칠)</button>
+              <button type="button" role="tab" data-work="normal" aria-selected="true">업체 시공</button>
               <button type="button" role="tab" data-work="prepasted" aria-selected="false">풀바른 벽지</button>
+              <button type="button" role="tab" data-work="self" aria-selected="false">셀프 시공</button>
             </div>
-            <span class="field-sub" id="workHint">일반 도배는 현장에서 풀을 만들어 바릅니다. 풀바른 벽지는 풀이 미리 발라져 있어 자재비가 높고 품값이 낮습니다.</span>
+            <span class="field-sub" id="workHint">업체 시공은 도배사 품값(최소 일당 25만원)과 기존 벽지 철거까지 포함한 견적입니다. 풀바른 벽지는 풀이 미리 발라져 롤 단가가 높고 품값이 낮습니다.</span>
           </div>
 
           <div class="note-box">
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
-            <p>롤 수에는 무늬 맞춤 로스 8%가 들어 있습니다. 계산 결과에는 <b>철거·초배·걸레받이</b>가 포함되지 않습니다.</p>
+            <p>롤 수에는 무늬 맞춤 로스 8%가 들어 있습니다. 업체 시공은 <b>풀·초배지·부직포, 기존 벽지 철거·바탕면 보수</b>까지 포함하고, <b>걸레받이·몰딩 교체와 가구 이동</b>은 빠져 있습니다.</p>
           </div>
         </section>
       </div>
@@ -223,16 +227,19 @@
       <div class="result-col">
         <section class="result-card" aria-labelledby="resTitle" aria-live="polite">
           <div class="result-top">
-            <p class="label" id="resTitle">도배 예상 비용 (자재 + 품)</p>
+            <p class="label" id="resTitle">도배 예상 비용 (자재 + 품값 + 철거)</p>
             <p class="amount" id="resTotal">0<small>원</small></p>
-            <p class="sub" id="resSubTotal">자재 0원 + 인건비 0원</p>
+            <p class="sub" id="resSubTotal">자재 0원 + 품값 0원 + 철거 0원</p>
           </div>
           <div class="result-body">
             <div class="kv"><span class="k">도배 면적</span><span class="v" id="resArea">0㎡</span></div>
             <div class="kv"><span class="k">벽 면적 / 천장</span><span class="v" id="resWall">0㎡ / 0㎡</span></div>
             <div class="kv"><span class="k">벽지 소요량</span><span class="v" id="resRolls">0롤</span></div>
-            <div class="kv"><span class="k">자재비 (벽지+풀·부자재)</span><span class="v" id="resMaterial">0원</span></div>
-            <div class="kv"><span class="k">인건비 (품값)</span><span class="v" id="resLabor">0원</span></div>
+            <div class="kv"><span class="k">벽지 자재</span><span class="v" id="resPaper">0원</span></div>
+            <div class="kv"><span class="k">풀·초배지·부직포</span><span class="v" id="resSupply">0원</span></div>
+            <div class="kv"><span class="k">자재 합계</span><span class="v" id="resMaterial">0원</span></div>
+            <div class="kv"><span class="k">품값 (인건비)</span><span class="v" id="resLabor">0원</span></div>
+            <div class="kv"><span class="k">철거·바탕면 보수</span><span class="v" id="resRemoval">0원</span></div>
             <div class="kv strong"><span class="k">합계</span><span class="v" id="resSum">0원</span></div>
 
             <h3 class="mt-24" style="font-size:14px">벽지별 롤 수와 총액 비교</h3>
@@ -271,6 +278,11 @@
             벽 174㎡ + 천장 79㎡ = 253㎡, 여기에 8%를 더한 273㎡가 필요 면적입니다.
             273 ÷ 11.5 = 23.7이므로 <strong>24롤</strong>입니다. 계산기에 24평을 넣고 천장 체크를 켜면 같은 숫자가 나옵니다.
           </p>
+          <p>
+            부동산에서 '27평'이라고 하면 대개 공급면적입니다. 공급 27평의 전용은 20평 안팎이고,
+            <strong>공급 34평형이 전용 27평</strong> 정도입니다. 도배 면적과 직접 맞닿는 것은 전용면적이므로,
+            계산기에는 전용면적을 넣으세요. 매물에 공급면적만 적혀 있으면 전용률 75%로 곱해 보세요.
+          </p>
 
           <div class="table-wrap mt-24">
             <table class="data">
@@ -280,7 +292,7 @@
                 <tr><td>합지 소폭</td><td>1.06m × 12.5m</td><td class="num">13.3㎡</td><td class="num">11.5㎡</td><td class="num">1.8~2.6만원</td></tr>
                 <tr><td>합지 광폭</td><td>1.80m × 15m</td><td class="num">27.0㎡</td><td class="num">23.0㎡</td><td class="num">4~6만원</td></tr>
                 <tr><td>실크 소폭</td><td>1.06m × 15.5m</td><td class="num">16.4㎡</td><td class="num">14.5㎡</td><td class="num">4~6만원</td></tr>
-                <tr><td>실크 광폭</td><td>1.80m × 20m</td><td class="num">36.0㎡</td><td class="num">30.0㎡</td><td class="num">8~11만원</td></tr>
+                <tr><td>실크 광폭</td><td>1.80m × 20m</td><td class="num">36.0㎡</td><td class="num">30.0㎡</td><td class="num">9.5~11만원</td></tr>
               </tbody>
             </table>
           </div>
@@ -321,7 +333,7 @@
               <thead><tr><th>항목</th><th>일반 도배</th><th>풀바른 벽지</th></tr></thead>
               <tbody>
                 <tr><td>롤 단가</td><td>약 2.2만원</td><td>약 3.0만원</td></tr>
-                <tr><td>품값 (평당)</td><td>2.6만원</td><td>2.1만원</td></tr>
+                <tr><td>품값 (평당)</td><td>2.5만원</td><td>2.0만원</td></tr>
                 <tr><td>공정 기간</td><td>1.5~2일</td><td>1일</td></tr>
                 <tr><td>초보 셀프 난이도</td><td>풀 농도·풀칠이 어려움</td><td>상대적으로 쉬움</td></tr>
                 <tr><td>주의</td><td>풀 양 조절 실패 시 들뜸</td><td>벽면 요철에 약함, 붙이는 속도가 중요</td></tr>
@@ -334,19 +346,29 @@
             일반 도배로 품값을 올려 잡는 편이 결과가 좋습니다.
           </p>
 
-          <h2 id="labor">인건비(품)는 어떻게 정해지나</h2>
+          <h2 id="labor">인건비(품값)는 어떻게 정해지나</h2>
           <p>
-            도배 품값은 대개 <strong>바닥(전용) 평수 × 평당 단가</strong>로 정해집니다. 문제는 업체마다
-            '평수'를 다르게 잡는다는 점입니다. 바닥면적으로 잡는 곳, 벽 면적을 3.3으로 나눈 곳,
-            천장을 따로 더하는 곳이 모두 있습니다.
+            도배 품값은 원래 <strong>도배사 일당 × 투입 인원 × 일수</strong>로 잡고, 그것을 바닥(전용) 평수로 나눠
+            '평당 품값'으로 부르는 것이 일반적입니다. 2025~2026년 도배사 일당은 25만~30만원 선이고,
+            실크는 벽지가 무거워 하루에 붙이는 양이 합지의 절반 정도라 같은 평수라도 품값이 높습니다.
+            이 계산기는 바닥(전용) 평수에 아래 평당 품값을 곱하고, 25만원을 최소 출장 일당으로 잡습니다.
           </p>
           <ul>
-            <li><strong>바닥 기준</strong> — 24평 × 평당 2.6만원(합지) = 62만원. 가장 흔하고 계산이 쉽습니다. 실크는 평당 3.4만원 정도입니다.</li>
-            <li><strong>벽 면적 기준</strong> — 벽 253㎡ ÷ 3.3 = 77평 × 3만원 = 231만원. 이렇게 부르면 과대 견적입니다.</li>
-            <li><strong>품만 (자재 별도)</strong> — 자재를 직접 사면 시공만 맡기며, 보통 평당 2만~2.8만원 선입니다.</li>
+            <li><strong>합지</strong> — 평당 2만5천원. 전용 27평이면 1.5~2품(1~2일)로 68만원 안팎입니다.</li>
+            <li><strong>실크</strong> — 평당 4만~4만2천원. 전용 27평은 도배사 2명 × 2일(일당 28만원 기준)로 113만원 안팎입니다.</li>
+            <li><strong>최소 출장비 25만원</strong> — 방 한 칸만 도배해도 도배사는 하루를 비우기 때문에 1일 일당 밑으로는 잘 내려가지 않습니다. 원룸·부분 도배가 평당으로는 비싸게 느껴지는 이유입니다.</li>
+            <li><strong>철거·바탕면 보수</strong> — 기존 벽지 제거는 평당 5천원(전용 27평 13만5천원)으로 따로 잡습니다. 실크 벽지를 새로 바를 때는 반드시 뜯어내야 하고, 초배지·부직포·풀은 '풀·초배지·부직포' 항목에 들어 있습니다.</li>
+            <li><strong>업체 이윤·부가세</strong> — 위 값은 시공 원가에 가까운 금액입니다. 업체 견적에는 보통 이윤과 부가세가 더해져 10~20% 올라갑니다.</li>
           </ul>
           <p>
-            견적서에 <strong>품값의 기준 평수와 단가</strong>가 적혀 있는지 확인하세요. '24평 도배 ○○만원'처럼
+            전용 27평(공급 34평형 안팎) 아파트 전체를 실크 소폭으로 도배할 때 이 계산기 기준 내역은 이렇습니다.
+            벽지 자재 106만원 + 풀·초배지·부직포 29만원 + 품값 113만원 + 철거·바탕면 보수 14만원 =
+            <strong>약 261만원</strong>입니다. 여기에 걸레받이·몰딩 교체, 가구 이동, 곰팡이·결로 보수가 붙으면
+            300만원을 넘고, 자재를 직접 사고 시공만 맡기면 150만원 안쪽으로 내려갑니다.
+            받은 견적이 이보다 훨씬 싸다면 철거·초배가 빠졌는지부터 확인하세요.
+          </p>
+          <p>
+            견적서에 <strong>품값의 기준 평수와 단가</strong>가 적혀 있는지 확인하세요. '27평 도배 ○○만원'처럼
             총액만 적혀 있으면, 자재비와 인건비를 나눠 달라고 요청하는 것이 좋습니다.
             나중에 자재를 바꾸거나 일부만 다시 할 때 기준이 됩니다.
           </p>
@@ -396,7 +418,9 @@
               <summary>천장 도배를 빼면 얼마나 아끼나요?</summary>
               <div class="a"><p>
                 24평 기준 천장 면적은 약 79㎡로, 전체 도배 면적의 약 30%입니다.
-                합지 소폭 기준 7롤 정도가 줄어 자재비 15만원, 품값 20만원 안팎이 절약됩니다.
+                합지 소폭 기준 7롤과 부자재 8만원 정도가 줄어 자재비 20만원 안팎이 절약됩니다.
+                다만 품값과 철거비는 바닥 평수로 잡기 때문에 천장을 빼도 거의 그대로이고,
+                실제로는 천장 작업이 손이 많이 가 평당 품값을 조금 더 부르는 경우도 있습니다.
                 다만 아파트는 천장까지 도배하는 것이 일반적이고, 천장을 빼면 벽과 천장의 색·질감 차이가 보입니다.
               </p></div>
             </details>
@@ -419,8 +443,8 @@
 
           <hr>
           <p class="small">
-            롤 단가와 품값은 2025~2026년 수도권 기준 일반 자재·시공의 대략적인 범위입니다.
-            브랜드, 벽지 등급, 지역, 현장 여건에 따라 달라지므로 계약 전 서면 견적을 기준으로 판단하세요.
+            롤 단가와 품값은 2025~2026년 시중 현장 견적(수도권·경상권 포함) 기준의 대략적인 범위입니다.
+            브랜드, 벽지 등급, 지역, 현장 여건(곰팡이·결로·가구 이동)에 따라 달라지므로 계약 전 서면 견적을 기준으로 판단하세요.
           </p>
 
           <div class="cta-row">
@@ -503,15 +527,17 @@
   var WALL_K = 2.2;        // 일반 아파트 벽 면적 계수
   var BASE_H = 2.3;        // 계수 기준 천장고
   var LOSS = 1.08;         // 무늬 맞춤·모서리 로스 8%
-  var GLUE_PER_M2 = 500;   // 풀·부자재 (㎡당)
+  var SUPPLY_M2 = 1000;    // 풀·초배지·부직포·부자재 (도배 면적 ㎡당)
+  var REMOVAL_PER_PYEONG = 5000;   // 기존 벽지 철거·바탕면 보수 (바닥 평당)
+  var MIN_LABOR = 250000;  // 도배사 최소 출장 일당
   var $ = function (id) { return document.getElementById(id); };
 
-  // labor: 바닥(전용) 평수 기준 평당 품값
+  // price: 롤 단가, labor: 바닥(전용) 평수 기준 평당 품값 — 2025~2026년 현장 시세
   var PAPER = {
-    'jipji-narrow': { name: '합지 소폭', eff: 11.5, price: 22000, labor: 26000 },
-    'jipji-wide':   { name: '합지 광폭', eff: 23.0, price: 45000, labor: 24000 },
-    'silk-narrow':  { name: '실크 소폭', eff: 14.5, price: 48000, labor: 34000 },
-    'silk-wide':    { name: '실크 광폭', eff: 30.0, price: 92000, labor: 32000 }
+    'jipji-narrow': { name: '합지 소폭', eff: 11.5, price: 22000, labor: 25000 },
+    'jipji-wide':   { name: '합지 광폭', eff: 23.0, price: 45000, labor: 23000 },
+    'silk-narrow':  { name: '실크 소폭', eff: 14.5, price: 48000, labor: 42000 },
+    'silk-wide':    { name: '실크 광폭', eff: 30.0, price: 105000, labor: 40000 }
   };
   var ORDER = ['jipji-narrow', 'jipji-wide', 'silk-narrow', 'silk-wide'];
 
@@ -542,13 +568,24 @@
   function estimate(key, a, work) {
     var p = PAPER[key];
     var prepasted = (work === 'prepasted');
+    var self = (work === 'self');
     var need = a.total * LOSS;
     var rolls = Math.max(1, Math.ceil(need / p.eff));
     var rollPrice = p.price + (prepasted ? 8000 : 0);
-    var material = rolls * rollPrice + Math.round(a.total * GLUE_PER_M2);
-    var laborPerPyeong = prepasted ? Math.max(18000, p.labor - 5000) : p.labor;
-    var labor = Math.round((a.floor / PYEONG_M2) * laborPerPyeong);
-    return { key: key, name: p.name, rolls: rolls, material: material, labor: labor, total: material + labor };
+    var paper = rolls * rollPrice;
+    var supply = Math.round(a.total * SUPPLY_M2);
+    var pyeong = a.floor / PYEONG_M2;
+    var labor = 0, removal = 0, minApplied = false;
+    if (!self) {
+      var per = prepasted ? Math.max(15000, p.labor - 5000) : p.labor;
+      var raw = Math.round(pyeong * per);
+      labor = Math.max(MIN_LABOR, raw);
+      minApplied = labor > raw;
+      removal = Math.round(pyeong * REMOVAL_PER_PYEONG);
+    }
+    return { key: key, name: p.name, rolls: rolls, paper: paper, supply: supply,
+      material: paper + supply, labor: labor, removal: removal, minApplied: minApplied,
+      total: paper + supply + labor + removal };
   }
 
   function calc() {
@@ -557,13 +594,19 @@
     var r = estimate(key, a, state.work);
 
     $('resTotal').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
-    $('resSubTotal').textContent = '자재 ' + Math.round(r.material).toLocaleString('ko-KR')
-      + '원 + 인건비 ' + Math.round(r.labor).toLocaleString('ko-KR') + '원';
+    $('resSubTotal').textContent = state.work === 'self'
+      ? '자재 ' + Math.round(r.material).toLocaleString('ko-KR') + '원 · 셀프 시공(인건비 제외)'
+      : '자재 ' + Math.round(r.material).toLocaleString('ko-KR')
+        + '원 + 품값 ' + Math.round(r.labor).toLocaleString('ko-KR')
+        + '원 + 철거 ' + Math.round(r.removal).toLocaleString('ko-KR') + '원';
     $('resArea').textContent = a.total.toFixed(1) + '㎡ (' + (a.total / PYEONG_M2).toFixed(1) + '평)';
     $('resWall').textContent = a.wall.toFixed(0) + '㎡ / ' + (a.ceiling ? a.ceiling.toFixed(0) + '㎡' : '없음');
     $('resRolls').textContent = r.rolls + '롤 (' + PAPER[key].name + ')';
+    $('resPaper').textContent = won(r.paper);
+    $('resSupply').textContent = won(r.supply);
     $('resMaterial').textContent = won(r.material);
-    $('resLabor').textContent = won(r.labor);
+    $('resLabor').textContent = state.work === 'self' ? '—' : won(r.labor) + (r.minApplied ? ' (최소 일당)' : '');
+    $('resRemoval').textContent = state.work === 'self' ? '—' : won(r.removal);
     $('resSum').textContent = won(r.total);
 
     var body = '';
@@ -577,7 +620,9 @@
         + '</tr>';
     });
     body += '<tr><td colspan="3" class="small" style="text-align:left;color:var(--muted);font-weight:500;padding-top:8px">'
-      + (state.work === 'prepasted' ? '풀바른 벽지 기준 (롤 단가 +8,000원, 품값 −5,000원/평)' : '일반 도배 기준 (풀 칠 포함)')
+      + (state.work === 'prepasted' ? '풀바른 벽지 업체 시공 기준 (롤 단가 +8,000원, 품값 −5,000원/평)'
+        : state.work === 'self' ? '셀프 시공 기준 (자재·부자재만, 인건비·철거 제외)'
+        : '업체 시공 기준 (품값·기존 벽지 철거 포함)')
       + '</td></tr>';
     $('cmpBody').innerHTML = body;
 
@@ -610,7 +655,7 @@
       $('measureFields').hidden = isPyeong;
       $('heightField').hidden = !isPyeong;
       $('modeHint').textContent = isPyeong
-        ? '평수만 알면 됩니다. 벽 면적은 바닥면적 × 2.2(벽 계수) × 천장고 보정으로 계산합니다.'
+        ? '전용면적 기준입니다. 벽 면적은 바닥면적 × 2.2(벽 계수) × 천장고 보정으로 계산합니다.'
         : '벽 면적을 직접 입력합니다. 실제 치수로 재면 가장 정확합니다.';
       calc();
     });
@@ -624,7 +669,9 @@
       btn.setAttribute('aria-selected', 'true');
       $('workHint').textContent = state.work === 'prepasted'
         ? '풀바른 벽지는 롤 단가가 8,000원 높고, 품값이 평당 5,000원 낮게 계산됩니다. 공정이 하루 짧습니다.'
-        : '일반 도배는 현장에서 풀을 개어 바릅니다. 자재비가 낮고 품값이 높습니다.';
+        : state.work === 'self'
+          ? '셀프 시공은 자재·부자재만 계산합니다. 인건비·철거가 빠지고, 초배·풀칠은 직접 하게 됩니다.'
+          : '업체 시공은 도배사 품값(최소 일당 25만원)과 기존 벽지 철거·바탕면 보수까지 포함합니다.';
       calc();
     });
   });
