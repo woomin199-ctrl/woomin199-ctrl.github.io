@@ -125,7 +125,7 @@
             <span class="field-sub" id="modeHint">평수만 알면 됩니다. 벽 면적은 바닥면적 × 2.2(벽 계수) × 천장고 보정으로 계산합니다.</span>
           </div>
 
-          <div id="pyeongFields">
+          <div id="pyeongFields" class="field-group">
             <div class="field">
               <label for="pyeong">전용면적</label>
               <div class="input-group">
@@ -577,7 +577,7 @@
         + '</tr>';
     });
     body += '<tr><td colspan="3" class="small" style="text-align:left;color:var(--muted);font-weight:500;padding-top:8px">'
-      + (state.work === 'prepasted' ? '풀바른 벽지 기준 (롤 단가 +8,000원, 품값 −6,000원/평)' : '일반 도배 기준 (풀 칠 포함)')
+      + (state.work === 'prepasted' ? '풀바른 벽지 기준 (롤 단가 +8,000원, 품값 −5,000원/평)' : '일반 도배 기준 (풀 칠 포함)')
       + '</td></tr>';
     $('cmpBody').innerHTML = body;
 
@@ -623,7 +623,7 @@
       workBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
       btn.setAttribute('aria-selected', 'true');
       $('workHint').textContent = state.work === 'prepasted'
-        ? '풀바른 벽지는 롤 단가가 8,000원 높고, 품값이 평당 6,000원 낮게 계산됩니다. 공정이 하루 짧습니다.'
+        ? '풀바른 벽지는 롤 단가가 8,000원 높고, 품값이 평당 5,000원 낮게 계산됩니다. 공정이 하루 짧습니다.'
         : '일반 도배는 현장에서 풀을 개어 바릅니다. 자재비가 낮고 품값이 높습니다.';
       calc();
     });
