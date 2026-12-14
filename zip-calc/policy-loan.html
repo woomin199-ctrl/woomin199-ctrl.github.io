@@ -452,6 +452,11 @@
   function areaText(s) {
     return s.area === 'lte85' ? '85㎡ 이하' : (s.area === 'lte100' ? '85~100㎡' : '100㎡ 초과');
   }
+  function josa(name) {
+    var c = name.charCodeAt(name.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '는';
+    return ((c - 0xAC00) % 28 === 0) ? '는' : '은';
+  }
 
   function state() {
     var type = $('houseType').value;
@@ -626,6 +631,7 @@
       h += '<div class="pl-figure"><span>자격 판정</span><strong>대출 불가</strong></div>';
       h += '<ul class="pl-why">' + p.why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>';
       h += '<div class="pl-rows"><div class="pl-row"><span>기본금리 참고</span><b>연 ' + p.rate.toFixed(2) + '%</b></div></div>';
+      return h;
     } else {
       h += '<div class="pl-figure"><span>예상 최대 한도</span><strong>' + man(p.limit) + '</strong></div>';
       h += '<div class="pl-rows">';
@@ -636,7 +642,7 @@
       h += '</div>';
     }
     h += '<ul class="pl-fine">' + p.fine.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>';
-    if (p.notes.length) {
+    if (p.ok && p.notes.length) {
       h += '<ul class="pl-fine">' + p.notes.map(function (n) { return '<li>※ ' + n + '</li>'; }).join('') + '</ul>';
     }
     return h;
@@ -667,7 +673,7 @@
       body += '<tr' + (p.ok && best === p ? ' class="hi"' : '') + '><td>' + p.name + (p.ok && best === p ? ' <span class="pl-tag">최저</span>' : '') + '</td>'
         + '<td>' + (p.ok ? '가능' : '불가') + '</td>'
         + '<td>' + (p.ok ? man(p.limit) : '—') + '</td>'
-        + '<td>' + (p.ok ? '연 ' + p.rateNet.toFixed(2) + '%' : '연 ' + p.rate.toFixed(2) + '%') + '</td>'
+        + '<td>' + (p.ok ? '연 ' + p.rateNet.toFixed(2) + '%' : '—') + '</td>'
         + '<td>' + (p.ok ? Math.round(p.month).toLocaleString('ko-KR') + '원' : '—') + '</td>'
         + '<td>' + (p.ok ? wonEok(p.interest) : '—') + '</td>'
         + '<td>' + (p.ok ? man(p.own) : '—') + '</td></tr>';
@@ -682,7 +688,7 @@
       sum = '<h3>이 조건에서 가장 유리한 상품</h3><p><strong>' + best.name + '</strong> — 한도 ' + man(best.limit) + ', 금리 연 ' + best.rateNet.toFixed(2) + '%, 월 ' + Math.round(best.month).toLocaleString('ko-KR') + '원(' + best.term + '년 원리금균등)입니다.';
       var others = list.filter(function (x) { return x.ok && x !== best; });
       if (others.length) {
-        sum += ' 같은 조건에서 ' + others.map(function (x) { return x.name + '는 월 ' + Math.round(x.month).toLocaleString('ko-KR') + '원'; }).join(', ') + '입니다.';
+        sum += ' 같은 조건에서 ' + others.map(function (x) { return x.name + josa(x.name) + ' 월 ' + Math.round(x.month).toLocaleString('ko-KR') + '원'; }).join(', ') + '입니다.';
       }
       sum += '</p>';
       if (c.ok) {
