@@ -459,6 +459,42 @@ details.qa[open] summary { border-bottom: 1px solid var(--border); margin-bottom
 .related span { font-size: 12.5px; color: var(--muted); }
 .related .arrow { color: var(--brand); font-weight: 700; font-size: 13px; margin-top: 4px; }
 
+/* 정책대출 3종 비교 카드 */
+.pl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.pl-card {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+.pl-card.best { border-color: var(--brand-line); box-shadow: var(--shadow-md); }
+.pl-card.off { background: var(--surface-2); }
+.pl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.pl-head h3 { font-size: 17px; letter-spacing: -.03em; }
+.pl-head small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.pl-badge {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+}
+.pl-badge.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 25%, transparent); }
+.pl-badge.no { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 22%, transparent); }
+.pl-figure { padding: 12px 14px; border-radius: var(--radius-xs); background: var(--surface-2); border: 1px solid var(--border); }
+.pl-figure > span { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.pl-figure strong {
+  display: block; margin-top: 3px; font-size: 21px; letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.pl-figure strong em { font-style: normal; font-size: .62em; font-weight: 700; color: var(--muted); margin-left: 3px; }
+.pl-rows { display: grid; gap: 0; }
+.pl-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 13.5px; }
+.pl-row > span { color: var(--text-2); font-weight: 600; }
+.pl-row > b { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.pl-row > b small { display: block; font-weight: 600; font-size: 11.5px; color: var(--muted); margin-top: 2px; white-space: normal; }
+.pl-why { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; font-size: 12.5px; color: var(--danger); font-weight: 600; }
+.pl-why li::before { content: "· "; }
+.pl-fine { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.pl-fine li { margin: 0; }
+.pl-tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-ink); }
+
 /* 면책 */
 .disclaimer {
   margin-top: 20px; padding: 14px 16px; border-radius: var(--radius-xs);
@@ -517,6 +553,7 @@ details.qa[open] summary { border-bottom: 1px solid var(--border); margin-bottom
   .panel { padding: 18px; }
   .result-main { padding: 20px; }
   .grid-3 { grid-template-columns: 1fr 1fr; }
+  .pl-grid { grid-template-columns: 1fr; }
   .change { grid-template-columns: 1fr; gap: 10px; }
   .change .marker { width: 30px; height: 30px; }
   table { font-size: 13px; }
