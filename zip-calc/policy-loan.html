@@ -548,6 +548,7 @@
   function ltvNote(s, ltv, d) {
     var t = 'LTV ' + ltv + '%';
     if (ltv === 80) t += ' (생애최초)';
+    else if (ltv === 65) t += ' (비아파트)';
     else if (s.first) t += ' (수도권·규제지역 생애최초)';
     t += d.amount > 0 ? ' · 방공제 ' + man(d.amount) + ' 차감' : ' · 방공제 0원(' + d.why + ')';
     return t;
