@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택 취득세 계산기 2026~2027 — 1주택 1~3%·다주택 중과·생애최초 감면</title>
+<meta name="description" content="2026년 지방세법 세율로 주택 취득세를 계산합니다. 6억~9억 누진세율, 2·3주택 중과(8%·12%), 지방교육세·농어촌특별세 분리, 생애최초 감면(200만·300만), 잔금일부터 60일 납부기한까지.">
+<meta name="keywords" content="취득세 계산기, 주택 취득세, 취득세율 2026, 생애최초 취득세 감면, 다주택 취득세 중과, 지방교육세, 농어촌특별세, 2027 취득세">
+<meta name="author" content="집계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/zip-calc/acquisition-tax.html">
+<meta name="theme-color" content="#0a1e3c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주택 취득세 계산기 2026~2027 — 1주택 1~3%·다주택 중과·생애최초 감면">
+<meta property="og:description" content="2026년 지방세법 세율로 주택 취득세를 계산합니다. 6억~9억 누진세율, 2·3주택 중과(8%·12%), 지방교육세·농어촌특별세 분리, 생애최초 감면(200만·300만), 잔금일부터 60일 납부기한까지.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/zip-calc/acquisition-tax.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/zip-calc/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="집계산기 — 부동산 필수 계산기 4종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주택 취득세 계산기 2026~2027 — 1주택 1~3%·다주택 중과·생애최초 감면">
+<meta name="twitter:description" content="2026년 지방세법 세율로 주택 취득세를 계산합니다. 6억~9억 누진세율, 2·3주택 중과(8%·12%), 지방교육세·농어촌특별세 분리, 생애최초 감면(200만·300만), 잔금일부터 60일 납부기한까지.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/zip-calc/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261214a">
+<script>try{var t=localStorage.getItem('zip-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주택 취득세 계산기",
+      "url": "https://woomin199-ctrl.github.io/zip-calc/acquisition-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "주택 매매 취득세율(1~3%), 2·3주택 중과(8%·12%), 지방교육세, 농어촌특별세, 생애최초 감면을 반영해 취득세 총액을 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "집계산기", "item": "https://woomin199-ctrl.github.io/zip-calc/" },
+        { "@type": "ListItem", "position": 2, "name": "취득세 계산기", "item": "https://woomin199-ctrl.github.io/zip-calc/acquisition-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "취득세는 언제까지 내야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "유상거래로 주택을 취득하면 잔금 지급일(등기 전에 잔금을 치렀다면 그 날)부터 60일 이내에 신고·납부해야 합니다. 기한을 넘기면 납부지연가산세가 붙습니다." } },
+        { "@type": "Question", "name": "6억 원 초과 9억 원 이하 주택의 취득세율은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "세율(%) = 취득가액(억 원) × 2/3 − 3으로 계산합니다. 예를 들어 7억 원이면 1.6667%, 8억 원이면 2.3333%가 적용됩니다. 6억 원 이하는 1%, 9억 원 초과는 3%입니다." } },
+        { "@type": "Question", "name": "농어촌특별세는 언제 붙나요?", "acceptedAnswer": { "@type": "Answer", "text": "전용면적 85㎡를 초과하는 주택을 취득할 때 붙습니다. 표준세율 구간은 취득가액의 0.2%, 8% 중과는 0.6%, 12% 중과는 1.0%입니다. 85㎡ 이하는 비과세입니다." } },
+        { "@type": "Question", "name": "생애최초 취득세 감면은 2027년에도 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "받을 수 있습니다. 현행 지방세특례제한법 제36조의3의 적용기한이 2028년 12월 31일까지입니다. 본인과 배우자가 주택을 소유한 적이 없고 12억 원 이하 주택을 유상취득하면 200만 원(전용 60㎡ 이하 소형주택·인구감소지역 300만 원) 한도로 감면합니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4158374258741071" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="집계산기 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6 12 3.5l8.6 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><rect x="9" y="12.4" width="6" height="5.2" rx="1.1" fill="#fff" stroke="none"/><path d="M10.6 13.9v.1M13.4 13.9v.1M10.6 16.1v.1M13.4 16.1v.1" stroke="#16389f" stroke-width="1.5"/></svg>
+      </span>
+      <span class="brand-text"><strong>집계산기</strong><small>복비 · 취득세 · 대출</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+{nav}
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Acquisition tax</span>
+      <h1>주택 취득세 계산기</h1>
+      <p>2026년 현행 지방세법 세율로 취득세·지방교육세·농어촌특별세를 분리 계산합니다. 1주택 1~3% 표준세율, 2·3주택 중과, 생애최초 감면, 전용 85㎡ 초과 농특세까지 한 번에 확인하세요.</p>
+    </div>
+
+    <div class="calc-shell">
+      <div>
+        <div class="panel">
+          <div class="panel-title"><h2>취득 조건</h2><span class="hint">2026. 12. 기준</span></div>
+
+          <div class="field">
+            <label for="price">취득가액 (매매가) <span class="sub">5억 원 = 50,000</span></label>
+            <div class="input-wrap">
+              <input type="number" id="price" inputmode="numeric" value="50000" min="0" step="100">
+              <span class="unit">만원</span>
+            </div>
+            <div class="chips" style="margin-top:8px">
+              <label><input type="radio" name="quick" id="q3" data-man="30000"><span>3억</span></label>
+              <label><input type="radio" name="quick" id="q5" data-man="50000"><span>5억</span></label>
+              <label><input type="radio" name="quick" id="q7" data-man="70000"><span>7억</span></label>
+              <label><input type="radio" name="quick" id="q9" data-man="90000"><span>9억</span></label>
+              <label><input type="radio" name="quick" id="q12" data-man="120000"><span>12억</span></label>
+              <label><input type="radio" name="quick" id="q15" data-man="150000"><span>15억</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">취득 후 세대 주택 수</span>
+            <div class="chips" id="countChips">
+              <label><input type="radio" name="count" id="cnt1" value="1" checked><span>1주택</span></label>
+              <label><input type="radio" name="count" id="cnt2" value="2"><span>2주택</span></label>
+              <label><input type="radio" name="count" id="cnt3" value="3"><span>3주택</span></label>
+              <label><input type="radio" name="count" id="cnt4" value="4"><span>4주택 이상·법인</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="switch"><input type="checkbox" id="adjust"><span>취득 후 조정대상지역 주택입니다<small>서울 전역·경기 일부 등 지정 지역. 2주택 8%, 3주택 12% 중과</small></span></label>
+          </div>
+          <div class="field">
+            <label class="switch"><input type="checkbox" id="over85"><span>전용면적 85㎡ 초과<small>농어촌특별세 0.2% (8% 중과 0.6%, 12% 중과 1.0%)</small></span></label>
+          </div>
+          <div class="field">
+            <label class="switch"><input type="checkbox" id="temp2"><span>일시적 2주택 (기존 주택 처분 예정)<small>이사·상속 등으로 2주택이 되고 정해진 기한 내 종전 주택을 팔면 일반세율</small></span></label>
+          </div>
+          <div class="field">
+            <label class="switch"><input type="checkbox" id="first"><span>생애최초 주택 구입<small>본인·배우자 모두 주택 소유 이력 없음, 취득가액 12억 원 이하</small></span></label>
+          </div>
+          <div class="field" id="firstOpts" hidden>
+            <span class="field-label">감면 한도</span>
+            <div class="chips">
+              <label><input type="radio" name="flimit" id="lim200" value="200" checked><span>200만 원 (일반)</span></label>
+              <label><input type="radio" name="flimit" id="lim300" value="300"><span>300만 원 (소형·인구감소지역)</span></label>
+            </div>
+            <p class="bnote">전용 60㎡ 이하이면서 3억 원(수도권 6억 원) 이하인 공동주택·도시형생활주택, 또는 인구감소지역 주택이 300만 원 감면 대상입니다.</p>
+          </div>
+
+          <div class="field" style="margin-top:16px">
+            <label for="closeDate">잔금일 <span class="sub">선택 · 납부기한 계산</span></label>
+            <div class="input-wrap">
+              <input type="date" id="closeDate" style="font-size:15px">
+            </div>
+          </div>
+        </div>
+
+        <div class="callout neutral">
+          <h4>이 계산기가 다루지 않는 것</h4>
+          <p>상속(2.8%)·증여(3.5%) 취득, 법인 주택 취득, 오피스텔·상가(4% 등), 신혼부부·출산가구 감면(지방세특례제한법 제36조의5)은 별도 규정이 적용됩니다. 주택 수 산정에서 상속주택·저가주택 등 예외도 있으니 관할 구청에 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="result-main">
+          <div class="label">총 납부 세액 <span style="font-weight:600;color:#93aed3">· 취득세 + 지방교육세 + 농특세</span></div>
+          <div class="amount" id="outMain">5,500,000<small>원</small></div>
+          <div class="cap" id="outCap">실효세율 1.10% · 취득세율 1%</div>
+          <div class="result-chips">
+            <span id="chipType">1주택 표준세율</span>
+            <span id="chipArea">85㎡ 이하</span>
+            <span id="chipDeadline">잔금일 + 60일</span>
+          </div>
+        </div>
+        <div class="breakdown">
+          <div class="brow"><span>취득가액</span><span id="bPrice">500,000,000원</span></div>
+          <div class="brow"><span>취득세율</span><span id="bRate">1%</span></div>
+          <div class="brow"><span>취득세 (산출)</span><span id="bAcq">5,000,000원</span></div>
+          <div class="brow" id="rowCut" hidden><span>생애최초 감면</span><span id="bCut">-</span></div>
+          <div class="brow"><span>지방교육세</span><span id="bEdu">500,000원</span></div>
+          <div class="brow"><span>농어촌특별세</span><span id="bFarm">0원</span></div>
+          <div class="brow total"><span>총 납부 세액</span><span id="bTotal">5,500,000원</span></div>
+        </div>
+        <p class="bnote" id="bNote">1주택 6억 원 이하 1%가 적용되고, 지방교육세는 취득세율의 10%입니다. 85㎡ 이하라 농어촌특별세는 없습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="rates">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Rate table</span>
+      <h2>2026년 주택 취득세율표</h2>
+      <p>지방세법 제11조(표준세율)·제13조의2(주택 중과) 기준입니다. 취득 후 세대가 보유한 주택 수로 세율이 정해집니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>주택 유상취득 세율 — 2026년 12월 기준</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col">조정대상지역</th><th scope="col">비조정대상지역</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>1주택 (6억 이하 / 6억~9억 / 9억 초과)</td><td>1% / 1~3% / 3%</td><td>1% / 1~3% / 3%</td></tr>
+          <tr><td>2주택</td><td>8% (일시적 2주택 제외)</td><td>1~3%</td></tr>
+          <tr><td>3주택</td><td>12%</td><td>8%</td></tr>
+          <tr><td>4주택 이상 · 법인</td><td>12%</td><td>12%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>함께 내는 세금 — 취득세 외 부가 세목</caption>
+        <thead><tr><th scope="col">세목</th><th scope="col">표준세율 구간</th><th scope="col">8% 중과</th><th scope="col">12% 중과</th></tr></thead>
+        <tbody>
+          <tr><td>지방교육세</td><td>취득세율의 10% (0.1~0.3%)</td><td>0.4%</td><td>0.4%</td></tr>
+          <tr><td>농어촌특별세 (85㎡ 초과)</td><td>0.2%</td><td>0.6%</td><td>1.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap prose">
+    <h2>취득세, 어떻게 계산되나</h2>
+    <p>취득세는 <strong>취득가액 × 세율</strong>로 계산합니다. 여기서 취득가액은 실제 매매가(사실상의 취득가격)입니다. 1주택자는 6억 원 이하 1%, 9억 원 초과 3%이고, 6억 원 초과 9억 원 이하 구간만 가액에 따라 세율이 올라갑니다.</p>
+    <p><strong>세율(%) = 취득가액(억 원) × 2/3 − 3</strong> (소수점 다섯째 자리에서 반올림)</p>
+    <ul>
+      <li>7억 원 → 1.6667% → 취득세 11,666,900원</li>
+      <li>8억 원 → 2.3333% → 취득세 18,666,400원</li>
+      <li>9억 원 → 3% → 취득세 27,000,000원</li>
+    </ul>
+    <p>여기에 <strong>지방교육세</strong>가 붙습니다. 표준세율 구간에서는 취득세율의 10%(1%면 0.1%, 3%면 0.3%)이고, 8%·12% 중과에서는 0.4%입니다. <strong>농어촌특별세</strong>는 전용면적 85㎡ 초과 주택에만 0.2%가 붙고, 8% 중과는 0.6%, 12% 중과는 1.0%입니다. 85㎡ 이하는 농특세가 없습니다.</p>
+
+    <h3>생애최초 감면은 취득세에서만 빠진다</h3>
+    <p>본인과 배우자가 주택을 소유한 사실이 없고 12억 원 이하 주택을 유상취득하면 취득세를 감면받습니다. 산출세액이 한도 이하이면 <strong>취득세 전액 면제</strong>, 넘으면 한도만큼 공제합니다. 일반 200만 원, 전용 60㎡ 이하 소형주택이나 인구감소지역 주택은 300만 원입니다. 지방교육세와 농어촌특별세는 감면 대상이 아니므로 그대로 냅니다.</p>
+    <p>감면을 받으면 취득일부터 <strong>3개월 안에 전입</strong>하고 <strong>3년 이상 거주</strong>해야 합니다. 기간 안에 팔거나 증여하거나 임대 등 다른 용도로 쓰면 감면세액을 추징합니다. 2021년 이후 취득분은 거주 요건이 적용되므로, 전입·거주 계획이 불확실하면 감면을 전제로 자금 계획을 세우지 않는 편이 안전합니다.</p>
+
+    <h3>납부기한은 잔금일부터 60일</h3>
+    <p>유상거래 취득세는 잔금 지급일(잔금 전에 등기했다면 등기일)부터 <strong>60일 이내</strong>에 신고·납부합니다. 상속은 6개월, 증여는 3개월입니다. 기한을 넘기면 납부지연가산세가 붙고, 무신고 가산세도 함께 적용될 수 있습니다. 위택스(WETAX)에서 신고·납부하거나 관할 시·군·구청 세무과에서 신고합니다. 계산기에서 잔금일을 넣으면 기한 날짜를 바로 보여줍니다.</p>
+
+    <h3>다주택 중과와 조정대상지역</h3>
+    <p>취득 후 2주택이 되는 경우 조정대상지역이면 8%, 3주택이면 12%가 적용됩니다. 비조정대상지역은 3주택 8%, 4주택 이상 12%입니다. 이사·상속 등으로 일시적 2주택이 된 경우 정해진 기한 안에 종전 주택을 팔면 일반세율로 과세하고, 못 팔면 차액을 추징합니다.</p>
+    <p>조정대상지역은 2025년 10월 16일부터 서울 전역과 경기 일부(과천·광명·성남·수원 일부·안양 동안·용인 수지·의왕·하남 등)가 지정되어 있습니다. 지정·해제는 국토교통부 고시로 수시로 바뀌므로 계약 전에 취득일 기준 지정 여부를 확인해야 합니다. 분양권·입주권·주거용 오피스텔(2020년 8월 12일 이후 취득분)도 주택 수에 포함됩니다.</p>
+
+    <h3>자주 하는 오해</h3>
+    <p><strong>“9억 원이면 3%니까 9억까지는 3%”</strong> — 아닙니다. 9억 원 ‘이하’가 3%이고, 6억 원 초과 구간은 가액에 따라 1%에서 3%까지 연속적으로 올라갑니다. <strong>“지방교육세도 감면된다”</strong> — 생애최초 감면은 취득세만 대상입니다. <strong>“85㎡면 무조건 농특세 없다”</strong> — 농특세는 전용면적 기준이므로 계약면적이 아니라 전용면적을 확인해야 합니다.</p>
+  </div>
+</section>
+
+<section class="section tight" id="changes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">2027 checklist</span>
+      <h2>2027년 취득·보유 세제 체크포인트</h2>
+      <p>2027년 1월 1일 이후 잔금이면 적용될 수 있는 일정입니다. 계산기는 시행 중인 2026년 법령만 반영합니다.</p>
+    </div>
+    <div class="changes">
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>생애최초 감면은 2028년 말까지 유지</h3><span class="tag tag-ok">확정 · 시행 중</span></div>
+          <p>2025년 12월 31일 일몰 예정이던 생애최초 주택 취득세 감면이 2028년 12월 31일까지 연장되어, 2027년 취득분도 200만 원(소형·인구감소지역 300만 원) 한도 감면을 받을 수 있습니다.</p>
+          <small>지방세특례제한법 제36조의3 [시행 2026.6.2.]. 감면 요건·추징 규정은 종전과 같습니다.</small>
+        </div>
+      </div>
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>2027년 양도 계획이 있다면 중과 완화 구간</h3><span class="tag tag-ok">확정 · 의결</span></div>
+          <p>취득세는 아니지만 매도 시점을 정할 때 중요합니다. 조정대상지역 다주택 중과가 2027년 양도분부터 2주택 +5%p, 3주택 이상 +10%p로 낮아지고, 1세대 1주택 장기보유특별공제는 2027년까지 현행(보유 4%+거주 4%)이 유지됩니다.</p>
+          <small>2026년 12월 2일 국회 본회의 의결(소득세법). 공포 전이며, 중과 완화 대상은 시행령에서 정합니다.</small>
+        </div>
+      </div>
+      <div class="change warn">
+        <div class="marker" aria-hidden="true">?</div>
+        <div>
+          <div class="change-head"><h3>2026년 지방세제 개편안 — 취득세·재산세</h3><span class="tag tag-warn">미확정 · 심사 중</span></div>
+          <p>생애최초 감면의 주거용 오피스텔 확대, 40세 미만 300만 원, 소형주택 처분 시 감면 1회 추가, 비수도권 준공 후 미분양 감면 연장(2027년 말, 한도 신설), 공시가 9억 원 이하 1주택 재산세 특례 2029년까지 연장, 일시적 2주택 처분기한 3년→2년 단축이 담긴 개정안이 국회 행정안전위원회에 계류 중입니다.</p>
+          <small>2026.10.16 국회 제출. 통과·공포 전에는 효력이 없어 계산기에 반영하지 않았습니다. 재산세 1주택 특례는 2026.12.31 일몰이라 연장 법안 처리 여부를 지켜봐야 합니다.</small>
+        </div>
+      </div>
+      <div class="change warn">
+        <div class="marker" aria-hidden="true">?</div>
+        <div>
+          <div class="change-head"><h3>2027년분 종합부동산세 1주택 14억 원 공제</h3><span class="tag tag-warn">확정 · 공포 전</span></div>
+          <p>공시가격 14억 원 이하 1세대 1주택은 종부세 과세 대상에서 빠집니다. 취득 단계가 아니라 6월 1일 보유 기준으로 과세되므로, 2027년에 집을 살 계획이라면 보유세 부담을 함께 계산해 두는 것이 좋습니다.</p>
+          <small>종합부동산세법 개정안, 2026.12.2 의결. 과세기준일이 6월 1일이므로 2027년분부터 적용됩니다.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="faq">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>취득세 자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details class="qa" open><summary>취득세는 언제까지 내야 하나요?</summary><div class="a">유상거래로 주택을 취득하면 잔금 지급일(등기 전에 잔금을 치렀다면 그 날)부터 60일 이내에 신고·납부해야 합니다. 기한을 넘기면 납부지연가산세가 붙습니다. 위택스나 관할 시·군·구청에서 신고합니다.</div></details>
+      <details class="qa"><summary>6억 원 초과 9억 원 이하 주택의 취득세율은 어떻게 계산하나요?</summary><div class="a">세율(%) = 취득가액(억 원) × 2/3 − 3으로 계산합니다. 7억 원이면 1.6667%, 8억 원이면 2.3333%가 적용됩니다. 6억 원 이하는 1%, 9억 원 초과는 3%입니다.</div></details>
+      <details class="qa"><summary>농어촌특별세는 언제 붙나요?</summary><div class="a">전용면적 85㎡를 초과하는 주택을 취득할 때 붙습니다. 표준세율 구간은 0.2%, 8% 중과는 0.6%, 12% 중과는 1.0%입니다. 85㎡ 이하는 비과세입니다.</div></details>
+      <details class="qa"><summary>생애최초 감면을 받으면 지방교육세도 줄어드나요?</summary><div class="a">아닙니다. 감면은 취득세에만 적용되고 지방교육세·농어촌특별세는 그대로 냅니다. 예를 들어 5억 원 주택은 취득세 500만 원이 200만 원 감면되어 300만 원이 되지만, 지방교육세 50만 원은 그대로 부과됩니다.</div></details>
+      <details class="qa"><summary>분양권이나 주거용 오피스텔도 취득세 계산에 주택 수로 들어가나요?</summary><div class="a">주택 수 산정에는 분양권·입주권과 2020년 8월 12일 이후 취득한 주거용 오피스텔이 포함됩니다. 다만 취득세율은 취득하는 물건의 종류에 따라 다르므로, 오피스텔 자체의 취득세는 4% 등 별도 세율이 적용됩니다.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Next</span><h2>이어서 계산해 보세요</h2></div>
+    <div class="related">
+      <a href="brokerage-fee.html"><strong>중개보수 계산기</strong><span>매매 복비 상한과 부가세</span><span class="arrow">계산하기 →</span></a>
+      <a href="loan-repayment.html"><strong>대출 상환 계산기</strong><span>취득세까지 넣은 자금 계획</span><span class="arrow">계산하기 →</span></a>
+      <a href="index.html#changes"><strong>2027 제도 체크포인트</strong><span>확정과 미확정을 구분한 정리</span><span class="arrow">보기 →</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function floor10(n) { return Math.floor(n / 10) * 10; }
+
+  function stdRatePercent(price) {
+    if (price <= 600000000) return 1;
+    if (price <= 900000000) return Math.round((price / 100000000 * 2 / 3 - 3) * 10000) / 10000;
+    return 3;
+  }
+
+  function countValue() {
+    var ids = ['cnt1', 'cnt2', 'cnt3', 'cnt4'];
+    for (var i = 0; i < ids.length; i++) if ($(ids[i]).checked) return i + 1;
+    return 1;
+  }
+
+  function syncFirst() {
+    var on = $('first').checked;
+    $('firstOpts').hidden = !on;
+    ['cnt2', 'cnt3', 'cnt4'].forEach(function (id) { $(id).disabled = on; });
+    if (on) $('cnt1').checked = true;
+  }
+
+  function calc() {
+    syncFirst();
+    var price = (Number($('price').value) || 0) * 10000;
+    var first = $('first').checked;
+    var adjust = $('adjust').checked;
+    var temp2 = $('temp2').checked;
+    var over85 = $('over85').checked;
+    var count = first ? 1 : countValue();
+
+    var heavy = 0;
+    if (!first && !temp2) {
+      if (count >= 4) heavy = 12;
+      else if (count === 3) heavy = adjust ? 12 : 8;
+      else if (count === 2) heavy = adjust ? 8 : 0;
+    }
+
+    var rate = heavy || stdRatePercent(price);
+    var acq = floor10(price * rate / 100);
+    var edu = heavy ? floor10(price * 0.004) : floor10(price * rate / 100 * 0.1);
+    var farmRate = heavy === 12 ? 0.01 : heavy === 8 ? 0.006 : 0.002;
+    var farm = over85 ? floor10(price * farmRate) : 0;
+
+    var limit = ($('lim300') && $('lim300').checked) ? 3000000 : 2000000;
+    var cut = 0;
+    if (first && price > 0 && price <= 1200000000) cut = Math.min(acq, limit);
+    if (first && price > 1200000000) cut = 0;
+
+    var acqPay = acq - cut;
+    var total = acqPay + edu + farm;
+
+    $('outMain').innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
+    var eff = price > 0 ? (total / price * 100) : 0;
+    $('outCap').textContent = '실효세율 ' + (Math.round(eff * 100) / 100) + '% · 취득세율 ' + (Math.round(rate * 10000) / 100) + '%';
+    $('chipType').textContent = heavy ? (count + '주택 ' + heavy + '% 중과') : (first ? '생애최초 · 1주택 세율' : (count === 1 ? '1주택 표준세율' : '2주택 일반세율'));
+    $('chipArea').textContent = over85 ? '85㎡ 초과 (농특세)' : '85㎡ 이하';
+    if ($('closeDate').value) {
+      var d = new Date($('closeDate').value + 'T00:00:00');
+      d.setDate(d.getDate() + 60);
+      $('chipDeadline').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일까지';
+    } else {
+      $('chipDeadline').textContent = '잔금일 + 60일';
+    }
+
+    $('bPrice').textContent = won(price);
+    $('bRate').textContent = (Math.round(rate * 10000) / 100) + '%' + (heavy ? ' (중과)' : '');
+    $('bAcq').textContent = won(acq);
+    $('rowCut').hidden = !(first && cut > 0);
+    $('bCut').textContent = '-' + won(cut);
+    $('bEdu').textContent = won(edu);
+    $('bFarm').textContent = won(farm);
+    $('bTotal').textContent = won(total);
+
+    var note;
+    if (!price) note = '취득가액을 입력하세요.';
+    else if (first && price > 1200000000) note = '생애최초 감면은 취득가액 12억 원 이하 주택만 대상입니다. 감면 없이 계산했습니다.';
+    else if (first) note = '생애최초 감면 ' + won(cut) + '이 취득세에서 빠졌습니다. 지방교육세·농특세는 감면되지 않습니다. 3개월 내 전입·3년 거주 요건을 지켜야 합니다.';
+    else if (heavy) note = count + '주택 ' + heavy + '% 중과가 적용되었습니다. 지방교육세는 0.4%로 계산합니다.' + (over85 ? ' 85㎡ 초과라 농특세도 중과 세율입니다.' : '');
+    else if (temp2) note = '일시적 2주택으로 일반세율을 적용했습니다. 기한 내 종전 주택을 처분하지 못하면 중과세율과의 차액을 추징합니다.';
+    else note = (count === 2 ? '비조정대상지역 2주택은 1주택과 같은 일반세율입니다. ' : '1주택 표준세율이 적용됩니다. ') + '지방교육세는 취득세율의 10%' + (over85 ? ', 농특세 0.2%가 붙습니다.' : '이고 85㎡ 이하라 농특세는 없습니다.');
+    $('bNote').textContent = note;
+  }
+
+  var quick = document.querySelectorAll('input[name="quick"]');
+  for (var i = 0; i < quick.length; i++) {
+    quick[i].addEventListener('change', function (e) {
+      $('price').value = e.target.getAttribute('data-man');
+      calc();
+    });
+  }
+  var inputs = document.querySelectorAll('input, select');
+  for (var j = 0; j < inputs.length; j++) {
+    if (inputs[j].name === 'quick') continue;
+    inputs[j].addEventListener('input', calc);
+    inputs[j].addEventListener('change', calc);
+  }
+  calc();
+})();
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6 12 3.5l8.6 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><rect x="9" y="12.4" width="6" height="5.2" rx="1.1" fill="#fff" stroke="none"/><path d="M10.6 13.9v.1M13.4 13.9v.1M10.6 16.1v.1M13.4 16.1v.1" stroke="#16389f" stroke-width="1.5"/></svg>
+        </span>
+        <span class="brand-text"><strong>집계산기</strong><small>복비 · 취득세 · 대출</small></span>
+      </a>
+      <p>부동산 매매·전월세 계약 전에 확인해야 할 복비, 취득세, 전월세 전환율, 대출 상환액을 계산하는 무료 도구 모음입니다. 회원가입 없이 모든 계산기를 쓸 수 있습니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="brokerage-fee.html">중개보수(복비)</a></li>
+          <li><a href="acquisition-tax.html">취득세</a></li>
+          <li><a href="rent-transfer.html">전월세 전환율</a></li>
+          <li><a href="loan-repayment.html">대출 원리금</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="index.html#guide">세금·비용 요약</a></li>
+          <li><a href="index.html#changes">2027 체크포인트</a></li>
+          <li><a href="index.html#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">소개·문의</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="https://woomin199-ctrl.github.io/">인테리어 계산소</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 집계산기 · 기준일 2026년 12월 14일</p>
+    <p>모든 계산 결과는 참고용 추정치이며, 실제 세액·수수료는 관할 기관·계약 조건에 따라 달라집니다.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=20261214a" defer></script>
+</body>
+</html>

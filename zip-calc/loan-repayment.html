@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택담보대출 원리금 상환 계산기 2026~2027 — 3방식 총이자 비교</title>
+<meta name="description" content="대출 원금·금리·기간·거치기간을 넣으면 원리금균등·원금균등·만기일시의 첫 달 상환액, 월평균, 총이자를 비교하고 연도별·월별 상환 스케줄을 보여줍니다. 2027년 DSR·전세대출 규제 변화도 정리.">
+<meta name="keywords" content="대출 이자 계산기, 원리금균등, 원금균등, 만기일시, 주택담보대출 계산, 거치기간, 총이자 비교, 2027 DSR">
+<meta name="author" content="집계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/zip-calc/loan-repayment.html">
+<meta name="theme-color" content="#0a1e3c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주택담보대출 원리금 상환 계산기 2026~2027 — 3방식 총이자 비교">
+<meta property="og:description" content="대출 원금·금리·기간·거치기간을 넣으면 원리금균등·원금균등·만기일시의 첫 달 상환액, 월평균, 총이자를 비교하고 연도별·월별 상환 스케줄을 보여줍니다. 2027년 DSR·전세대출 규제 변화도 정리.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/zip-calc/loan-repayment.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/zip-calc/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="집계산기 — 부동산 필수 계산기 4종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주택담보대출 원리금 상환 계산기 2026~2027 — 3방식 총이자 비교">
+<meta name="twitter:description" content="대출 원금·금리·기간·거치기간을 넣으면 원리금균등·원금균등·만기일시의 첫 달 상환액, 월평균, 총이자를 비교하고 연도별·월별 상환 스케줄을 보여줍니다. 2027년 DSR·전세대출 규제 변화도 정리.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/zip-calc/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261214a">
+<script>try{var t=localStorage.getItem('zip-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주택담보대출 원리금 상환 계산기",
+      "url": "https://woomin199-ctrl.github.io/zip-calc/loan-repayment.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "대출 원금·금리·기간·거치기간을 넣으면 원리금균등, 원금균등, 만기일시 세 방식의 첫 달 상환액, 월평균, 총이자를 비교하고 연도별·월별 상환 스케줄을 보여줍니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "집계산기", "item": "https://woomin199-ctrl.github.io/zip-calc/" },
+        { "@type": "ListItem", "position": 2, "name": "대출 상환 계산기", "item": "https://woomin199-ctrl.github.io/zip-calc/loan-repayment.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "원리금균등과 원금균등은 어떻게 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "원리금균등은 매달 갚는 총액(원금+이자)이 같고, 원금균등은 매달 갚는 원금이 같아서 초기 상환액이 많고 점점 줄어듭니다. 같은 조건이면 원금균등의 총이자가 더 적습니다." } },
+        { "@type": "Question", "name": "거치기간을 두면 무엇이 달라지나요?", "acceptedAnswer": { "@type": "Answer", "text": "거치기간에는 원금을 갚지 않고 이자만 냅니다. 당장의 상환 부담은 줄지만 원금이 줄지 않아 전체 이자가 늘고, 거치기간이 끝나면 상환액이 크게 늘어납니다." } },
+        { "@type": "Question", "name": "총이자가 가장 적은 방식은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "원금균등입니다. 원금을 초반에 많이 갚을수록 이자가 붙는 잔액이 빨리 줄기 때문입니다. 반대로 만기일시는 원금을 마지막에 갚으므로 총이자가 가장 많습니다." } },
+        { "@type": "Question", "name": "2027년 대출 한도에 영향을 주는 변화가 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월부터 DSR 소득 산정이 최근 1개년 기준에서, 소득이 20% 넘게 늘면 2년 평균, 30% 넘게 늘면 3년 평균으로 바뀝니다. 또 1주택자 전세대출 보증비율이 낮아지고 비거주 1주택자의 전세대출이 제한됩니다. 지방 주담대 스트레스 DSR은 2027년 6월 30일까지 2단계가 유지됩니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4158374258741071" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="집계산기 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6 12 3.5l8.6 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><rect x="9" y="12.4" width="6" height="5.2" rx="1.1" fill="#fff" stroke="none"/><path d="M10.6 13.9v.1M13.4 13.9v.1M10.6 16.1v.1M13.4 16.1v.1" stroke="#16389f" stroke-width="1.5"/></svg>
+      </span>
+      <span class="brand-text"><strong>집계산기</strong><small>복비 · 취득세 · 대출</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+{nav}
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Loan repayment</span>
+      <h1>주택담보대출 원리금 상환 계산기</h1>
+      <p>대출 원금과 금리, 기간, 거치기간을 넣으면 원리금균등·원금균등·만기일시 세 방식을 같은 조건에서 나란히 비교합니다. 첫 달 상환액, 월평균, 총이자 차이와 연도별 상환 스케줄까지 한 화면에서 확인하세요.</p>
+    </div>
+
+    <div class="calc-shell">
+      <div>
+        <div class="panel">
+          <div class="panel-title"><h2>대출 조건</h2><span class="hint">2026. 12. 기준</span></div>
+          <div class="field">
+            <label for="principal">대출 원금 <span class="sub">3억 원 = 30,000</span></label>
+            <div class="input-wrap"><input type="number" id="principal" inputmode="numeric" value="30000" min="0" step="100"><span class="unit">만원</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="annual">연 이자율</label>
+              <div class="input-wrap"><input type="number" id="annual" value="4.2" min="0" max="30" step="0.05"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="termY">대출 기간</label>
+              <div class="input-wrap"><input type="number" id="termY" inputmode="numeric" value="30" min="0" max="50" step="1"><span class="unit">년</span></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="termM">추가 개월 <span class="sub">0~11</span></label>
+              <div class="input-wrap"><input type="number" id="termM" inputmode="numeric" value="0" min="0" max="11" step="1"><span class="unit">개월</span></div>
+            </div>
+            <div class="field">
+              <label for="graceY">거치 기간</label>
+              <div class="input-wrap"><input type="number" id="graceY" inputmode="numeric" value="0" min="0" max="30" step="1"><span class="unit">년</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="graceM">거치 추가 개월 <span class="sub">0~11</span></label>
+            <div class="input-wrap"><input type="number" id="graceM" inputmode="numeric" value="0" min="0" max="11" step="1"><span class="unit">개월</span></div>
+          </div>
+          <div class="field">
+            <span class="field-label">상세 스케줄을 볼 방식</span>
+            <div class="segmented">
+              <label><input type="radio" name="method" id="mEqual" value="equal" checked><span>원리금균등</span></label>
+              <label><input type="radio" name="method" id="mPrin" value="principal"><span>원금균등</span></label>
+              <label><input type="radio" name="method" id="mBullet" value="bullet"><span>만기일시</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h2>세 방식 비교</h2><span class="hint">총이자 기준</span></div>
+          <div class="bars" id="bars"></div>
+          <div class="table-wrap" style="margin-top:16px">
+            <table>
+              <thead><tr><th scope="col">상환 방식</th><th scope="col">첫 달</th><th scope="col">월평균</th><th scope="col">총이자</th></tr></thead>
+              <tbody id="cmpBody"></tbody>
+            </table>
+          </div>
+          <p class="bnote">같은 금리·기간이면 원금균등의 총이자가 가장 적고 만기일시가 가장 많습니다. 대신 원금균등은 초기 상환 부담이 큽니다.</p>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="result-main">
+          <div class="label" id="outLabel">원리금균등 · 첫 달 상환액</div>
+          <div class="amount" id="outMain">1,467,052<small>원</small></div>
+          <div class="cap" id="outCap">원금 3억 원 · 연 4.2% · 30년 · 거치 없음</div>
+          <div class="result-chips">
+            <span id="chipTerm">총 360회</span>
+            <span id="chipGrace">거치 없음</span>
+            <span id="chipTotal">총 상환 5억 2,814만 원</span>
+          </div>
+        </div>
+        <div class="breakdown">
+          <div class="brow"><span>총 상환액 (원금+이자)</span><span id="bTotal">528,138,548원</span></div>
+          <div class="brow"><span>총 이자</span><span id="bInt">228,138,548원</span></div>
+          <div class="brow"><span>첫 달 상환액</span><span id="bFirst">1,467,052원</span></div>
+          <div class="brow"><span>마지막 달 상환액</span><span id="bLast">1,467,052원</span></div>
+          <div class="brow total"><span>월평균 상환액</span><span id="bAvg">1,467,052원</span></div>
+        </div>
+        <p class="bnote" id="bNote">원리금균등은 매달 원금과 이자를 합한 금액이 같습니다. 이자는 첫 달에 가장 많고 갈수록 줄어듭니다.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-title">
+        <h2>상환 스케줄</h2>
+        <div class="segmented" style="max-width:240px">
+          <label><input type="radio" name="sched" id="sYear" value="year" checked><span>연도별</span></label>
+          <label><input type="radio" name="sched" id="sMonth" value="month"><span>월별</span></label>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <caption id="schedCaption">선택한 방식의 연도별 상환 내역입니다.</caption>
+          <thead id="schedHead"></thead>
+          <tbody id="schedBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="guide">
+  <div class="wrap prose">
+    <h2>세 가지 상환 방식, 무엇이 다른가</h2>
+    <h3>원리금균등 — 매달 같은 금액</h3>
+    <p>매달 갚는 <strong>원금과 이자의 합계가 일정</strong>합니다. 초기에는 이자 비중이 크고 원금 비중이 작다가, 시간이 지나면 반대로 바뀝니다. 가장 널리 쓰이는 방식이고 가계의 월 현금 흐름을 예측하기 쉽습니다.</p>
+    <h3>원금균등 — 원금을 똑같이 나눠서</h3>
+    <p>매달 갚는 <strong>원금이 일정</strong>합니다. 잔액이 빨리 줄어 이자가 적게 붙지만, 첫 달 상환액이 가장 크고 매달 조금씩 줄어듭니다. 같은 조건에서 총이자가 가장 적은 방식입니다.</p>
+    <h3>만기일시 — 이자만 내다가 만기에 원금</h3>
+    <p>만기까지 <strong>이자만 내고 원금은 만기에 한 번에</strong> 갚습니다. 월 부담이 가장 적지만 총이자가 가장 많고, 만기에 큰 금액을 마련해야 하는 위험이 있습니다. 금융당국은 만기일시·거치식 주담대를 고위험 대출로 분류해 위험가중치를 높게 적용합니다.</p>
+
+    <h3>거치기간은 유혹적이지만 비쌉니다</h3>
+    <p>거치기간에는 원금을 갚지 않고 이자만 냅니다. 예를 들어 3억 원을 연 4.2%로 30년 빌리면서 3년 거치를 두면, 3년 동안 매달 약 105만 원의 이자만 내고 원금은 그대로입니다. 거치가 끝나면 남은 27년 동안 원금을 나눠 갚아야 하므로 월 상환액이 늘고 총이자도 증가합니다. 계산기에서 거치 년수를 바꿔 차이를 직접 확인해 보세요.</p>
+
+    <h3>한도는 금리보다 규제가 먼저 막는다</h3>
+    <p>실제로 빌릴 수 있는 금액은 DSR(총부채원리금상환비율)과 LTV, 스트레스 DSR이 결정합니다. 2026년 12월 기준으로 은행권 스트레스 DSR 3단계가 시행 중이고, 수도권·규제지역 주담대에는 스트레스 금리 하한 3.0%가 적용됩니다. 지방 주담대는 스트레스 금리 50%(실효 +0.75%p) 유예가 2027년 6월 30일까지 연장됐습니다. 전세대출도 1주택자는 이자상환분이 DSR에 반영됩니다.</p>
+
+    <h3>중도상환과 갈아타기</h3>
+    <p>중도상환수수료는 은행별로 다르지만 통상 3년이 지나면 면제됩니다. 금리가 크게 내려갈 때 갈아타기를 검토한다면, 남은 수수료와 새 대출의 인지세·근저당 설정 비용을 합쳐 실제 절감액을 계산해야 합니다. 계산기의 월별 스케줄로 현재 잔액과 남은 이자를 확인한 뒤 비교하세요.</p>
+
+    <h3>계산 결과를 읽는 법</h3>
+    <p>표시되는 금액은 원 단위 반올림으로 실제 은행 계산과 수백 원 차이가 날 수 있습니다. 금리가 변동금리라면 금리 변동 주기마다 재계산해야 하고, 이 계산기는 입력한 금리가 만기까지 고정된다고 가정합니다. 우대금리 조건(급여이체·카드실적 등)이 끝나면 실제 금리는 더 높아질 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="section tight" id="changes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">2027 checklist</span>
+      <h2>2027년 대출 규제 체크포인트</h2>
+      <p>2027년 1월부터 바뀌는 것과, 2027년 안에 결정될 예정인 것을 구분했습니다.</p>
+    </div>
+    <div class="changes">
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>DSR 소득 산정 기준 변경</h3><span class="tag tag-ok">확정 · 2027.1</span></div>
+          <p>모든 소득을 원칙적으로 최근 1개년 소득으로 산정하되, 소득이 20% 넘게 늘었으면 최근 2개년 평균, 30% 넘게 늘었으면 최근 3개년 평균을 씁니다. 성과급·승진으로 소득이 급증한 직장인은 같은 연봉이라도 한도가 줄 수 있습니다.</p>
+          <small>금융위원회 2026.8.13 대책·시행세칙. 세부 방식은 금융권 가이드라인에서 정해집니다.</small>
+        </div>
+      </div>
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>지방 주담대 스트레스 DSR 2단계, 2027년 6월 30일까지 유지</h3><span class="tag tag-ok">확정 · 유예 연장</span></div>
+          <p>수도권·규제지역 밖 주택담보대출의 스트레스 금리 50%(실효 +0.75%p) 유예가 2026년 12월 31일 종료 예정이었지만, 금융위원회가 2027년 6월 30일까지 6개월 더 연장했습니다. 상반기까지는 지방 주담대 한도가 지금과 같습니다.</p>
+          <small>금융위원회 가계부채 점검회의(2026.12.10). 2027년 상반기 적용 스트레스 금리는 12월 말 은행연합회 고시.</small>
+        </div>
+      </div>
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>고위험 주담대 자본규제 강화</h3><span class="tag tag-ok">확정 · 2027.1분기</span></div>
+          <p>대출액 4억 원 초과이면서 DSR 35% 초과인 주담대는 위험가중치 3배, 주택가격 25억 원 초과·LTV 40% 초과는 4배, 3주택 이상 보유자 주담대는 2.5배가 적용됩니다. 차주에게 직접 부과되는 규제는 아니지만, 은행이 고위험 대출 취급을 줄이면서 금리·심사에 영향을 줄 수 있습니다.</p>
+          <small>금융위원회 2026.12.10 발표. 2027년 1분기 업무보고서부터 적용.</small>
+        </div>
+      </div>
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>1주택자 전세대출 보증비율 축소·비거주 1주택자 제한</h3><span class="tag tag-ok">확정 · 2027.1.1</span></div>
+          <p>1주택자 보증비율이 수도권·규제지역 80%→70%, 그 밖 90%→80%로 낮아집니다. 수도권·규제지역 아파트를 보유하고 본인·배우자 모두 실거주한 적 없이 세를 준 1주택자는 전세대출 보증 신규·만기연장이 원칙적으로 제한됩니다. 무주택자는 종전과 같습니다.</p>
+          <small>금융위원회 2026.8.13 대책. 2026.12.31 이전 체결한 갱신계약은 종전 기준.</small>
+        </div>
+      </div>
+      <div class="change warn">
+        <div class="marker" aria-hidden="true">?</div>
+        <div>
+          <div class="change-head"><h3>지방 주담대 스트레스 DSR 3단계 전환</h3><span class="tag tag-warn">예정 · 조건부</span></div>
+          <p>2027년 6월 30일 유예가 끝나면 지방 주담대에도 스트레스 금리 100%(하한 1.5%p)가 적용될 예정입니다. 연소득 5,000만 원·변동금리·30년 조건에서 한도가 약 2,600만 원 줄어드는 것으로 계산됩니다. 다만 금융위원회가 반기마다 운영방안을 다시 정하므로 확정은 아닙니다.</p>
+          <small>현행 규정상 예정 사항. 2027년 6월 재산정과 금융위 운영방안에 따라 달라집니다.</small>
+        </div>
+      </div>
+      <div class="change warn">
+        <div class="marker" aria-hidden="true">?</div>
+        <div>
+          <div class="change-head"><h3>기준금리 추가 인상 가능성</h3><span class="tag tag-warn">미확정 · 전망</span></div>
+          <p>2026년 11월 기준금리가 3.25%로 인상되었고, 금통위는 물가와 가계부채를 보며 추가 인상 시기를 결정하겠다고 밝혔습니다. 2027년 1월 14일 회의가 예정되어 있습니다. 변동금리 대출이라면 금리 상승 시 월 상환액이 늘어나는 폭을 계산기에 금리를 올려 미리 확인해 두세요.</p>
+          <small>한국은행 통화정책방향(2026.11.26) 및 금통위 일정. 인상 여부는 확정되지 않았습니다.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="faq">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>대출 상환 자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details class="qa" open><summary>원리금균등과 원금균등은 어떻게 다른가요?</summary><div class="a">원리금균등은 매달 갚는 총액(원금+이자)이 같고, 원금균등은 매달 갚는 원금이 같아서 초기 상환액이 많고 점점 줄어듭니다. 같은 조건이면 원금균등의 총이자가 더 적습니다.</div></details>
+      <details class="qa"><summary>거치기간을 두면 무엇이 달라지나요?</summary><div class="a">거치기간에는 원금을 갚지 않고 이자만 냅니다. 당장의 상환 부담은 줄지만 원금이 줄지 않아 전체 이자가 늘고, 거치기간이 끝나면 상환액이 크게 늘어납니다.</div></details>
+      <details class="qa"><summary>총이자가 가장 적은 방식은 무엇인가요?</summary><div class="a">원금균등입니다. 원금을 초반에 많이 갚을수록 이자가 붙는 잔액이 빨리 줄기 때문입니다. 반대로 만기일시는 원금을 마지막에 갚으므로 총이자가 가장 많습니다.</div></details>
+      <details class="qa"><summary>변동금리면 어떻게 계산해야 하나요?</summary><div class="a">이 계산기는 입력한 금리가 만기까지 유지된다고 가정합니다. 변동금리라면 금리 상승 폭을 가정해 연 이자율을 올려 다시 계산해 보세요. 금리 변동 주기(6개월·1년 등)마다 남은 잔액에 새 금리가 적용됩니다.</div></details>
+      <details class="qa"><summary>2027년 대출 한도에 영향을 주는 변화가 있나요?</summary><div class="a">2027년 1월부터 DSR 소득 산정이 최근 1개년 기준에서, 소득이 20% 넘게 늘면 2년 평균, 30% 넘게 늘면 3년 평균으로 바뀝니다. 1주택자 전세대출 보증비율이 낮아지고 비거주 1주택자의 전세대출이 제한됩니다. 지방 주담대 스트레스 DSR은 2027년 6월 30일까지 2단계가 유지됩니다.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Next</span><h2>이어서 계산해 보세요</h2></div>
+    <div class="related">
+      <a href="acquisition-tax.html"><strong>취득세 계산기</strong><span>매매 초기 자금에 세금 더하기</span><span class="arrow">계산하기 →</span></a>
+      <a href="brokerage-fee.html"><strong>중개보수 계산기</strong><span>매매·전세 계약 비용</span><span class="arrow">계산하기 →</span></a>
+      <a href="rent-transfer.html"><strong>전월세 전환 계산기</strong><span>월세와 전세대출 이자 비교</span><span class="arrow">계산하기 →</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function eok(n) {
+    var w = Math.round(n), e = Math.floor(w / 100000000), m = Math.round((w % 100000000) / 10000);
+    if (e && m) return e + '억 ' + m.toLocaleString('ko-KR') + '만 원';
+    if (e) return e + '억 원';
+    return Math.round(w / 10000).toLocaleString('ko-KR') + '만 원';
+  }
+
+  var cache = {};
+
+  function simulate(P, annual, n, g, type) {
+    var r = annual / 100 / 12;
+    var bal = P, totalInt = 0, totalPay = 0, schedule = [];
+    var repay = n - g;
+    var equalPay = repay > 0 ? (r > 0 ? P * r / (1 - Math.pow(1 + r, -repay)) : P / repay) : 0;
+    var fixedPrin = repay > 0 ? P / repay : 0;
+
+    for (var m = 1; m <= n; m++) {
+      var interest = bal * r;
+      var princ = 0;
+      if (m > g) {
+        if (type === 'equal') princ = Math.min(equalPay - interest, bal);
+        else if (type === 'principal') princ = Math.min(fixedPrin, bal);
+        else princ = 0;
+      }
+      if (m === n) princ = bal;
+      if (princ < 0) princ = 0;
+      var pay = princ + interest;
+      bal = bal - princ;
+      if (bal < 0.0001) bal = 0;
+      totalInt += interest;
+      totalPay += pay;
+      schedule.push({ m: m, pay: pay, princ: princ, int: interest, bal: bal });
+    }
+    return {
+      total: totalPay, interest: totalInt,
+      first: schedule[0] ? schedule[0].pay : 0,
+      last: schedule.length ? schedule[schedule.length - 1].pay : 0,
+      avg: n > 0 ? totalPay / n : 0,
+      schedule: schedule, n: n
+    };
+  }
+
+  function currentMethod() {
+    return $('mPrin').checked ? 'principal' : ($('mBullet').checked ? 'bullet' : 'equal');
+  }
+  function methodName(k) {
+    return k === 'principal' ? '원금균등' : (k === 'bullet' ? '만기일시' : '원리금균등');
+  }
+
+  function renderSchedule(res, type) {
+    var monthly = $('sMonth').checked;
+    var head, body = '', i;
+    if (monthly) {
+      head = '<tr><th scope="col">회차</th><th scope="col">상환액</th><th scope="col">원금</th><th scope="col">이자</th><th scope="col">잔액</th></tr>';
+      for (i = 0; i < res.schedule.length; i++) {
+        var s = res.schedule[i];
+        body += '<tr><td>' + s.m + '회</td><td>' + won(s.pay) + '</td><td>' + won(s.princ) + '</td><td>' + won(s.int) + '</td><td>' + won(s.bal) + '</td></tr>';
+      }
+      $('schedCaption').textContent = methodName(type) + ' 방식의 월별 상환 내역입니다.';
+    } else {
+      head = '<tr><th scope="col">연차</th><th scope="col">상환액</th><th scope="col">원금</th><th scope="col">이자</th><th scope="col">연말 잔액</th></tr>';
+      var years = Math.ceil(res.schedule.length / 12);
+      for (var y = 0; y < years; y++) {
+        var pay = 0, prin = 0, int = 0, lastBal = 0;
+        for (var j = y * 12; j < Math.min((y + 1) * 12, res.schedule.length); j++) {
+          pay += res.schedule[j].pay; prin += res.schedule[j].princ; int += res.schedule[j].int;
+          lastBal = res.schedule[j].bal;
+        }
+        body += '<tr><td>' + (y + 1) + '년차</td><td>' + won(pay) + '</td><td>' + won(prin) + '</td><td>' + won(int) + '</td><td>' + won(lastBal) + '</td></tr>';
+      }
+      $('schedCaption').textContent = methodName(type) + ' 방식의 연도별 상환 내역입니다. 연차는 대출 실행일부터 12개월 단위입니다.';
+    }
+    $('schedHead').innerHTML = head;
+    $('schedBody').innerHTML = body;
+  }
+
+  function calc() {
+    var P = (Number($('principal').value) || 0) * 10000;
+    var annual = Number($('annual').value) || 0;
+    var termY = Number($('termY').value) || 0;
+    var termM = Number($('termM').value) || 0;
+    var graceY = Number($('graceY').value) || 0;
+    var graceM = Number($('graceM').value) || 0;
+    var n = termY * 12 + termM;
+    var g = Math.min(graceY * 12 + graceM, Math.max(n - 1, 0));
+
+    if (n <= 0) {
+      $('outMain').innerHTML = '0<small>원</small>';
+      $('outCap').textContent = '대출 기간을 입력하세요.';
+      return;
+    }
+
+    var equal = simulate(P, annual, n, g, 'equal');
+    var prin = simulate(P, annual, n, g, 'principal');
+    var bullet = simulate(P, annual, n, g, 'bullet');
+    cache = { equal: equal, principal: prin, bullet: bullet };
+
+    var type = currentMethod();
+    var res = cache[type];
+
+    $('outLabel').textContent = methodName(type) + ' · 첫 달 상환액';
+    $('outMain').innerHTML = Math.round(res.first).toLocaleString('ko-KR') + '<small>원</small>';
+    $('outCap').textContent = '원금 ' + eok(P) + ' · 연 ' + annual + '% · ' + termY + '년' + (termM ? ' ' + termM + '개월' : '') + (g ? ' · 거치 ' + (g % 12 === 0 ? (g / 12) + '년' : g + '개월') : ' · 거치 없음');
+    $('chipTerm').textContent = '총 ' + n + '회';
+    $('chipGrace').textContent = g ? '거치 ' + g + '개월' : '거치 없음';
+    $('chipTotal').textContent = '총 상환 ' + eok(res.total);
+
+    $('bTotal').textContent = won(res.total);
+    $('bInt').textContent = won(res.interest);
+    $('bFirst').textContent = won(res.first);
+    $('bLast').textContent = won(res.last);
+    $('bAvg').textContent = won(res.avg);
+
+    var note;
+    if (type === 'equal') note = '원리금균등은 매달 원금과 이자를 합한 금액이 같습니다. 이자는 첫 달에 가장 많고 갈수록 줄어듭니다.';
+    else if (type === 'principal') note = '원금균등은 매달 갚는 원금이 같아 상환액이 점점 줄어듭니다. 첫 달 부담이 가장 크지만 총이자는 가장 적습니다.';
+    else note = '만기일시는 만기까지 이자만 내고 원금은 마지막에 갚습니다. 월 부담은 적지만 총이자가 가장 많고 만기 상환 부담이 큽니다.';
+    if (g > 0) note += ' 거치 ' + g + '개월 동안은 이자만 냅니다.';
+    $('bNote').textContent = note;
+
+    /* 비교 */
+    var list = [
+      ['원리금균등', equal], ['원금균등', prin], ['만기일시', bullet]
+    ];
+    var maxInt = Math.max(equal.interest, prin.interest, bullet.interest) || 1;
+    var barsHtml = '', rowsHtml = '';
+    for (var i = 0; i < list.length; i++) {
+      var name = list[i][0], d = list[i][1];
+      barsHtml += '<div class="bar-row"><div class="bar-label"><span>' + name + '</span><b>' + won(d.interest) + '</b></div><div class="bar-track"><div class="bar-fill" style="width:' + (d.interest / maxInt * 100).toFixed(1) + '%"></div></div></div>';
+      rowsHtml += '<tr' + (name === methodName(type) ? ' class="hi"' : '') + '><td>' + name + '</td><td>' + won(d.first) + '</td><td>' + won(d.avg) + '</td><td>' + won(d.interest) + '</td></tr>';
+    }
+    $('bars').innerHTML = barsHtml;
+    $('cmpBody').innerHTML = rowsHtml;
+
+    renderSchedule(res, type);
+  }
+
+  var inputs = document.querySelectorAll('input');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('input', calc);
+    inputs[i].addEventListener('change', calc);
+  }
+  calc();
+})();
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6 12 3.5l8.6 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><rect x="9" y="12.4" width="6" height="5.2" rx="1.1" fill="#fff" stroke="none"/><path d="M10.6 13.9v.1M13.4 13.9v.1M10.6 16.1v.1M13.4 16.1v.1" stroke="#16389f" stroke-width="1.5"/></svg>
+        </span>
+        <span class="brand-text"><strong>집계산기</strong><small>복비 · 취득세 · 대출</small></span>
+      </a>
+      <p>부동산 매매·전월세 계약 전에 확인해야 할 복비, 취득세, 전월세 전환율, 대출 상환액을 계산하는 무료 도구 모음입니다. 회원가입 없이 모든 계산기를 쓸 수 있습니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="brokerage-fee.html">중개보수(복비)</a></li>
+          <li><a href="acquisition-tax.html">취득세</a></li>
+          <li><a href="rent-transfer.html">전월세 전환율</a></li>
+          <li><a href="loan-repayment.html">대출 원리금</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="index.html#guide">세금·비용 요약</a></li>
+          <li><a href="index.html#changes">2027 체크포인트</a></li>
+          <li><a href="index.html#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">소개·문의</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="https://woomin199-ctrl.github.io/">인테리어 계산소</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 집계산기 · 기준일 2026년 12월 14일</p>
+    <p>모든 계산 결과는 참고용 추정치이며, 실제 세액·수수료는 관할 기관·계약 조건에 따라 달라집니다.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=20261214a" defer></script>
+</body>
+</html>
