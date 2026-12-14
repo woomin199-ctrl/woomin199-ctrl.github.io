@@ -449,9 +449,6 @@
     if (s.area === 'lte100') return s.eup;
     return false;
   }
-  function areaText(s) {
-    return s.area === 'lte85' ? '85㎡ 이하' : (s.area === 'lte100' ? '85~100㎡' : '100㎡ 초과');
-  }
   function josa(name) {
     var c = name.charCodeAt(name.length - 1);
     if (c < 0xAC00 || c > 0xD7A3) return '는';
@@ -500,7 +497,7 @@
     if (s.income > incCap && !special) { ok = false; p.why.push('부부합산 소득 ' + man(s.income) + '이 기준 ' + man(incCap) + '을 넘습니다'); }
     if (s.price > priceCap) { ok = false; p.why.push('주택가격 ' + man(s.price) + '이 기준 ' + man(priceCap) + '을 넘습니다'); }
     if (s.net > 51100) { ok = false; p.why.push('순자산 ' + man(s.net) + '이 기준 5억 1,100만 원을 넘습니다'); }
-    if (!areaOk(s)) { ok = false; p.why.push('전용면적 ' + areaText(s) + '은 대상(85㎡ 이하, 읍·면 100㎡)이 아닙니다'); }
+    if (!areaOk(s)) { ok = false; p.why.push('전용면적이 대상 기준(85㎡ 이하, 비수도권 읍·면 100㎡)을 넘습니다'); }
 
     var term = Math.min(s.term, 30);
     if (s.term > 30) p.notes.push('디딤돌은 10·15·20·30년만 취급해 30년 기준으로 계산했습니다.');
@@ -592,7 +589,7 @@
     if (s.dual && s.main > 0 && s.main > 13000) { ok = false; p.why.push('맞벌이는 부부 각 1인 소득이 1억 3,000만 원 이하여야 합니다'); }
     if (s.price > 90000) { ok = false; p.why.push('주택가격 ' + man(s.price) + '이 기준 9억 원을 넘습니다'); }
     if (s.net > 51100) { ok = false; p.why.push('순자산 ' + man(s.net) + '이 기준 5억 1,100만 원을 넘습니다'); }
-    if (!areaOk(s)) { ok = false; p.why.push('전용면적 ' + areaText(s) + '은 대상(85㎡ 이하, 읍·면 100㎡)이 아닙니다'); }
+    if (!areaOk(s)) { ok = false; p.why.push('전용면적이 대상 기준(85㎡ 이하, 비수도권 읍·면 100㎡)을 넘습니다'); }
 
     var term = Math.min(s.term, 30);
     if (s.term > 30) p.notes.push('신생아 특례는 10·15·20·30년만 취급해 30년 기준으로 계산했습니다.');
