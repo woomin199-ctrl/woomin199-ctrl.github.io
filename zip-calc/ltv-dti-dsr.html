@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261215b">
+<link rel="stylesheet" href="assets/style.css?v=20261215c">
 <script>try{var t=localStorage.getItem('zip-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -204,6 +204,27 @@
     <div class="callout neutral">
       <h3>한 줄 정리</h3>
       <p><strong>LTV</strong>는 “집값 대비 얼마” — 은행이 담보로 안전한지 봅니다. <strong>DTI</strong>는 “소득 대비 주담대 원리금 + 다른 빚의 이자” — 정책대출이 60%로 봅니다. <strong>DSR</strong>은 “소득 대비 모든 빚의 원리금” — 시중은행이 40%로 봅니다. 실제 한도는 세 값(과 금액 상한·상품 한도) 가운데 <strong>가장 작은 값</strong>입니다.</p>
+    </div>
+
+    <div class="pl-grid two" style="margin-top:18px">
+      <article class="pl-card">
+        <div class="pl-head"><div><h3>시중은행 주담대</h3><small>LTV + DSR 두 관문을 모두 통과</small></div><span class="pl-badge ok">DSR 40%</span></div>
+        <ul style="margin:0;padding-left:1.1em;font-size:13.5px;color:var(--text-2);line-height:1.65">
+          <li>LTV — 규제지역 40% · 비규제 70%, 생애최초 70~80%, 서민·실수요 60%</li>
+          <li>DSR 40% + 스트레스 금리(수도권·규제 3.0%p, 지방 0.75%p)</li>
+          <li>수도권·규제지역은 집값 구간별 금액 상한 6억·4억·2억</li>
+          <li>DTI는 보조 지표로만 봅니다(사실상 DSR로 대체)</li>
+        </ul>
+      </article>
+      <article class="pl-card">
+        <div class="pl-head"><div><h3>정책대출 (디딤돌·보금자리론)</h3><small>DSR 미적용 · DTI 60%로 심사</small></div><span class="pl-badge check">DTI 60%</span></div>
+        <ul style="margin:0;padding-left:1.1em;font-size:13.5px;color:var(--text-2);line-height:1.65">
+          <li>은행권 DSR 규제 대상이 아니고 DTI 60%로 상환 능력을 봅니다</li>
+          <li>LTV 70% (생애최초 80%, 수도권·규제지역은 70%)</li>
+          <li>상품 한도 — 디딤돌 2억(생애최초 2.4억) · 보금자리론 3.6억(생애최초 4.2억)</li>
+          <li>스트레스 금리도 미적용 — 대신 상품 한도가 먼저 막힙니다</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -967,6 +988,6 @@
     <p>모든 계산 결과는 참고용 추정치이며, 실제 세액·수수료는 관할 기관·계약 조건에 따라 달라집니다.</p>
   </div>
 </footer>
-<script src="assets/app.js?v=20261215b" defer></script>
+<script src="assets/app.js?v=20261215c" defer></script>
 </body>
 </html>
