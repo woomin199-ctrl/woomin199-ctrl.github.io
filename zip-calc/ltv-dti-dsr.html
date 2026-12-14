@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTV·DTI·DSR 개념과 주택담보대출 한도 계산기 (2026년 12월 기준) | 집계산기</title>
+<meta name="description" content="LTV 40~70%, DTI 60%, DSR 40%와 스트레스 DSR 가산금리를 한 번에 비교합니다. 매매가·지역·소득·기존 대출만 넣으면 시중은행 주담대와 디딤돌·보금자리론 한도가 나란히 나오고, 2027년 DSR 소득 산정 변경도 정리했습니다.">
+<meta name="keywords" content="LTV 계산기, DTI 계산기, DSR 계산기, 스트레스 DSR, 주택담보대출 한도 계산기, 규제지역 LTV 40%, 생애최초 LTV 70%, 서민 실수요 LTV 60%, 디딤돌 DTI 60%, 2027 DSR 소득 산정, 대출 한도 계산">
+<meta name="author" content="집계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/zip-calc/ltv-dti-dsr.html">
+<meta name="theme-color" content="#0a1e3c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="LTV·DTI·DSR 개념과 주택담보대출 한도 계산기 (2026년 12월 기준) | 집계산기">
+<meta property="og:description" content="LTV 40~70%, DTI 60%, DSR 40%와 스트레스 DSR 가산금리를 한 번에 비교합니다. 매매가·지역·소득·기존 대출만 넣으면 시중은행 주담대와 디딤돌·보금자리론 한도가 나란히 나오고, 2027년 DSR 소득 산정 변경도 정리했습니다.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/zip-calc/ltv-dti-dsr.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/zip-calc/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="집계산기 — 부동산 필수 계산기 6종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LTV·DTI·DSR 개념과 주택담보대출 한도 계산기 (2026년 12월 기준) | 집계산기">
+<meta name="twitter:description" content="LTV 40~70%, DTI 60%, DSR 40%와 스트레스 DSR 가산금리를 한 번에 비교합니다. 매매가·지역·소득·기존 대출만 넣으면 시중은행 주담대와 디딤돌·보금자리론 한도가 나란히 나오고, 2027년 DSR 소득 산정 변경도 정리했습니다.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/zip-calc/assets/og-cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<script>try{var t=localStorage.getItem('zip-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "LTV·DTI·DSR 주택담보대출 한도 계산기",
+      "url": "https://woomin199-ctrl.github.io/zip-calc/ltv-dti-dsr.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "매매가, 지역(규제지역·수도권·지방), 생애최초 여부, 연소득, 금리와 만기, 기존 대출을 넣으면 LTV·DTI 60%·DSR 40%(스트레스 DSR 가산) 세 기준의 한도와 시중은행 주담대·디딤돌·보금자리론의 실제 적용 한도를 함께 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "집계산기", "item": "https://woomin199-ctrl.github.io/zip-calc/" },
+        { "@type": "ListItem", "position": 2, "name": "LTV·DTI·DSR 한도 계산기", "item": "https://woomin199-ctrl.github.io/zip-calc/ltv-dti-dsr.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "LTV·DTI·DSR은 무엇이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "나누는 대상이 다릅니다. LTV는 대출금을 집값으로 나눈 비율이고, DTI는 주택담보대출 원리금과 다른 대출의 이자를 연소득으로 나눈 비율입니다. DSR은 주택담보대출뿐 아니라 신용대출·자동차할부·카드론까지 모든 가계대출의 원리금을 연소득으로 나눕니다. 그래서 같은 사람이라도 DSR이 가장 낮게 나옵니다." } },
+        { "@type": "Question", "name": "DSR 40%면 연봉 6,000만 원으로 얼마까지 빌릴 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "기존 대출이 없고 금리 연 4.2%, 만기 30년, 수도권·규제지역 변동형(스트레스 금리 3%p 가산)이라면 DSR 한도는 약 2억 9,500만 원입니다. 기존 신용대출이 3,000만 원 있으면 약 2억 1,120만 원으로 줄어듭니다. 실제 한도는 여기에 LTV와 수도권·규제지역의 금액 상한(6억·4억·2억)을 함께 적용한 가장 작은 값입니다." } },
+        { "@type": "Question", "name": "정책대출은 DSR을 보지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "디딤돌·보금자리론·신생아 특례 같은 정책대출은 은행권 DSR 규제 대신 DTI 60%로 심사합니다. 대신 상품별 최대 한도(디딤돌 2억 원, 보금자리론 3.6억 원 등)와 LTV가 함께 적용되어 보통은 상품 한도에서 먼저 막힙니다." } },
+        { "@type": "Question", "name": "스트레스 DSR이 오르면 실제 이자도 오르나요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 스트레스 금리는 대출 한도를 심사할 때만 더해 보는 가상의 금리입니다. 실제로 내는 이자는 약정 금리로 계산합니다. 2026년 12월 기준 수도권·규제지역 주담대는 3.0%, 지방 주담대는 0.75%를 심사에 더합니다." } },
+        { "@type": "Question", "name": "지방 주택은 왜 같은 소득에도 한도가 더 큰가요?", "acceptedAnswer": { "@type": "Answer", "text": "지방 주담대에는 3단계 대신 2단계 스트레스 DSR이 적용되어 가산금리가 0.75%p로 낮기 때문입니다. 금융위원회가 2026년 12월 10일 이 유예를 2027년 6월 30일까지 연장했습니다. 2027년 7월부터 3단계로 바뀌면 가산금리가 1.5%p로 두 배가 됩니다." } },
+        { "@type": "Question", "name": "2027년에 대출 한도 계산이 어떻게 바뀌나요?", "acceptedAnswer": { "@type": "Answer", "text": "2027년 1월부터 DSR 소득 산정이 최근 1개년 기준에서, 소득이 20% 넘게 늘면 2년 평균, 30% 넘게 늘면 3년 평균으로 바뀝니다. 성과급이나 승진으로 소득이 한 해에 크게 뛴 직장인은 같은 연봉이라도 한도가 줄 수 있습니다. 지방 주담대의 2단계 스트레스 DSR은 2027년 6월 30일까지 유지되고, 2027년 상반기 스트레스 금리는 2026년 12월 말 은행연합회 고시로 확정됩니다." } },
+        { "@type": "Question", "name": "생애최초면 어디서나 LTV 80%인가요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 2025년 6월 27일 대책으로 수도권·규제지역 생애최초 LTV는 80%에서 70%로 낮아졌고, 지방만 80%가 유지됩니다. 대출액은 지역과 관계없이 6억 원을 넘을 수 없고, 수도권·규제지역에서 주택을 사면 6개월 안에 전입해야 합니다." } },
+        { "@type": "Question", "name": "계산기 한도와 은행 창구 한도가 다른 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "계산기는 LTV·DSR·총액한도·상품 한도만 봅니다. 실제 심사에서는 여기에 방공제(수도권 아파트의 최우선변제 소액임차보증금), 선순위 근저당, 기존 담보대출, 신용평가와 은행 자체 총량 관리가 더해져 한도가 줄어듭니다. 계산 결과는 참고치로 쓰고 최종 금액은 대출 창구에서 확인하세요." } }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4158374258741071" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="집계산기 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6 12 3.5l8.6 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><rect x="9" y="12.4" width="6" height="5.2" rx="1.1" fill="#fff" stroke="none"/><path d="M10.6 13.9v.1M13.4 13.9v.1M10.6 16.1v.1M13.4 16.1v.1" stroke="#16389f" stroke-width="1.5"/></svg>
+      </span>
+      <span class="brand-text"><strong>집계산기</strong><small>복비 · 취득세 · 대출</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="brokerage-fee.html">복비</a>
+      <a href="acquisition-tax.html">취득세</a>
+      <a href="rent-transfer.html">전월세 전환</a>
+      <a href="loan-repayment.html">대출 상환</a>
+      <a href="policy-loan.html">정책대출</a>
+      <a href="ltv-dti-dsr.html" aria-current="page">LTV·DSR</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">LTV · DTI · DSR</span>
+      <h1>LTV·DTI·DSR 개념과<br>주택담보대출 한도 계산기</h1>
+      <p>집값의 몇 %까지 빌릴 수 있는지(<strong>LTV</strong>), 내 소득으로 주담대와 다른 빚을 감당할 수 있는지(<strong>DTI·DSR</strong>)를 한 화면에서 비교합니다. 매매가·지역·소득·기존 대출만 넣으면 <strong>시중은행 주담대</strong>와 <strong>디딤돌·보금자리론</strong>의 예상 한도가 나란히 나옵니다. 2026년 12월 현행 기준입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="concept">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Concept</span>
+      <h2>LTV · DTI · DSR, 3분 만에 구분하기</h2>
+      <p>세 지표는 모두 “빌릴 수 있는 돈의 상한”을 정합니다. 다른 것은 <strong>무엇으로 나누는지</strong>입니다. 나누는 대상은 두 개뿐 — <strong>집값</strong>과 <strong>연소득</strong>입니다.</p>
+    </div>
+
+    <div class="concept-grid">
+      <article class="cc ltv">
+        <div class="cc-top"><span class="cc-num">1</span><span class="tag tag-info">집값 기준</span></div>
+        <h3>LTV <small>담보인정비율</small></h3>
+        <p class="cc-q">“이 집을 담보로 <strong>집값의 몇 %</strong>까지 빌려주면 되나?”</p>
+        <div class="frac">
+          <span class="num">대출금</span>
+          <span class="line"></span>
+          <span class="den">집값 (KB시세 등 담보가치)</span>
+        </div>
+        <p class="cc-ex">5억 원 집 · 3억 원 대출 → <b>60%</b></p>
+        <div class="cc-limit">
+          <span>내 조건 한도</span>
+          <strong>40 ~ 80%</strong>
+          <small>규제지역 40% · 비규제 70% · 생애최초 70~80%</small>
+        </div>
+        <p class="cc-note">은행이 집을 팔아 돈을 회수할 수 있는지 보는 지표입니다. 소득은 보지 않습니다.</p>
+      </article>
+
+      <article class="cc dti">
+        <div class="cc-top"><span class="cc-num">2</span><span class="tag tag-info">연소득 기준 ①</span></div>
+        <h3>DTI <small>총부채상환비율</small></h3>
+        <p class="cc-q">“내 연봉으로 <strong>주담대 원리금과 다른 빚의 이자</strong>를 감당할 수 있나?”</p>
+        <div class="frac">
+          <span class="num">주담대 원리금 + 다른 빚의 <u>이자</u></span>
+          <span class="line"></span>
+          <span class="den">연소득 (세전)</span>
+        </div>
+        <p class="cc-ex">다른 빚은 <b>이자만</b> 셉니다 → DSR보다 너그럽습니다</p>
+        <div class="cc-limit">
+          <span>정책대출 심사 기준</span>
+          <strong>60%</strong>
+          <small>디딤돌·보금자리론·신생아 특례가 이 기준으로 심사합니다</small>
+        </div>
+        <p class="cc-note">“이자만 보는” 지표입니다. 원금 상환 부담은 계산에서 빠집니다.</p>
+      </article>
+
+      <article class="cc dsr">
+        <div class="cc-top"><span class="cc-num">3</span><span class="tag tag-info">연소득 기준 ②</span></div>
+        <h3>DSR <small>총부채원리금상환비율</small></h3>
+        <p class="cc-q">“주담대에 신용대출·차할부·카드론까지 <strong>모두 갚을 수 있나?</strong>”</p>
+        <div class="frac">
+          <span class="num">주담대 원리금 + 모든 빚의 <u>원리금</u></span>
+          <span class="line"></span>
+          <span class="den">연소득 (세전)</span>
+        </div>
+        <p class="cc-ex">다른 빚도 <b>원금까지</b> 셉니다 → 가장 엄격합니다</p>
+        <div class="cc-limit">
+          <span>시중은행 주담대 심사 기준</span>
+          <strong>40%</strong>
+          <small>2금융권 50% · 총대출 1억 원 초과 시 적용 · 스트레스 금리 가산</small>
+        </div>
+        <p class="cc-note">지금 은행 주담대 한도를 실제로 결정하는 마지막 관문입니다.</p>
+      </article>
+    </div>
+
+    <div class="scope-visual">
+      <h3>빚을 어디까지 세는가 — 여기서 갈립니다</h3>
+      <p>분모가 같아도(연소득) 분자에 들어가는 빚의 범위가 다릅니다. 아래로 갈수록 세는 빚이 늘어나 한도가 줄어듭니다.</p>
+      <div class="ds-rows">
+        <div class="ds-row">
+          <b><i>LTV</i> 집값 기준</b>
+          <div class="ds-track">
+            <span class="ds-seg mort grow">주택담보대출</span>
+            <span class="ds-seg den grow">집값으로 나눔 (소득 안 봄)</span>
+          </div>
+        </div>
+        <div class="ds-row">
+          <b><i>DTI</i> 60%</b>
+          <div class="ds-track">
+            <span class="ds-seg mort grow">주담대 원리금</span>
+            <span class="ds-seg int grow">신용대출·차할부 <u>이자만</u></span>
+          </div>
+        </div>
+        <div class="ds-row">
+          <b><i>DSR</i> 40%</b>
+          <div class="ds-track">
+            <span class="ds-seg mort grow">주담대 원리금</span>
+            <span class="ds-seg all grow">신용대출·마이너스통장·차할부·카드론 <u>원리금</u></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout neutral">
+      <h3>한 줄 정리</h3>
+      <p><strong>LTV</strong>는 “집값 대비 얼마” — 은행이 담보로 안전한지 봅니다. <strong>DTI</strong>는 “소득 대비 주담대 원리금 + 다른 빚의 이자” — 정책대출이 60%로 봅니다. <strong>DSR</strong>은 “소득 대비 모든 빚의 원리금” — 시중은행이 40%로 봅니다. 실제 한도는 세 값(과 금액 상한·상품 한도) 가운데 <strong>가장 작은 값</strong>입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="calc">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Calculator</span>
+      <h2>내 조건으로 한도 3종 계산</h2>
+      <p>매매가와 소득, 기존 대출만 넣으면 LTV·DTI 60%·DSR 40%(스트레스 금리 반영) 세 기준의 한도와, 시중은행 주담대·디딤돌·보금자리론의 실제 적용 한도를 함께 보여줍니다. 2026년 12월 현행 기준입니다.</p>
+    </div>
+
+    <div class="calc-shell">
+      <div>
+        <div class="panel">
+          <div class="panel-title"><h2>집과 소득</h2><span class="hint">2026. 12. 기준</span></div>
+          <div class="field">
+            <label for="price">매매가 <span class="sub">KB시세 · 5억 원 = 50000</span></label>
+            <div class="input-wrap"><input type="number" id="price" inputmode="numeric" value="50000" min="0" step="500"><span class="unit">만원</span></div>
+          </div>
+          <div class="field">
+            <label for="region">지역</label>
+            <div class="input-wrap"><select id="region">
+              <option value="reg" selected>규제지역 (서울 25개구 · 경기 12+3곳)</option>
+              <option value="metro">수도권 비규제</option>
+              <option value="local">지방 비규제</option>
+            </select></div>
+            <p class="bnote" style="margin-top:7px">규제지역은 서울 25개 자치구 전역과 경기 과천·광명·성남(분당·수정·중원)·수원(영통·장안·팔달)·안양 동안·용인 수지·의왕·하남, 2026년 7월 1일 추가된 화성 동탄·용인 기흥·구리입니다.</p>
+          </div>
+          <div class="field">
+            <label class="switch" for="first">
+              <input type="checkbox" id="first">
+              <span>생애최초 주택 구입입니다
+                <small>세대원 모두 주택 소유 이력이 없을 때. 수도권·규제지역 LTV 70%, 지방 80%가 적용되고 대출액은 6억 원이 상한입니다.</small>
+              </span>
+            </label>
+          </div>
+          <div class="field">
+            <label class="switch" for="fair">
+              <input type="checkbox" id="fair">
+              <span>규제지역 서민·실수요 요건을 충족합니다 (LTV 60%)
+                <small>부부합산 연소득 9,000만 원 이하 · 주택가격 8억 원 이하 · 무주택 세대주를 모두 갖출 때. 규제지역 일반 40% 대신 60%가 적용됩니다.</small>
+              </span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="income">세전 연소득 <span class="sub">부부합산 · 6,000만 원 = 6000</span></label>
+            <div class="input-wrap"><input type="number" id="income" inputmode="numeric" value="6000" min="0" step="100"><span class="unit">만원</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="rate">대출 금리</label>
+              <div class="input-wrap"><input type="number" id="rate" value="4.2" min="0" max="20" step="0.05"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="term">만기</label>
+              <div class="input-wrap"><select id="term">
+                <option value="10">10년</option>
+                <option value="15">15년</option>
+                <option value="20">20년</option>
+                <option value="25">25년</option>
+                <option value="30" selected>30년</option>
+                <option value="35">35년</option>
+                <option value="40">40년</option>
+                <option value="50">50년</option>
+              </select></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h2>금리 유형 · 스트레스 DSR</h2><span class="hint" id="stressHint">—</span></div>
+          <div class="field">
+            <label for="ltType">금리 유형</label>
+            <div class="input-wrap"><select id="ltType">
+              <option value="var" selected>변동형 (고정 없음)</option>
+              <option value="mix5">혼합형 · 5년 고정</option>
+              <option value="mix10">혼합형 · 10년 고정</option>
+              <option value="mix15">혼합형 · 15년 고정</option>
+              <option value="cyc5">주기형 · 5년마다 변동</option>
+              <option value="fix">만기까지 고정형</option>
+            </select></div>
+            <p class="bnote" style="margin-top:7px">스트레스 금리는 고정기간이 만기에서 차지하는 비중만큼 깎여 적용됩니다. 만기까지 고정형은 0입니다.</p>
+          </div>
+          <label class="switch" for="stressOn">
+            <input type="checkbox" id="stressOn" checked>
+            <span>스트레스 DSR 반영
+              <small>수도권·규제지역 주담대 3.0%, 지방 주담대 0.75%(2단계 · 2027년 6월 30일까지)를 심사 금리에 더합니다.</small>
+            </span>
+          </label>
+          <div class="field" style="margin-top:12px">
+            <label class="switch" for="local3">
+              <input type="checkbox" id="local3">
+              <span>지방 3단계(2027.7~) 가정으로도 보기
+                <small>지방 주담대에 스트레스 금리 100%(1.5%p)가 적용될 경우의 한도입니다. 지역을 ‘지방 비규제’로 고를 때만 반영됩니다.</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h2>기존 보유 대출</h2><span class="hint">신용대출 · 마이너스통장 · 자동차할부 등</span></div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="debtBal">잔액</label>
+              <div class="input-wrap"><input type="number" id="debtBal" inputmode="numeric" value="3000" min="0" step="100"><span class="unit">만원</span></div>
+            </div>
+            <div class="field">
+              <label for="debtRate">평균 금리</label>
+              <div class="input-wrap"><input type="number" id="debtRate" value="5.0" min="0" max="30" step="0.1"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="debtTerm">남은 만기</label>
+              <div class="input-wrap"><input type="number" id="debtTerm" inputmode="numeric" value="5" min="1" max="30" step="1"><span class="unit">년</span></div>
+            </div>
+          </div>
+          <p class="bnote">없으면 잔액을 0으로 두세요. 마이너스통장은 만기를 1년으로 넣으면 이자 위주로 계산됩니다. 신용대출은 은행이 만기 5년을 가정해 원금을 나눠 잡는 것이 일반적입니다.</p>
+          <label class="switch" for="debtDirect" style="margin-top:12px">
+            <input type="checkbox" id="debtDirect">
+            <span>연간 원리금 상환액을 직접 입력
+              <small>DSR의 기존 대출 몫만 직접 넣습니다. DTI의 ‘기타대출 이자’는 위 잔액·금리로 계산합니다.</small>
+            </span>
+          </label>
+          <div class="field" id="debtManual" hidden style="margin-top:12px">
+            <label for="debtAnnual">기존 대출 연간 원리금 <span class="sub">1년에 갚는 원금 + 이자</span></label>
+            <div class="input-wrap"><input type="number" id="debtAnnual" inputmode="numeric" value="700" min="0" step="10"><span class="unit">만원</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="result-main">
+          <div class="label">시중은행 주담대 최대 한도</div>
+          <div class="amount" id="rAmount">계산 중…</div>
+          <p class="cap" id="rCap"></p>
+          <div class="result-chips" id="rChips"></div>
+        </div>
+        <div class="breakdown" id="rRows"></div>
+        <div class="callout neutral" id="rNote" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-title"><h2>한도 3종과 정책대출 비교</h2><span class="hint">2026. 12. 기준</span></div>
+      <div class="table-wrap">
+        <table class="kv-table">
+          <caption>같은 조건에서 세 기준이 각각 얼마를 허용하는지 비교한 표입니다. 시중은행 주담대는 LTV와 DSR 중 작은 값, 정책대출은 상품 한도·LTV·DTI 60% 중 작은 값이 적용됩니다.</caption>
+          <thead>
+            <tr><th scope="col">기준</th><th scope="col">무엇을 나누나</th><th scope="col">내 조건</th><th scope="col">한도</th></tr>
+          </thead>
+          <tbody id="tBody">
+            <tr><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:24px;font-size:15.5px;letter-spacing:-.02em">시중은행 · 디딤돌 · 보금자리론</h3>
+      <div class="bars" id="bars"></div>
+
+      <div class="table-wrap" style="margin-top:16px">
+        <table class="kv-table">
+          <caption>정책대출은 DSR을 적용하지 않고 DTI 60%로 심사합니다. DTI 한도는 입력한 금리·만기로 계산한 참고치이고, 실제 정책대출 금리는 이보다 낮아 DTI 한도가 더 커질 수 있습니다.</caption>
+          <thead>
+            <tr><th scope="col">상품</th><th scope="col">상품 한도</th><th scope="col">LTV 한도</th><th scope="col">DTI 60% 한도</th><th scope="col">적용 한도</th></tr>
+          </thead>
+          <tbody id="pBody">
+            <tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bnote" id="pNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="guide">
+  <div class="wrap prose">
+    <h2>세 지표를 한 문장으로</h2>
+    <p>LTV는 <strong>집값</strong>으로, DTI와 DSR은 <strong>연소득</strong>으로 나눕니다. DTI와 DSR의 차이는 다른 빚을 <strong>이자로만</strong> 세느냐(DTI), <strong>원금까지</strong> 세느냐(DSR)입니다. 그래서 같은 사람이 같은 대출을 받아도 DSR이 가장 빡빡하고, LTV는 소득을 아예 보지 않습니다.</p>
+
+    <h2>LTV — 집값의 몇 %까지 빌려주나</h2>
+    <p>LTV(담보인정비율)는 대출금을 담보가치로 나눈 비율입니다. 은행업감독업무시행세칙은 <strong>(대출금 + 선순위 채권 + 임차보증금) ÷ 담보가치</strong>로 정하고 있어서, 그 집에 먼저 잡힌 근저당이나 세입자 보증금이 있으면 그만큼 한도가 줄어듭니다. 담보가치는 아파트라면 KB시세나 한국부동산원 시세의 일반평균가를 씁니다.</p>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <caption>2026년 12월 기준 · 주택 구입 목적 주택담보대출(은행) LTV</caption>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">규제지역</th><th scope="col">수도권 비규제</th><th scope="col">지방 비규제</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>무주택</td><td>40%</td><td>70%</td><td>70%</td></tr>
+          <tr><td>생애최초</td><td>70%</td><td>70%</td><td>80%</td></tr>
+          <tr><td>서민·실수요</td><td>60%</td><td>—</td><td>—</td></tr>
+          <tr><td>1주택 (6개월 내 처분 조건)</td><td>40%</td><td>70%</td><td>70%</td></tr>
+          <tr><td>1주택 (기존 집 보유한 채 추가 구입)</td><td>대출 제한</td><td>대출 제한</td><td>은행 심사</td></tr>
+          <tr><td>금액 상한</td><td>15억 이하 6억<br>15억 초과~25억 4억<br>25억 초과 2억</td><td>왼쪽과 같음</td><td>없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>세 가지 변화를 기억하면 됩니다. ① 2025년 6월 27일 대책으로 <strong>수도권·규제지역 생애최초 LTV가 80%에서 70%</strong>로 내려갔고(지방은 80% 유지), ② 2025년 10월 15일 대책으로 <strong>규제지역 일반 차주 LTV가 70%에서 40%</strong>가 됐으며, ③ 같은 대책으로 수도권·규제지역에는 LTV와 별도로 <strong>집값 구간별 금액 상한(6억·4억·2억)</strong>이 붙었습니다(10월 16일 시행). 비율이 70%여도 10억 원 집에서는 7억이 아니라 6억까지만 나옵니다.</p>
+    <p>서민·실수요 완화(규제지역 60%)는 <strong>부부합산 연소득 9,000만 원 이하 + 주택가격 8억 원 이하 + 무주택 세대주</strong>를 모두 채워야 적용됩니다. 하나라도 어긋나면 일반 차주 40%로 돌아갑니다. 계산기는 입력한 소득·매매가로 이 요건 충족 여부를 함께 표시합니다.</p>
+
+    <h2>DTI — 소득 대비 ‘주담대 원리금 + 다른 빚 이자’</h2>
+    <p>DTI(총부채상환비율)는 <strong>(주담대 원리금 + 기타대출 이자) ÷ 연소득 × 100</strong>입니다. 다른 빚은 이자만 세기 때문에 DSR보다 완화됩니다. 지금 DTI가 실제로 쓰이는 곳은 <strong>디딤돌·보금자리론·신생아 특례 같은 정책대출 심사(60%)</strong>입니다. 은행업감독규정에는 규제지역 DTI 기준(조정대상지역 50%·투기과열지구 40%)이 남아 있지만, 시중은행 주택구입 목적 주담대는 사실상 DSR 40%가 기준이고 DTI는 보조 지표로 봅니다.</p>
+
+    <h2>DSR — 소득 대비 ‘모든 빚의 원리금’</h2>
+    <p>DSR(총부채원리금상환비율)은 <strong>(신규 주담대 연간 원리금 + 기존 모든 가계대출의 연간 원리금) ÷ 연소득 × 100</strong>입니다. 은행은 <strong>40%</strong>, 2금융권(저축은행·상호금융·카드사·보험사)은 <strong>50%</strong>를 넘지 않게 대출합니다. 적용 문턱은 <strong>총대출액 1억 원 초과</strong>이고, 이때 총대출액에는 신청 금액이 포함되며 마이너스통장은 쓴 금액이 아니라 <strong>한도금액</strong>으로 셉니다.</p>
+    <p>분자에 들어가는 원리금은 대출 종류마다 계산 방식이 다릅니다. 만기일시상환 신용대출은 실제 만기가 1년이어도 원금을 5년으로 나눠 잡고(연 원금 = 대출액 ÷ 5) 이자를 더합니다. 분할상환 신용대출은 약정만기(5~10년)를 씁니다. 그래서 “신용대출 3,000만 원”이 DSR에서는 연 680만 원 안팎의 상환액으로 잡힙니다.</p>
+    <p>DSR 규제를 넘겨 받을 수 있는 예외도 있습니다. 긴급한 생활안정자금 목적을 입증하고 여신심사위원회 승인을 받으면 1억 5,000만 원 한도 안에서 DSR을 초과해 주담대를 받을 수 있습니다. 다만 집을 사는 목적에는 쓰지 못합니다.</p>
+
+    <h2>스트레스 DSR — 심사할 때만 금리를 더한다</h2>
+    <p>스트레스 DSR은 앞으로 금리가 올라도 갚을 수 있는지 보려고, <strong>한도 심사에만</strong> 가상의 금리를 더하는 제도입니다. 실제로 내는 이자는 약정 금리 그대로입니다. 2026년 12월 31일까지 적용되는 값은 아래와 같습니다.</p>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <caption>2026년 하반기 스트레스 DSR · 금융위원회 행정지도와 은행연합회 공시(2026.6.30) 기준</caption>
+        <thead>
+          <tr><th scope="col">대상</th><th scope="col">적용 단계</th><th scope="col">스트레스 금리</th><th scope="col">변동형 실제 가산</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>수도권·규제지역 주담대</td><td>3단계 (100%)</td><td>3.0% (하한)</td><td>+3.00%p</td></tr>
+          <tr><td>지방 주담대</td><td>2단계 (50%)</td><td>1.5% × 50%</td><td>+0.75%p</td></tr>
+          <tr><td>신용대출·기타대출</td><td>3단계 (100%)</td><td>1.5%</td><td>잔액 1억 원 초과 시</td></tr>
+          <tr><td>만기까지 고정형 주담대</td><td>—</td><td>—</td><td>+0%p</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <caption>금리 유형별 실제 가산금리 — 만기 30년 기준. 계산기는 입력한 만기로 고정기간 비중을 다시 계산합니다.</caption>
+        <thead>
+          <tr><th scope="col">금리 유형</th><th scope="col">고정기간 ÷ 만기</th><th scope="col">수도권·규제지역</th><th scope="col">지방 (2단계)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>변동형</td><td>0%</td><td>+3.00%p</td><td>+0.75%p</td></tr>
+          <tr><td>혼합형 · 5년 고정</td><td>16.7%</td><td>+2.40%p</td><td>+0.45%p</td></tr>
+          <tr><td>혼합형 · 10년 고정</td><td>33.3%</td><td>+1.80%p</td><td>+0.30%p</td></tr>
+          <tr><td>혼합형 · 15년 고정</td><td>50%</td><td>+1.20%p</td><td>+0.15%p</td></tr>
+          <tr><td>주기형 · 5년마다 변동</td><td>16.7%</td><td>+1.20%p</td><td>+0.23%p</td></tr>
+          <tr><td>만기까지 고정형</td><td>100%</td><td>0%p</td><td>0%p</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>가산금리가 만기와 금리 유형에 따라 달라지는 이유는, 고정금리 기간이 길수록 금리 상승 위험이 작기 때문입니다. 30년 만기에서 10년 고정이면 가산이 60%로 깎이고, 15년 고정이면 40%까지 줄어듭니다. 같은 소득이라도 <strong>변동형과 15년 고정형의 DSR 한도는 연소득 5,000만 원·금리 4%·30년 기준 3,000만 원 넘게</strong> 벌어집니다.</p>
+
+    <h2>일반 주담대와 정책대출은 심사 기준이 다릅니다</h2>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <caption>2026년 12월 기준 · 시중은행 주택구입 목적 주담대와 정책대출 비교</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">시중은행 주담대</th><th scope="col">디딤돌 · 보금자리론 · 신생아 특례</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LTV</td><td>규제지역 40% · 비규제 70%<br>(생애최초 70~80%, 서민·실수요 60%)</td><td>70% (생애최초 80%, 수도권·규제지역은 70%)</td></tr>
+          <tr><td>DTI</td><td>보조 지표 (DSR로 대체)</td><td><strong>60%</strong> — 실질 심사 기준</td></tr>
+          <tr><td>DSR</td><td><strong>40%</strong> + 스트레스 금리</td><td>미적용</td></tr>
+          <tr><td>금액 한도</td><td>수도권·규제지역 6억·4억·2억</td><td>디딤돌 2억(생애최초 2.4억) · 보금자리론 3.6억(생애최초 4.2억) · 신생아 특례 4억</td></tr>
+          <tr><td>주택가격 기준</td><td>없음 (금액 상한으로 제한)</td><td>디딤돌 5억 · 보금자리론 6억 · 신생아 특례 9억</td></tr>
+          <tr><td>금리</td><td>연 4%대 (2026.12)</td><td>디딤돌 2.85~4.15% · 보금자리론 5.00~5.30% · 신생아 특례 1.80~4.50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>정리하면 이렇습니다. <strong>시중은행</strong>은 LTV와 DSR 두 관문을 모두 통과해야 하고, <strong>정책대출</strong>은 DSR 대신 DTI 60%를 보지만 상품 한도가 낮아 대부분 상품 한도에서 먼저 막힙니다. 그래서 “은행에서는 2억, 디딤돌로는 2억, 보금자리론으로는 3.5억”처럼 상품별로 결론이 갈리는 것입니다.</p>
+
+    <h2>한도는 가장 작은 값입니다 — 계산 예시</h2>
+    <p>매매가 5억 원(규제지역), 연소득 6,000만 원, 금리 연 4.2%·30년 변동형, 기존 신용대출 3,000만 원(연 5%·5년)을 넣으면 이렇게 나옵니다.</p>
+    <div class="table-wrap">
+      <table class="kv-table">
+        <caption>2026년 12월 기준 계산 예시 · 원 단위 반올림</caption>
+        <thead>
+          <tr><th scope="col">기준</th><th scope="col">계산</th><th scope="col">결과</th><th scope="col">한도</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LTV 40%</td><td>5억 × 40% (총액한도 6억 이내)</td><td>2억 원</td><td>2억 원</td></tr>
+          <tr><td>DSR 40%</td><td>연 2,400만 − 기존 680만 ÷ 원리금계수(7.2%)</td><td>2억 1,120만 원</td><td>2억 1,120만 원</td></tr>
+          <tr><td>DTI 60%</td><td>연 3,600만 − 기타 이자 150만 ÷ 원리금계수(4.2%)</td><td>5억 8,790만 원</td><td>참고 (정책대출용)</td></tr>
+          <tr class="hi"><td>시중은행 적용</td><td>LTV 2억 vs DSR 2억 1,120만 중 작은 값</td><td><strong>2억 원</strong></td><td>LTV가 결정</td></tr>
+          <tr><td>디딤돌</td><td>상품 한도 2억 · LTV 70% 3.5억 · DTI 60%</td><td><strong>2억 원</strong></td><td>상품 한도가 결정</td></tr>
+          <tr><td>보금자리론</td><td>상품 한도 3.6억 · LTV 70% 3.5억 · DTI 60%</td><td><strong>3억 5,000만 원</strong></td><td>LTV가 결정</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이 예에서 시중은행 한도는 DSR이 아니라 <strong>LTV 40%</strong>가 먼저 막습니다. 규제지역 일반 차주는 소득이 아무리 높아도 집값의 40%를 넘을 수 없기 때문입니다. 계산기에서 <strong>‘서민·실수요(LTV 60%)’</strong>를 체크하면 LTV 한도가 3억 원으로 올라가고, 그때는 DSR이 먼저 걸려 결론이 2억 1,120만 원으로 바뀝니다. 소득이 9,000만 원을 넘거나 집값이 8억 원을 넘으면 이 완화는 적용되지 않습니다.</p>
+    <p>지역을 바꾸면 결론도 달라집니다. <strong>수도권 비규제</strong>에서는 LTV가 70%로 올라가 3억 5,000만 원이 되지만, 스트레스 금리가 여전히 3.0%라 DSR이 2억 9,500만 원에서 먼저 막힙니다. <strong>지방</strong>은 스트레스 가산이 0.75%p뿐이라 DSR 한도가 3억 7,500만 원으로 LTV 3억 5,000만 원보다 커지고, 이때는 LTV가 그대로 한도가 됩니다.</p>
+
+    <h2>은행 창구에서 한도가 더 줄어드는 이유</h2>
+    <p>계산기는 LTV·DSR·금액 상한·상품 한도만 봅니다. 실제 심사에서는 ① 담보에 먼저 잡힌 <strong>선순위 근저당</strong>, ② 수도권 아파트의 <strong>방공제</strong>(경매 때 소액임차인이 먼저 돌려받는 최우선변제금을 한도에서 미리 빼는 계산), ③ 카드론·현금서비스까지 포함한 <strong>신용정보원 부채</strong>, ④ 신용평가와 은행 자체 <strong>총량 관리</strong>가 더해집니다. 2027년 1분기부터는 고가·고액·다주택 주담대에 <strong>위험가중치 2~4배</strong>가 적용되어 은행이 고위험 대출을 줄이려 할 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="section tight" id="changes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">2027 checklist</span>
+      <h2>2027년 대출 한도 체크포인트</h2>
+      <p>2026년 12월 14일 기준으로 확정된 것과, 예정·미정인 것을 구분했습니다. 계산기는 2026년 12월 현행 기준으로 계산합니다.</p>
+    </div>
+    <div class="changes">
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>DSR 소득 산정이 2년·3년 평균으로</h3><span class="tag tag-ok">확정 · 2027.1</span></div>
+          <p>2027년 1월부터 모든 소득을 원칙적으로 최근 1개년으로 보되, 소득이 20% 넘게 늘었으면 최근 2개년 평균, 30% 넘게 늘었으면 최근 3개년 평균을 씁니다. 성과급·승진으로 소득이 한 해에 크게 뛴 직장인은 같은 연봉이라도 DSR 한도가 줄어들 수 있습니다.</p>
+          <small>금융위원회 시행세칙. 세부 계산 방식은 금융권 가이드라인에서 정해집니다.</small>
+        </div>
+      </div>
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>지방 주담대 2단계 스트레스 DSR, 6개월 연장</h3><span class="tag tag-ok">확정 · 2027.1.1~6.30</span></div>
+          <p>2026년 12월 31일 종료 예정이던 지방 주담대 유예가 2027년 6월 30일까지 연장됐습니다. 지방 주담대는 상반기까지 스트레스 금리 0.75%·2단계 비율이 그대로 적용됩니다. 수도권·규제지역 주담대는 3.0% 하한과 3단계 비율이 계속 적용됩니다.</p>
+          <small>금융위원회 가계부채 점검회의(2026.12.10). 이번이 세 번째 연장입니다.</small>
+        </div>
+      </div>
+      <div class="change warn">
+        <div class="marker" aria-hidden="true">?</div>
+        <div>
+          <div class="change-head"><h3>2027년 상반기 스트레스 금리는 아직 미정</h3><span class="tag tag-warn">미정 · 2026.12 말 고시</span></div>
+          <p>스트레스 금리는 최근 5년 최고 금리와 현재 금리의 차이로 6월·12월에 다시 정합니다. 2027년 상반기에 쓸 수치는 2026년 12월 말 은행연합회가 고시합니다. 지금 계산기는 2026년 하반기 값(기본 1.5%, 수도권·규제 3.0%, 지방 0.75%)을 씁니다.</p>
+          <small>은행연합회 스트레스금리 공시(2026.6.30) 및 금융위원회 운영방안.</small>
+        </div>
+      </div>
+      <div class="change warn">
+        <div class="marker" aria-hidden="true">?</div>
+        <div>
+          <div class="change-head"><h3>지방 주담대 3단계 전환은 7월 이후</h3><span class="tag tag-warn">예정 · 조건부 2027.7</span></div>
+          <p>2027년 6월 30일 유예가 끝나면 지방 주담대에도 스트레스 금리 100%(1.5%p)와 3단계 비율이 적용될 예정입니다. 연소득 6,000만 원·금리 4.5%·30년 변동형이면 한도가 약 3억 6,200만 원에서 3억 3,350만 원으로 줄어드는 계산입니다. 금융위원회가 반기마다 운영방안을 다시 정하므로 확정은 아닙니다.</p>
+          <small>현행 규정상 예정 사항. 계산기의 ‘지방 3단계 가정’을 켜면 미리 비교할 수 있습니다.</small>
+        </div>
+      </div>
+      <div class="change">
+        <div class="marker" aria-hidden="true">✓</div>
+        <div>
+          <div class="change-head"><h3>고가·고액·다주택 주담대 위험가중치 2~4배</h3><span class="tag tag-ok">확정 · 2027.1분기</span></div>
+          <p>대출액 4억 원 초과이면서 DSR 35%를 넘는 주담대는 위험가중치(RW) 3배, 주택가격 25억 원 초과·LTV 40% 초과는 4배, 15억 원 초과·LTV 40% 초과는 3배, 15억 원 이하·LTV 60% 초과는 2배가 적용됩니다. 3주택 이상 보유자 주담대는 2.5배입니다. 차주별 한도 규제가 아니라 은행 자본규제라서, 은행이 고위험 대출 취급을 줄이면 금리·한도에 간접적으로 영향을 줍니다.</p>
+          <small>금융위원회 고위험 주담대 자본규제 강화 방안(2026.12.10), 8·13 대책 후속. 내부등급법 은행의 신규 취급액과 잔액에 적용.</small>
+        </div>
+      </div>
+      <div class="change">
+        <div class="marker" aria-hidden="true">•</div>
+        <div>
+          <div class="change-head"><h3>규제지역은 계속 늘고 있습니다</h3><span class="tag tag-info">시행 중</span></div>
+          <p>2025년 10월 15일 서울 전역과 경기 12곳이 규제지역이 됐고, 2026년 7월 1일 화성 동탄구·용인 기흥구·구리시가 추가됐습니다. 규제지역이 되면 같은 날부터 LTV 40%와 금액 상한이 적용됩니다. 계약 전에 국토교통부 지정 공고를 확인하세요.</p>
+          <small>국토교통부·금융위원회 규제지역 추가 지정(2026.6.30, 7.1 시행).</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="faq">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>LTV·DTI·DSR 자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>LTV·DTI·DSR은 무엇이 다른가요?</summary>
+        <div class="a">나누는 대상이 다릅니다. LTV는 대출금을 집값으로 나눈 비율이고, DTI는 주택담보대출 원리금과 다른 대출의 이자를 연소득으로 나눈 비율입니다. DSR은 주택담보대출뿐 아니라 신용대출·자동차할부·카드론까지 모든 가계대출의 원리금을 연소득으로 나눕니다. 그래서 같은 사람이라도 DSR이 가장 낮게 나옵니다.</div>
+      </details>
+      <details class="qa">
+        <summary>DSR 40%면 연봉 6,000만 원으로 얼마까지 빌릴 수 있나요?</summary>
+        <div class="a">기존 대출이 없고 금리 연 4.2%, 만기 30년, 수도권·규제지역 변동형(스트레스 금리 3%p 가산)이라면 DSR 한도는 약 2억 9,500만 원입니다. 기존 신용대출이 3,000만 원 있으면 약 2억 1,120만 원으로 줄어듭니다. 실제 한도는 여기에 LTV와 수도권·규제지역의 금액 상한(6억·4억·2억)을 함께 적용한 가장 작은 값입니다.</div>
+      </details>
+      <details class="qa">
+        <summary>정책대출은 DSR을 보지 않나요?</summary>
+        <div class="a">디딤돌·보금자리론·신생아 특례 같은 정책대출은 은행권 DSR 규제 대신 DTI 60%로 심사합니다. 대신 상품별 최대 한도(디딤돌 2억 원, 보금자리론 3.6억 원 등)와 LTV가 함께 적용되어 보통은 상품 한도에서 먼저 막힙니다. 다만 정책대출을 받은 뒤 신용대출을 추가로 받으려 하면 DSR이 걸릴 수 있습니다.</div>
+      </details>
+      <details class="qa">
+        <summary>스트레스 DSR이 오르면 실제 이자도 오르나요?</summary>
+        <div class="a">아닙니다. 스트레스 금리는 대출 한도를 심사할 때만 더해 보는 가상의 금리입니다. 실제로 내는 이자는 약정 금리로 계산합니다. 2026년 12월 기준 수도권·규제지역 주담대는 3.0%, 지방 주담대는 0.75%를 심사에 더합니다.</div>
+      </details>
+      <details class="qa">
+        <summary>지방 주택은 왜 같은 소득에도 한도가 더 큰가요?</summary>
+        <div class="a">지방 주담대에는 3단계 대신 2단계 스트레스 DSR이 적용되어 가산금리가 0.75%p로 낮기 때문입니다. 금융위원회가 2026년 12월 10일 이 유예를 2027년 6월 30일까지 연장했습니다. 2027년 7월부터 3단계로 바뀌면 가산금리가 1.5%p로 두 배가 되어 같은 소득의 한도가 8% 안팎 줄어듭니다.</div>
+      </details>
+      <details class="qa">
+        <summary>2027년에 대출 한도 계산이 어떻게 바뀌나요?</summary>
+        <div class="a">2027년 1월부터 DSR 소득 산정이 최근 1개년 기준에서, 소득이 20% 넘게 늘면 2년 평균, 30% 넘게 늘면 3년 평균으로 바뀝니다. 성과급이나 승진으로 소득이 한 해에 크게 뛴 직장인은 같은 연봉이라도 한도가 줄 수 있습니다. 지방 주담대의 2단계 스트레스 DSR은 2027년 6월 30일까지 유지되고, 2027년 상반기 스트레스 금리는 2026년 12월 말 은행연합회 고시로 확정됩니다.</div>
+      </details>
+      <details class="qa">
+        <summary>생애최초면 어디서나 LTV 80%인가요?</summary>
+        <div class="a">아닙니다. 2025년 6월 27일 대책으로 수도권·규제지역 생애최초 LTV는 80%에서 70%로 낮아졌고, 지방만 80%가 유지됩니다. 대출액은 지역과 관계없이 6억 원을 넘을 수 없고, 수도권·규제지역에서 주택을 사면 6개월 안에 전입해야 합니다. 생애최초는 세대원 모두가 주택 소유 이력이 없어야 합니다.</div>
+      </details>
+      <details class="qa">
+        <summary>계산기 한도와 은행 창구 한도가 다른 이유는 무엇인가요?</summary>
+        <div class="a">계산기는 LTV·DSR·총액한도·상품 한도만 봅니다. 실제 심사에서는 여기에 방공제(수도권 아파트의 최우선변제 소액임차보증금), 선순위 근저당, 기존 담보대출, 신용평가와 은행 자체 총량 관리가 더해져 한도가 줄어듭니다. 계산 결과는 참고치로 쓰고 최종 금액은 대출 창구에서 확인하세요.</div>
+      </details>
+    </div>
+    <div class="disclaimer">집계산기는 금융위원회 행정지도·은행업감독규정과 은행연합회 공시를 바탕으로 계산하는 참고 도구입니다. 금융 자문이 아니며, 개별 대출의 승인 여부와 한도는 금융회사가 최종 판단합니다. 기준일 2026년 12월 14일.</div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Next</span><h2>이어서 계산해 보세요</h2></div>
+    <div class="related">
+      <a href="policy-loan.html"><strong>정책대출 3종 비교</strong><span>디딤돌·보금자리론·신생아 특례 자격과 한도</span><span class="arrow">계산하기 →</span></a>
+      <a href="loan-repayment.html"><strong>대출 원리금 계산기</strong><span>상환 방식별 월 상환액·총이자</span><span class="arrow">계산하기 →</span></a>
+      <a href="acquisition-tax.html"><strong>취득세 계산기</strong><span>대출과 함께 드는 초기 비용</span><span class="arrow">계산하기 →</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 기준값 (2026년 12월 14일 현행) ---------- */
+  var BASE_STRESS = 1.5;              /* 2026년 하반기 기본 스트레스 금리(하한) */
+  var REGION = {
+    local: { name: '지방 비규제', ltv: 70, first: 80, cap: false, stress: 0.75 },
+    metro: { name: '수도권 비규제', ltv: 70, first: 70, cap: true, stress: 3.0 },
+    reg: { name: '규제지역', ltv: 40, first: 70, cap: true, stress: 3.0 }
+  };
+  var LT = {
+    var: { name: '변동형', fixed: 0 },
+    mix5: { name: '혼합형 5년 고정', fixed: 5 },
+    mix10: { name: '혼합형 10년 고정', fixed: 10 },
+    mix15: { name: '혼합형 15년 고정', fixed: 15 },
+    cyc5: { name: '주기형 5년 변동', fixed: 5 },
+    fix: { name: '만기 고정형', fixed: -1 }
+  };
+  /* 3단계 비율 / 2단계(지방) 비율 */
+  var TIER = {
+    mix: [80, 60, 40, 0],
+    mix2: [60, 40, 20, 0],
+    cyc: [40, 30, 20, 0],
+    cyc2: [30, 20, 10, 0]
+  };
+  var DSR_RATE = 0.40, DTI_RATE = 0.60;
+
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+
+  /* 1원(만원)당 연간 원리금 */
+  function pctPay(ratePct, years) {
+    var n = Math.max(1, Math.round(years * 12));
+    var r = ratePct / 100 / 12;
+    if (r <= 0) return 12 / n;
+    return 12 * r / (1 - Math.pow(1 + r, -n));
+  }
+
+  /* 금리 유형별 스트레스 금리 적용비율(%) */
+  function ratioOf(type, term, secondStage) {
+    var t = LT[type] || LT['var'];
+    if (t.fixed === 0) return 100;
+    if (t.fixed < 0) return 0;
+    var share = t.fixed / Math.max(1, term);
+    var row = (type === 'cyc5') ? (secondStage ? TIER.cyc2 : TIER.cyc)
+                                : (secondStage ? TIER.mix2 : TIER.mix);
+    if (share < 0.3) return row[0];
+    if (share <= 0.5) return row[1];
+    if (share <= 0.7) return row[2];
+    return row[3];
+  }
+
+  /* 최종 가산금리(%p). 지방 3단계 가정 시 기본 1.5%를 100%로 */
+  function stressAdd(s) {
+    if (!s.stressOn) return 0;
+    var base = REGION[s.region] ? REGION[s.region].stress : 3.0;
+    var second = false;
+    if (s.region === 'local') {
+      if (s.local3) { base = BASE_STRESS; second = false; }
+      else { base = BASE_STRESS * 0.5; second = true; }
+    }
+    var ratio = ratioOf(s.ltType, s.term, second);
+    return Math.round(base * ratio) / 100;
+  }
+
+  function floor10(v) { return Math.floor(Math.max(0, v) / 10) * 10; }
+
+  /* ---------- 계산 ---------- */
+  function compute(s) {
+    var price = Math.max(0, num(s.price));
+    var income = Math.max(0, num(s.income));
+    var rate = Math.max(0.01, num(s.rate));
+    var term = Math.min(50, Math.max(1, Math.round(num(s.term) || 30)));
+    var R = REGION[s.region] || REGION.reg;
+    var first = !!s.first;
+
+    /* LTV */
+    var fairEligible = (s.region === 'reg' && !first && income > 0 && income <= 9000 && price > 0 && price <= 80000);
+    var fairApplied = fairEligible && !!s.fair;
+    var ltvPct = first ? R.first : (fairApplied ? 60 : R.ltv);
+    var ltvFull = price * ltvPct / 100;
+    var tierCap = R.cap ? (price <= 150000 ? 60000 : (price <= 250000 ? 40000 : 20000)) : null;
+    var cap = tierCap;
+    if (first) cap = Math.min(cap == null ? 60000 : cap, 60000);
+    var ltvLimit = cap == null ? ltvFull : Math.min(ltvFull, cap);
+
+    /* 기존 대출 */
+    var debtBal = Math.max(0, num(s.debtBal));
+    var debtRate = Math.max(0, num(s.debtRate));
+    var debtTerm = Math.min(50, Math.max(1, Math.round(num(s.debtTerm) || 5)));
+    var debtCalc = debtBal * pctPay(debtRate, debtTerm);
+    var debtAnnual = !!s.debtDirect ? Math.max(0, num(s.debtAnnual)) : debtCalc;
+    var debtInterest = debtBal * debtRate / 100;
+
+    /* DSR */
+    var stress = stressAdd({ region: s.region, ltType: s.ltType, term: term, stressOn: s.stressOn, local3: s.local3 });
+    var dsrCapAnnual = income * DSR_RATE;
+    var dsrLimit = income > 0 ? Math.max(0, (dsrCapAnnual - debtAnnual) / pctPay(rate + stress, term)) : 0;
+
+    /* DTI (정책대출 심사) */
+    var dtiCapAnnual = income * DTI_RATE;
+    var dtiLimit = income > 0 ? Math.max(0, (dtiCapAnnual - debtInterest) / pctPay(rate, term)) : 0;
+
+    /* 시중은행 */
+    var capBind = (cap != null && cap < ltvFull);
+    var ltvBound = Math.min(ltvFull, cap == null ? ltvFull : cap);
+    var bindKey = (dsrLimit + 1 < ltvBound) ? 'dsr' : (capBind ? 'cap' : 'ltv');
+    var marketLimit = floor10(Math.min(ltvBound, dsrLimit));
+    var annual = marketLimit * pctPay(rate, term);
+
+    /* 서민·실수요 60% 미리보기 (규제지역) */
+    var fairMarket = null;
+    if (fairEligible) {
+      var fairLtv = price * 0.6;
+      fairMarket = floor10(Math.min(cap == null ? fairLtv : Math.min(fairLtv, cap), dsrLimit));
+    }
+
+    /* 정책대출 */
+    var policyLtv = first ? (s.region === 'local' ? 80 : 70) : 70;
+    var policyLtvAmt = price * policyLtv / 100;
+    function policyLine(capAmt, priceMax, label) {
+      var bound = Math.min(capAmt, policyLtvAmt, dtiLimit);
+      var eligible = price > 0 && price <= priceMax;
+      var byCap = capAmt <= Math.min(policyLtvAmt, dtiLimit);
+      var byDti = dtiLimit < Math.min(capAmt, policyLtvAmt);
+      return {
+        label: label, cap: capAmt, priceMax: priceMax, eligible: eligible,
+        limit: eligible ? floor10(bound) : 0,
+        bind: byCap ? '상품 한도' : (byDti ? 'DTI 60%' : 'LTV ' + policyLtv + '%')
+      };
+    }
+
+    return {
+      price: price, income: income, rate: rate, term: term,
+      region: s.region, regionName: R.name, first: first,
+      ltvPct: ltvPct, ltvFull: ltvFull, cap: cap, ltvLimit: ltvLimit, capBind: capBind,
+      debtBal: debtBal, debtAnnual: debtAnnual, debtInterest: debtInterest, debtCalc: debtCalc,
+      stress: stress, ltName: (LT[s.ltType] || LT['var']).name,
+      ltRatio: ratioOf(s.ltType, term, s.region === 'local' && !s.local3),
+      dsrCapAnnual: dsrCapAnnual, dsrLimit: dsrLimit,
+      dtiCapAnnual: dtiCapAnnual, dtiLimit: dtiLimit,
+      marketLimit: marketLimit, bindKey: bindKey,
+      fairEligible: fairEligible, fairApplied: fairApplied, fairMarket: fairMarket,
+      policyLtv: policyLtv, policyLtvAmt: policyLtvAmt,
+      didim: policyLine(first ? 24000 : 20000, 50000, '디딤돌대출'),
+      bogeum: policyLine(first ? 42000 : 36000, 60000, '보금자리론'),
+      annual: annual,
+      monthly: annual / 12,
+      total: annual * term,
+      own: Math.max(0, price - marketLimit)
+    };
+  }
+
+  /* ---------- 표시 도우미 ---------- */
+  function man(v) {
+    v = Math.round(num(v));
+    if (v <= 0) return '0원';
+    var eok = Math.floor(v / 10000), rest = v % 10000;
+    if (eok && rest) return eok + '억 ' + rest.toLocaleString('ko-KR') + '만 원';
+    if (eok) return eok + '억 원';
+    return v.toLocaleString('ko-KR') + '만 원';
+  }
+  function won(v) { return Math.round(num(v)).toLocaleString('ko-KR') + '원'; }
+  function tierName(p) {
+    if (p <= 150000) return '15억 원 이하 → 6억 원 상한';
+    if (p <= 250000) return '15억 초과~25억 → 4억 원 상한';
+    return '25억 초과 → 2억 원 상한';
+  }
+
+  function capText(r) {
+    if (r.marketLimit <= 0) return '이 조건에서는 한도가 남지 않습니다. 소득이나 기존 대출을 확인해 주세요.';
+    var why = r.bindKey === 'dsr' ? 'DSR 40%(스트레스 +' + r.stress.toFixed(2) + '%p)'
+      : r.bindKey === 'cap' ? '수도권·규제지역 금액 상한'
+        : 'LTV ' + r.ltvPct + '%';
+    return r.regionName + ' · ' + (r.first ? '생애최초' : '무주택') + ' 기준, ' + why + '가 먼저 걸립니다.';
+  }
+
+  function chips(r) {
+    var h = '';
+    h += '<span>LTV ' + r.ltvPct + '%</span>';
+    h += '<span>' + (r.cap != null ? '금액 상한 ' + man(r.cap) : '금액 상한 없음') + '</span>';
+    h += '<span>DSR 40%</span>';
+    h += r.stress > 0 ? '<span>스트레스 +' + r.stress.toFixed(2) + '%p</span>' : '<span>스트레스 미적용</span>';
+    return h;
+  }
+
+  function rowHtml(label, value, note, total) {
+    return '<div class="brow' + (total ? ' total' : '') + '"><span>' + label + '</span><span>'
+      + value + (note ? '<em>' + note + '</em>' : '') + '</span></div>';
+  }
+
+  function trow(label, formula, cond, value, hi) {
+    return '<tr' + (hi ? ' class="hi"' : '') + '><td>' + label + '</td><td>' + formula + '</td><td>'
+      + cond + '</td><td>' + value + '</td></tr>';
+  }
+
+  function barHtml(name, v, max) {
+    var w = max > 0 ? Math.max(0, Math.min(100, v / max * 100)) : 0;
+    return '<div class="bar-row"><div class="bar-label"><span>' + name + '</span><b>' + man(v)
+      + '</b></div><div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(1) + '%"></div></div></div>';
+  }
+
+  function render() {
+    var r = compute(readState());
+    var el = function (id) { return document.getElementById(id); };
+
+    el('rAmount').innerHTML = r.marketLimit > 0
+      ? man(r.marketLimit) + '<small>까지</small>'
+      : '<small>한도 없음</small>';
+    el('rCap').textContent = capText(r);
+    el('rChips').innerHTML = chips(r);
+
+    el('rRows').innerHTML
+      = rowHtml('LTV 한도', man(r.ltvLimit), '매매가 × ' + r.ltvPct + '%' + (r.cap != null ? ' · 상한 ' + man(r.cap) : ''))
+      + rowHtml('DSR 한도', man(r.dsrLimit), '연소득 40% ' + man(r.dsrCapAnnual) + ' − 기존 ' + man(r.debtAnnual))
+      + rowHtml('적용 한도', man(r.marketLimit), r.bindKey === 'dsr' ? 'DSR이 결정' : (r.bindKey === 'cap' ? '금액 상한이 결정' : 'LTV가 결정'), true)
+      + rowHtml('월 상환액', won(r.monthly * 10000), r.term + '년 원리금균등 · 연 ' + r.rate.toFixed(2) + '%')
+      + rowHtml('총 이자', man(r.total - r.marketLimit), '총 상환 ' + man(r.total))
+      + rowHtml('필요 자기자금', man(r.own), '매매가 − 대출');
+
+    var h = '';
+    h += trow('LTV ' + r.ltvPct + '%', '대출금 ÷ 집값', man(r.price) + ' × ' + r.ltvPct + '%', man(r.ltvFull), r.bindKey === 'ltv');
+    if (r.cap != null) h += trow('금액 상한', '수도권·규제 시가 구간', tierName(r.price), man(r.cap), r.bindKey === 'cap');
+    h += trow('DSR 40%', '(신규 원리금 + 기존 원리금) ÷ 연소득',
+      '연 ' + man(r.dsrCapAnnual) + ' − 기존 ' + man(r.debtAnnual) + ' → 계수 ' + pctPay(r.rate + r.stress, r.term).toFixed(4),
+      man(r.dsrLimit), r.bindKey === 'dsr');
+    h += trow('DTI 60%', '(주담대 원리금 + 기타 이자) ÷ 연소득',
+      '연 ' + man(r.dtiCapAnnual) + ' − 기타 이자 ' + man(r.debtInterest), man(r.dtiLimit), false);
+    h += trow('시중은행 적용', 'LTV와 DSR 중 작은 값', r.regionName + ' · ' + (r.first ? '생애최초' : '무주택'), man(r.marketLimit), true);
+    el('tBody').innerHTML = h;
+
+    var max = Math.max(r.marketLimit, r.didim.limit, r.bogeum.limit, 1);
+    el('bars').innerHTML
+      = barHtml('시중은행 주담대', r.marketLimit, max)
+      + barHtml('디딤돌대출', r.didim.limit, max)
+      + barHtml('보금자리론', r.bogeum.limit, max);
+
+    el('pBody').innerHTML
+      = '<tr><td>디딤돌대출</td><td>' + man(r.didim.cap) + '</td><td>' + man(r.policyLtvAmt) + '</td><td>'
+      + man(r.dtiLimit) + '</td><td><strong>' + (r.didim.eligible ? man(r.didim.limit) + ' (' + r.didim.bind + ')' : '대상 아님') + '</strong></td></tr>'
+      + '<tr><td>보금자리론</td><td>' + man(r.bogeum.cap) + '</td><td>' + man(r.policyLtvAmt) + '</td><td>'
+      + man(r.dtiLimit) + '</td><td><strong>' + (r.bogeum.eligible ? man(r.bogeum.limit) + ' (' + r.bogeum.bind + ')' : '대상 아님') + '</strong></td></tr>';
+
+    el('pNote').textContent = pNote(r);
+
+    var notes = [];
+    if (r.income <= 0) notes.push('세전 연소득을 입력하면 DSR·DTI 한도가 함께 계산됩니다.');
+    if (r.income > 0 && r.debtAnnual >= r.dsrCapAnnual) notes.push('기존 대출의 연간 원리금이 연소득의 40%를 넘어 신규 주담대 한도가 0입니다.');
+    if (r.fairApplied) notes.push('서민·실수요 기준(부부합산 9,000만 원 이하 · 집값 8억 원 이하 · 무주택 세대주)으로 규제지역 LTV 60%를 적용했습니다.');
+    else if (r.fairEligible) notes.push('서민·실수요 요건을 충족합니다. 위 ‘규제지역 서민·실수요’를 체크하면 LTV가 60%로 완화되어 시중은행 한도가 ' + man(r.fairMarket) + '까지 늘어납니다.');
+    if (r.stress > 0) notes.push('스트레스 금리 ' + r.stress.toFixed(2) + '%p는 심사에만 더하는 가상 금리이고, 월 상환액은 약정 금리 ' + r.rate.toFixed(2) + '%로 계산했습니다.');
+    if (!notes.length) notes.push('총대출이 1억 원을 넘으면 은행 DSR 40%가 적용됩니다. 방공제·선순위 채권·신용평가는 계산에 넣지 않았습니다.');
+    el('rNote').innerHTML = '<h3>확인할 점</h3>' + notes.map(function (t) { return '<p>' + t + '</p>'; }).join('');
+
+    el('stressHint').textContent = r.stress > 0
+      ? '심사 가산 +' + r.stress.toFixed(2) + '%p (' + r.ltRatio + '% 적용)'
+      : '스트레스 미적용';
+  }
+
+  function pNote(r) {
+    var t = [];
+    if (!r.didim.eligible) t.push('매매가 ' + man(r.price) + '은 디딤돌 주택가격 기준(5억 원)을 넘습니다.');
+    else t.push('디딤돌은 ' + r.didim.bind + '에서 결정됩니다.');
+    if (!r.bogeum.eligible) t.push('보금자리론은 주택가격 6억 원 이하만 대상입니다.');
+    else t.push('보금자리론은 ' + r.bogeum.bind + '에서 결정됩니다.');
+    t.push('정책대출 LTV는 ' + r.policyLtv + '%(생애최초 지방 80%)로 계산했고, DSR과 스트레스 금리는 적용하지 않았습니다.');
+    return t.join(' ');
+  }
+
+  /* ---------- 입력 연결 ---------- */
+  function readState() {
+    var g = function (id) { return document.getElementById(id); };
+    var v = function (id) { var e = g(id); return e ? num(e.value) : 0; };
+    var c = function (id) { var e = g(id); return !!(e && e.checked); };
+    return {
+      price: v('price'), region: g('region') ? g('region').value : 'reg', first: c('first'), fair: c('fair'),
+      income: v('income'), rate: v('rate'), term: v('term'),
+      ltType: g('ltType') ? g('ltType').value : 'var',
+      stressOn: c('stressOn'), local3: c('local3'),
+      debtBal: v('debtBal'), debtRate: v('debtRate'), debtTerm: v('debtTerm'),
+      debtDirect: c('debtDirect'), debtAnnual: v('debtAnnual')
+    };
+  }
+
+  function bind() {
+    var ids = ['price', 'region', 'first', 'fair', 'income', 'rate', 'term', 'ltType', 'stressOn', 'local3',
+      'debtBal', 'debtRate', 'debtTerm', 'debtDirect', 'debtAnnual'];
+    ids.forEach(function (id) {
+      var e = document.getElementById(id);
+      if (!e) return;
+      e.addEventListener('input', render);
+      e.addEventListener('change', render);
+    });
+    var direct = document.getElementById('debtDirect');
+    var manual = document.getElementById('debtManual');
+    if (direct && manual) {
+      var sync = function () { manual.hidden = !direct.checked; };
+      direct.addEventListener('change', sync);
+      sync();
+    }
+    render();
+  }
+
+  /* 계산 코어 내보내기 (테스트용) */
+  var api = { compute: compute, stressAdd: stressAdd, ratioOf: ratioOf, pctPay: pctPay, man: man, readState: readState };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
+  if (typeof window !== 'undefined') { window.ZC_LTV = api; }
+
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('price')) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  }
+})();
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 10.6 12 3.5l8.6 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><rect x="9" y="12.4" width="6" height="5.2" rx="1.1" fill="#fff" stroke="none"/><path d="M10.6 13.9v.1M13.4 13.9v.1M10.6 16.1v.1M13.4 16.1v.1" stroke="#16389f" stroke-width="1.5"/></svg>
+        </span>
+        <span class="brand-text"><strong>집계산기</strong><small>복비 · 취득세 · 대출</small></span>
+      </a>
+      <p>부동산 매매·전월세 계약 전에 확인해야 할 복비, 취득세, 전월세 전환율, 대출 상환액을 계산하는 무료 도구 모음입니다. 회원가입 없이 모든 계산기를 쓸 수 있습니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="brokerage-fee.html">중개보수(복비)</a></li>
+          <li><a href="acquisition-tax.html">취득세</a></li>
+          <li><a href="rent-transfer.html">전월세 전환율</a></li>
+          <li><a href="loan-repayment.html">대출 원리금</a></li>
+          <li><a href="policy-loan.html">정책대출 3종</a></li>
+          <li><a href="ltv-dti-dsr.html">LTV·DTI·DSR 한도</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="index.html#guide">세금·비용 요약</a></li>
+          <li><a href="index.html#changes">2027 체크포인트</a></li>
+          <li><a href="index.html#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="about.html">소개·문의</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="https://woomin199-ctrl.github.io/">인테리어 계산소</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 집계산기 · 기준일 2026년 12월 14일</p>
+    <p>모든 계산 결과는 참고용 추정치이며, 실제 세액·수수료는 관할 기관·계약 조건에 따라 달라집니다.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=20261215a" defer></script>
+</body>
+</html>
