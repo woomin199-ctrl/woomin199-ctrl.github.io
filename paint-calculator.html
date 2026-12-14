@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페인트 소요량 계산기 — 도장 면적·리터·캔 수 계산 | 인테리어 계산소</title>
+<meta name="description" content="방 치수나 바닥 면적을 넣으면 문·창을 공제한 도장 면적과 필요한 페인트 리터(L), 1L·4L·18L 캔 수를 계산합니다. 수성·에나멜·우레탄별 소요량과 자재비 비교.">
+<meta name="keywords" content="페인트 소요량 계산기, 도장 면적 계산, 페인트 리터 계산, 페인트 캔 수, 수성페인트 소요량, 에나멜 페인트, 젯소 프라이머, 셀프 페인트">
+<meta name="author" content="인테리어 계산소">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/paint-calculator.html">
+<meta name="theme-color" content="#0e7c6b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인테리어 계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="페인트 소요량 계산기 — 도장 면적·리터·캔 수">
+<meta property="og:description" content="문·창을 공제한 도장 면적과 필요 페인트 리터, 1L·4L·18L 캔 수를 한 번에 계산합니다.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/paint-calculator.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인테리어 계산소 — 페인트 소요량 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="페인트 소요량 계산기 — 도장 면적·리터·캔 수">
+<meta name="twitter:description" content="문·창을 공제한 도장 면적과 필요 페인트 리터, 1L·4L·18L 캔 수를 한 번에 계산합니다.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261214a">
+<script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "페인트 소요량 계산기 — 도장 면적·리터·캔 수",
+  "url": "https://woomin199-ctrl.github.io/paint-calculator.html",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "방 치수나 바닥 면적을 입력하면 문·창을 공제한 도장 면적과 페인트 필요 리터, 1L·4L·18L 캔 수, 자재비를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "인테리어 계산소", "url": "https://woomin199-ctrl.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "벽 30㎡를 2회 도장하려면 페인트가 몇 리터 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "수성페인트 기준으로 1L가 1회에 약 9㎡를 덮으므로 30㎡ × 2회 = 60㎡ ÷ 9 = 6.7L가 필요합니다. 실제로는 4L 1캔과 4L 1캔을 사거나 4L+4L로 8L를 준비하는 것이 일반적입니다. 롤러에 묻는 양과 벽면 흡수율에 따라 10~20% 차이가 납니다." } },
+    { "@type": "Question", "name": "페인트는 왜 2회 도장이 기본인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1회만 칠하면 기존 색과 얼룩이 비치고, 벽면의 미세한 요철이 그대로 보입니다. 2회 도장하면 피막이 두꺼워져 색이 균일해지고 걸레질에도 견딥니다. 덧칠 간격은 수성 기준 2~4시간, 유성·우레탄은 6시간 이상 두어야 합니다." } },
+    { "@type": "Question", "name": "젯소(프라이머)는 꼭 발라야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신규 석고보드, 흡수가 심한 콘크리트, 기존 색이 진한 벽, 얼룩·곰팡이 자국 위에 칠할 때는 젯소가 필수입니다. 젯소 없이 바로 칠하면 페인트가 흡수돼 얼룩이 올라오고 소비량이 30% 이상 늘어납니다. 이미 도장된 깨끗한 벽을 같은 색으로 덧칠하는 경우에는 생략할 수 있습니다." } },
+    { "@type": "Question", "name": "1L, 4L, 18L 캔 중 무엇을 사는 게 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "면적이 넓으면 18L 말통이 리터당 단가가 15%가량 저렴합니다. 다만 개봉 후 남은 페인트는 6개월 이상 보관하기 어렵고 굳으면 버려야 합니다. 필요한 양의 90%를 큰 캔으로 사고 나머지를 1L·4L로 채우는 방식이 낭비가 적습니다." } }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4158374258741071"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="인테리어 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="tile-calculator.html">타일 자재비</a>
+      <a href="flooring-calculator.html">도배·장판</a>
+      <a href="wallpaper-calculator.html">벽지 소요량</a>
+      <a href="paint-calculator.html" aria-current="page">페인트</a>
+      <a href="area-calculator.html">평수 변환</a>
+      <a href="loan-calculator.html">대출·수수료</a>
+      <a href="checklist.html">체크리스트</a>
+      <a href="tips.html">가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span aria-hidden="true">/</span><span>페인트 소요량 계산기</span>
+    </nav>
+    <h1>페인트 소요량 계산기</h1>
+    <p class="lead">
+      벽 면적에서 문·창을 빼고, 도장 횟수와 페인트 종류에 따라 <strong>필요한 리터(L)와 캔 수</strong>를 계산합니다.
+      셀프 페인팅 준비물과 젯소가 필요한 경우도 아래 가이드에 정리했습니다.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+
+      <div class="calc-col">
+        <section class="panel" aria-labelledby="f1">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <h2 id="f1">도장할 면적</h2>
+            <span class="hint">문·창 공제 가능</span>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="modeLabel">면적을 어떻게 넣을까요</span>
+            <div class="segmented" role="tablist" aria-labelledby="modeLabel">
+              <button type="button" role="tab" data-mode="measure" aria-selected="true">방 치수로</button>
+              <button type="button" role="tab" data-mode="area" aria-selected="false">바닥 면적으로</button>
+            </div>
+          </div>
+
+          <div id="measureFields">
+            <div class="field">
+              <span class="field-label">방 하나의 치수</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="input-group">
+                  <input type="number" id="mWidth" value="4" step="0.1" min="1" max="40" inputmode="decimal" aria-label="가로(m)">
+                  <span class="unit">가로 m</span>
+                </div>
+                <div class="input-group">
+                  <input type="number" id="mDepth" value="3" step="0.1" min="1" max="40" inputmode="decimal" aria-label="세로(m)">
+                  <span class="unit">세로 m</span>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+                <div class="input-group">
+                  <input type="number" id="mHeight" value="2.3" step="0.1" min="2" max="5" inputmode="decimal" aria-label="높이(m)">
+                  <span class="unit">높이 m</span>
+                </div>
+                <div class="input-group">
+                  <input type="number" id="mRooms" value="1" step="1" min="1" max="20" inputmode="numeric" aria-label="같은 크기 방 개수">
+                  <span class="unit">방 개수</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="areaFields" hidden>
+            <div class="field">
+              <label for="floorArea">바닥 면적</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="input-group">
+                  <input type="number" id="floorArea" value="24" step="0.5" min="1" max="500" inputmode="decimal">
+                  <span class="unit" id="areaUnit">평</span>
+                </div>
+                <select id="areaUnitSel" aria-label="면적 단위">
+                  <option value="pyeong" selected>평</option>
+                  <option value="m2">㎡</option>
+                </select>
+              </div>
+              <span class="field-sub">전용면적 기준입니다. 벽 면적은 바닥면적 × 2.2로 잡습니다.</span>
+            </div>
+            <div class="field">
+              <label for="ceilH2">천장고</label>
+              <div class="input-group">
+                <input type="number" id="ceilH2" value="2.3" step="0.1" min="2" max="5" inputmode="decimal">
+                <span class="unit">m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">도장할 곳</span>
+            <div style="display:grid;gap:8px">
+              <label class="check" for="wallCheck">
+                <input type="checkbox" id="wallCheck" checked>
+                <span><b>벽면</b> — 가장 넓은 도장 면적</span>
+              </label>
+              <label class="check" for="ceilCheck">
+                <input type="checkbox" id="ceilCheck">
+                <span><b>천장</b> — 바닥면적과 같음 (보통은 도배·텍스로 마감)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="check" for="deductCheck">
+              <input type="checkbox" id="deductCheck" checked>
+              <span><b>문·창 면적 공제</b> <span class="small">(문 1개 1.7㎡, 창 1개 2.0㎡)</span></span>
+            </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px" id="deductFields">
+              <div class="input-group">
+                <input type="number" id="doors" value="2" step="1" min="0" max="40" inputmode="numeric" aria-label="문 개수">
+                <span class="unit">문</span>
+              </div>
+              <div class="input-group">
+                <input type="number" id="windows" value="2" step="1" min="0" max="40" inputmode="numeric" aria-label="창 개수">
+                <span class="unit">창</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="f2">
+          <div class="panel-head">
+            <span class="step">2</span>
+            <h2 id="f2">페인트와 도장 횟수</h2>
+          </div>
+
+          <div class="field">
+            <label for="paintType">페인트 종류</label>
+            <select id="paintType">
+              <option value="water" selected>수성페인트 — 실내 벽·천장, 냄새 적음</option>
+              <option value="enamel">유성 에나멜 — 문·창틀·가구, 광택·내구성</option>
+              <option value="urethane">우레탄·에폭시 — 베란다·욕실·바닥, 방수</option>
+            </select>
+            <span class="field-sub" id="paintHint"></span>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="coatLabel">도장 횟수</span>
+            <div class="segmented" role="tablist" aria-labelledby="coatLabel">
+              <button type="button" role="tab" data-coat="1" aria-selected="false">1회</button>
+              <button type="button" role="tab" data-coat="2" aria-selected="true">2회 (권장)</button>
+              <button type="button" role="tab" data-coat="3" aria-selected="false">3회</button>
+            </div>
+            <span class="field-sub" id="coatHint">2회가 기본입니다. 1회는 색·얼룩이 비치고, 3회는 진한 색으로 바꾸거나 흡수가 심한 벽에 씁니다.</span>
+          </div>
+
+          <div class="field">
+            <label class="check" for="primerCheck">
+              <input type="checkbox" id="primerCheck" checked>
+              <span><b>젯소(프라이머) 포함</b> <span class="small">— 신규 석고보드·얼룩 위 도장 시 필요</span></span>
+            </label>
+          </div>
+
+          <div class="note-box">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
+            <p>소요량은 벽면 흡수율과 롤러 종류에 따라 <b>10~20%</b> 차이가 납니다. 여유분은 10% 정도만 잡으면 충분합니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col">
+        <section class="result-card" aria-labelledby="resTitle" aria-live="polite">
+          <div class="result-top">
+            <p class="label" id="resTitle">페인트 예상 비용 (자재 + 부자재 + 인건비)</p>
+            <p class="amount" id="resTotal">0<small>원</small></p>
+            <p class="sub" id="resSubTotal">자재 0원 + 부자재 0원 + 인건비 0원</p>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span class="k">도장 면적 (공제 후)</span><span class="v" id="resArea">0㎡</span></div>
+            <div class="kv"><span class="k">벽면 / 천장</span><span class="v" id="resSplit">0㎡ / 0㎡</span></div>
+            <div class="kv"><span class="k">필요 페인트</span><span class="v" id="resLiters">0L</span></div>
+            <div class="kv"><span class="k">캔 구성</span><span class="v" id="resCans">-</span></div>
+            <div class="kv"><span class="k">페인트 자재비</span><span class="v" id="resPaintCost">0원</span></div>
+            <div class="kv"><span class="k">젯소 + 부자재</span><span class="v" id="resExtraCost">0원</span></div>
+            <div class="kv"><span class="k">인건비</span><span class="v" id="resLabor">0원</span></div>
+            <div class="kv strong"><span class="k">합계</span><span class="v" id="resSum">0원</span></div>
+
+            <h3 class="mt-24" style="font-size:14px">도장 횟수별 소요량</h3>
+            <table class="mini-table" aria-label="도장 횟수별 소요량과 비용">
+              <thead><tr><th scope="col">횟수</th><th scope="col">필요량</th><th scope="col">자재비</th></tr></thead>
+              <tbody id="coatBody"></tbody>
+            </table>
+
+            <h3 class="mt-24" style="font-size:14px">같은 면적, 다른 페인트</h3>
+            <table class="mini-table" aria-label="페인트 종류별 소요량과 자재비">
+              <thead><tr><th scope="col">종류</th><th scope="col">필요량</th><th scope="col">자재비</th></tr></thead>
+              <tbody id="typeBody"></tbody>
+            </table>
+          </div>
+          <div class="result-note">
+            <p id="resBasis">벽 4m × 3m × 2.3m · 문 2개·창 2개 공제 · 수성 2회 기준</p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section guide">
+    <div class="wrap">
+      <div class="guide-grid">
+        <article class="prose">
+
+          <h2 id="area">도장 면적은 어떻게 계산하나</h2>
+          <p>
+            페인트 소요량의 기본은 <strong>칠할 면적</strong>입니다. 벽 면적은
+            <strong>(가로 + 세로) × 2 × 높이</strong>이고, 여기서 문과 창을 빼야 실제 칠하는 면적이 나옵니다.
+            문 하나는 약 1.7㎡(0.9m × 1.9m), 창 하나는 약 2.0㎡(1.2m × 1.7m)로 보면 됩니다.
+          </p>
+          <p>
+            예를 들어 가로 4m, 세로 3m, 높이 2.3m인 방이라면 벽 면적은 (4+3) × 2 × 2.3 = 32.2㎡입니다.
+            문 1개(1.7㎡)와 창 1개(2.0㎡)를 빼면 28.5㎡가 실제 도장 면적입니다.
+            여기에 천장(4 × 3 = 12㎡)을 더하면 40.5㎡가 됩니다.
+          </p>
+          <div class="table-wrap mt-24">
+            <table class="data">
+              <caption>공제 기준으로 쓰는 문·창 표준 면적</caption>
+              <thead><tr><th>항목</th><th>표준 크기</th><th class="num">면적</th><th>비고</th></tr></thead>
+              <tbody>
+                <tr><td>일반 방문</td><td>0.9m × 1.9m</td><td class="num">1.7㎡</td><td>문틀 포함 시 1.9㎡</td></tr>
+                <tr><td>욕실·작은 문</td><td>0.8m × 1.9m</td><td class="num">1.5㎡</td><td>—</td></tr>
+                <tr><td>거실 창</td><td>1.2m × 1.7m</td><td class="num">2.0㎡</td><td>발코니 창은 5~8㎡</td></tr>
+                <tr><td>작은 창</td><td>0.9m × 1.2m</td><td class="num">1.1㎡</td><td>환기창</td></tr>
+                <tr><td>붙박이장</td><td>1.8m × 2.3m</td><td class="num">4.1㎡</td><td>이동 불가, 뒤는 칠하지 않음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            발코니 창처럼 큰 창이 있는 벽은 공제 면적이 커서 실제 소요량이 눈에 띄게 줄어듭니다.
+            정확하게 하려면 창틀 안쪽 치수를 재서 직접 곱하세요.
+          </p>
+
+          <h2 id="types">페인트 종류별 용도와 소요량</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>1L당 1회 도장 면적 (참고값)</caption>
+              <thead><tr><th>종류</th><th class="num">커버리지</th><th class="num">1L 단가</th><th>쓰는 곳</th></tr></thead>
+              <tbody>
+                <tr><td>수성페인트</td><td class="num">약 9㎡</td><td class="num">1.0~1.3만원</td><td>실내 벽·천장, 냄새 적고 건조 빠름</td></tr>
+                <tr><td>유성 에나멜</td><td class="num">약 11㎡</td><td class="num">1.5~1.8만원</td><td>문·창틀·가구, 광택 있고 단단함</td></tr>
+                <tr><td>우레탄·에폭시</td><td class="num">약 5㎡</td><td class="num">1.8~2.2만원</td><td>베란다·욕실·바닥, 방수·내마모</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            커버리지는 <strong>매끈한 기존 도장면에 롤러로 칠할 때</strong> 기준입니다. 신규 석고보드나
+            콘크리트처럼 흡수가 심한 면은 30% 더 들고, 스프레이 도장은 20% 정도 적게 듭니다.
+            우레탄이 5㎡로 적은 이유는 피막을 두껍게 올리기 때문입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>평당 소요량으로 보기 (2회 도장 기준)</caption>
+              <thead><tr><th>종류</th><th class="num">1평(3.3㎡)당</th><th class="num">10평당</th></tr></thead>
+              <tbody>
+                <tr><td>수성페인트</td><td class="num">0.73L</td><td class="num">7.3L</td></tr>
+                <tr><td>유성 에나멜</td><td class="num">0.60L</td><td class="num">6.0L</td></tr>
+                <tr><td>우레탄·에폭시</td><td class="num">1.32L</td><td class="num">13.2L</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="coats">1회와 2회, 왜 2회가 기본인가</h2>
+          <p>
+            1회만 칠하면 페인트가 벽에 흡수되면서 <strong>기존 색과 얼룩이 비칩니다.</strong>
+            특히 흰색으로 바꿀 때 아래 색이 올라오고, 벽면의 미세한 요철도 그대로 드러납니다.
+            2회 도장하면 피막이 두꺼워져 색이 균일해지고, 걸레질이나 손때에 견디는 힘이 생깁니다.
+          </p>
+          <ul>
+            <li><strong>1회</strong> — 이미 같은 색으로 칠해진 벽의 부분 보수, 눈에 안 띄는 창고·베란다</li>
+            <li><strong>2회</strong> — 일반적인 실내 도장. 자재비는 2배지만 대부분 여기서 끝냅니다</li>
+            <li><strong>3회</strong> — 진한 색에서 밝은 색으로 바꿀 때, 신규 석고보드, 얼룩이 남은 벽</li>
+          </ul>
+          <p>
+            덧칠 간격은 <strong>수성 2~4시간, 유성·우레탄 6시간 이상</strong>입니다. 겉이 마른 것처럼 보여도
+            속이 덜 굳은 상태에서 칠하면 주름이 생기거나 벗겨집니다. 습도가 높은 날은 간격을 더 두세요.
+          </p>
+
+          <h2 id="primer">젯소(프라이머)는 언제 필요한가</h2>
+          <p>
+            젯소는 페인트가 벽에 고르게 붙도록 잡아주는 밑칠입니다. 다음 경우에는 <strong>생략하면 안 됩니다.</strong>
+          </p>
+          <ul class="checklist">
+            <li><b>신규 석고보드</b> — 종이 표면이 페인트를 빨아들여 얼룩이 생깁니다</li>
+            <li><b>흡수가 심한 콘크리트·시멘트 벽</b> — 젯소 없이 칠하면 소비량이 30% 이상 늘어납니다</li>
+            <li><b>진한 색 위에 밝은 색</b> — 아래 색이 올라오는 것을 막습니다</li>
+            <li><b>얼룩·곰팡이 자국</b> — 수성 젯소나 얼룩 차단 프라이머가 필요합니다</li>
+            <li><b>퍼티·사포 작업 후</b> — 퍼티 면과 기존 면의 흡수율이 달라 색이 다르게 나옵니다</li>
+          </ul>
+          <p>
+            반대로 이미 도장된 깨끗한 벽을 같은 색으로 덧칠하는 경우, 또는 오래된 유성 도장면에
+            유성 페인트를 다시 칠하는 경우에는 젯소를 생략할 수 있습니다. 유성 위에 수성을 칠할 때는
+            접착력이 떨어지므로 <strong>사포질 후 수성 젯소</strong>를 한 번 바르는 것이 안전합니다.
+          </p>
+
+          <h2 id="supplies">셀프 페인팅 준비물</h2>
+          <ul class="checklist">
+            <li><b>롤러</b> — 벽면은 9인치(23cm) 또는 7인치, 좁은 곳은 4인치</li>
+            <li><b>붓</b> — 모서리·창틀용 2~3인치, 에나멜은 1인치</li>
+            <li><b>트레이·롤러 손잡이</b> — 롤러와 세트. 트레이 라이너를 쓰면 세척이 쉽습니다</li>
+            <li><b>마스킹테이프</b> — 문틀·걸레받이·콘센트 경계. 2~3롤 넉넉하게</li>
+            <li><b>보양재</b> — 바닥 커버링(신문지·비닐), 가구 비닐</li>
+            <li><b>사포·퍼티</b> — 크랙·못자국 정리. 240방 사포로 마무리</li>
+            <li><b>걸레·물통</b> — 수성이면 물로 세척, 유성은 신나 필요</li>
+            <li><b>장갑·마스크</b> — 유성·우레탄은 환기 필수</li>
+            <li><b>패들(젓는 막대)</b> — 개봉 후 30초 이상 충분히 저어야 색이 균일합니다</li>
+          </ul>
+
+          <h2 id="order">셀프 도장 순서</h2>
+          <ol>
+            <li><strong>준비</strong> — 가구를 빼고, 바닥·문틀·스위치를 마스킹합니다. 콘센트는 차단기를 내리고 분리하세요.</li>
+            <li><strong>벽면 정리</strong> — 못자국·크랙에 퍼티를 바르고, 마른 뒤 240방 사포로 고르게 갈아 먼지를 털어냅니다.</li>
+            <li><strong>젯소</strong> — 필요하면 1회 칠하고 2~4시간 건조합니다.</li>
+            <li><strong>모서리 먼저</strong> — 붓으로 천장 경계, 모서리, 문틀 주변을 먼저 칠합니다(커팅).</li>
+            <li><strong>벽면 롤러</strong> — 위에서 아래로 W자로 칠하고, 겹침은 10cm 정도 잡습니다.</li>
+            <li><strong>2회차</strong> — 완전히 마른 뒤 같은 방식으로 한 번 더. 1회보다 얇게 펴는 느낌으로.</li>
+            <li><strong>정리</strong> — 마스킹은 페인트가 <em>완전히 마르기 전에</em> 떼야 경계가 깔끔합니다.</li>
+          </ol>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq">
+            <details class="qa">
+              <summary>남은 페인트는 어떻게 보관하나요?</summary>
+              <div class="a"><p>
+                뚜껑을 완전히 닫고 뚜껑과 캔 입구의 페인트를 닦아낸 뒤, 캔을 거꾸로 세워 보관하면
+                뚜껑 틈으로 공기가 들어가는 것을 막을 수 있습니다. 서늘한 곳에서 6개월~1년은 사용 가능합니다.
+                흔들었을 때 덩어리가 잡히거나 냄새가 변했으면 버리세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>벽지 위에 페인트를 칠해도 되나요?</summary>
+              <div class="a"><p>
+                가능하지만 벽지 종류를 봐야 합니다. 합지 벽지는 물을 먹으면 들뜨므로 수성페인트를 칠하면
+                이음매가 벌어질 수 있습니다. 실크벽지는 표면이 비닐이라 접착력이 약합니다.
+                벽지 위 도장은 <strong>벽지를 뜯어내고 퍼티·젯소 후 칠하는 것</strong>이 결과가 좋습니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>문(에나멜)과 벽(수성)을 같이 칠할 때 순서는?</summary>
+              <div class="a"><p>
+                문틀·문 → 벽 순서가 편합니다. 에나멜은 건조가 느리고 냄새가 강해 먼저 칠하고 하루 두었다가
+                벽을 칠하면 먼지가 앉지 않습니다. 반대로 하면 벽 위로 에나멜 먼지가 날립니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>계산한 양보다 많이 사야 하나요?</summary>
+              <div class="a"><p>
+                10% 정도 여유를 두면 충분합니다. 다만 캔 단위로만 팔기 때문에 6.7L가 필요하면
+                4L + 4L(8L)를 사게 되어 자연히 여유가 생깁니다. 18L 말통은 리터당 단가가 15% 저렴하지만
+                남으면 보관이 어렵습니다. 필요한 양의 90%를 큰 캔으로, 나머지를 작은 캔으로 채우는 방식이 낭비가 적습니다.
+              </p></div>
+            </details>
+          </div>
+
+          <hr>
+          <p class="small">
+            커버리지와 단가는 2025~2026년 국산 일반 페인트 기준의 대략적인 범위입니다.
+            브랜드·등급·색상(진한 색은 소요량이 늘어남)에 따라 달라지므로 실제 구매 전 제품 표기를 확인하세요.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="wallpaper-calculator.html">벽지 소요량 계산하기</a>
+            <a class="btn btn-ghost" href="tile-calculator.html">타일 자재비 계산</a>
+            <a class="btn btn-ghost" href="checklist.html">공정별 체크리스트</a>
+          </div>
+
+        </article>
+
+        <aside class="toc" aria-label="목차">
+          <h3>이 페이지 목차</h3>
+          <ol>
+            <li><a href="#area">도장 면적 계산</a></li>
+            <li><a href="#types">종류별 소요량</a></li>
+            <li><a href="#coats">1회 vs 2회</a></li>
+            <li><a href="#primer">젯소 필요 여부</a></li>
+            <li><a href="#supplies">준비물 체크</a></li>
+            <li><a href="#order">셀프 도장 순서</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+      </a>
+      <p>인테리어 자재비와 평수, 대출·중개보수를 계산하는 무료 도구 모음입니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
+          <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
+          <li><a href="wallpaper-calculator.html">벽지 소요량·품값</a></li>
+          <li><a href="paint-calculator.html">페인트 도장 면적</a></li>
+          <li><a href="area-calculator.html">평수 ↔ ㎡ 변환</a></li>
+          <li><a href="loan-calculator.html">대출 이자</a></li>
+          <li><a href="loan-calculator.html#fee">중개수수료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="checklist.html">공정별 체크리스트</a></li>
+          <li><a href="tips.html">인테리어 가이드</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li><a href="mailto:woomin199@gmail.com">woomin199@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 인테리어 계산소. 모든 계산 결과는 참고용 추정치입니다.</p>
+    <p>표시된 금액은 실제 견적·계약 조건과 다를 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js?v=20261214a" defer></script>
+<script>
+(function () {
+  var PYEONG_M2 = 3.3058;
+  var WALL_K = 2.2;
+  var BASE_H = 2.3;
+  var DOOR_M2 = 1.7;
+  var WINDOW_M2 = 2.0;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var PAINT = {
+    water:    { name: '수성페인트', rate: 9,  priceL: 11500, laborPyeong: 25000, primer: true },
+    enamel:   { name: '유성 에나멜', rate: 11, priceL: 16500, laborPyeong: 33000, primer: true },
+    urethane: { name: '우레탄·에폭시', rate: 5, priceL: 19500, laborPyeong: 40000, primer: true }
+  };
+  var PRIMER = { rate: 10, priceL: 9000 };
+  var CANS = [
+    { size: 18, factor: 0.85 },
+    { size: 4,  factor: 0.94 },
+    { size: 1,  factor: 1.05 }
+  ];
+
+  var state = { mode: 'measure', coat: 2 };
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  function areas() {
+    var floorM2, wallFull;
+    if (state.mode === 'measure') {
+      var w = Math.max(1, num($('mWidth').value, 4));
+      var d = Math.max(1, num($('mDepth').value, 3));
+      var h = Math.max(2, num($('mHeight').value, 2.3));
+      var rooms = Math.max(1, Math.round(num($('mRooms').value, 1)));
+      floorM2 = w * d * rooms;
+      wallFull = 2 * (w + d) * h * rooms;
+    } else {
+      var raw = Math.max(1, num($('floorArea').value, 24));
+      floorM2 = $('areaUnitSel').value === 'm2' ? raw : raw * PYEONG_M2;
+      var hh = Math.max(2, num($('ceilH2').value, 2.3));
+      wallFull = floorM2 * WALL_K * (hh / BASE_H);
+    }
+    var doors = Math.max(0, Math.round(num($('doors').value, 0)));
+    var wins = Math.max(0, Math.round(num($('windows').value, 0)));
+    var deduct = $('deductCheck').checked ? doors * DOOR_M2 + wins * WINDOW_M2 : 0;
+    var wall = $('wallCheck').checked ? Math.max(0, wallFull - deduct) : 0;
+    var ceiling = $('ceilCheck').checked ? floorM2 : 0;
+    return { floor: floorM2, wallFull: wallFull, deduct: deduct, wall: wall, ceiling: ceiling, total: wall + ceiling, doors: doors, wins: wins };
+  }
+
+  function packCans(liters, priceL) {
+    var best = null, max18 = Math.ceil(liters / 18) + 1, max4 = Math.ceil(liters / 4) + 1, i, j, rem, k, cost, cans;
+    for (i = 0; i <= max18; i++) {
+      for (j = 0; j <= max4; j++) {
+        rem = liters - 18 * i - 4 * j;
+        if (rem < -0.001) continue;
+        if (rem > 3.5) continue;
+        k = rem > 0.05 ? Math.ceil(rem) : 0;
+        cost = i * 18 * priceL * CANS[0].factor + j * 4 * priceL * CANS[1].factor + k * 1 * priceL * CANS[2].factor;
+        cans = i + j + k;
+        if (!best || cost < best.cost - 1 || (Math.abs(cost - best.cost) <= 1 && cans < best.cans)) {
+          best = { i: i, j: j, k: k, cost: cost, cans: cans, liters: 18 * i + 4 * j + k };
+        }
+      }
+    }
+    if (!best) best = { i: Math.ceil(liters / 18), j: 0, k: 0, cost: Math.ceil(liters / 18) * 18 * priceL * CANS[0].factor, cans: Math.ceil(liters / 18), liters: Math.ceil(liters / 18) * 18 };
+    return best;
+  }
+
+  function canText(pack) {
+    var parts = [];
+    if (pack.i) parts.push('18L ' + pack.i + '통');
+    if (pack.j) parts.push('4L ' + pack.j + '캔');
+    if (pack.k) parts.push('1L ' + pack.k + '개');
+    return parts.length ? parts.join(' + ') : '—';
+  }
+
+  function estimate(key, a, coats, withPrimer) {
+    var p = PAINT[key];
+    var liters = a.total > 0 ? (a.total * coats) / p.rate : 0;
+    var pack = liters > 0 ? packCans(liters, p.priceL) : { i: 0, j: 0, k: 0, cost: 0, cans: 0, liters: 0 };
+    var primerL = (withPrimer && a.total > 0) ? a.total / PRIMER.rate : 0;
+    var primerPack = primerL > 0 ? packCans(primerL, PRIMER.priceL) : { cost: 0 };
+    var supplies = a.total > 0 ? 15000 + Math.round(a.total * 700) : 0;
+    var coatFactor = coats === 1 ? 0.85 : coats === 3 ? 1.2 : 1;
+    var labor = Math.round((a.total / PYEONG_M2) * p.laborPyeong * coatFactor);
+    var paintCost = Math.round(pack.cost);
+    var extra = Math.round(primerPack.cost) + supplies;
+    return { key: key, name: p.name, liters: liters, pack: pack, paintCost: paintCost, primerCost: Math.round(primerPack.cost), supplies: supplies, extra: extra, labor: labor, total: paintCost + extra + labor };
+  }
+
+  function calc() {
+    var a = areas();
+    var key = $('paintType').value;
+    var coats = state.coat;
+    var primer = $('primerCheck').checked;
+    var r = estimate(key, a, coats, primer);
+
+    $('resTotal').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
+    $('resSubTotal').textContent = '자재 ' + Math.round(r.paintCost).toLocaleString('ko-KR')
+      + '원 + 젯소·부자재 ' + Math.round(r.extra).toLocaleString('ko-KR')
+      + '원 + 인건비 ' + Math.round(r.labor).toLocaleString('ko-KR') + '원';
+    $('resArea').textContent = a.total.toFixed(1) + '㎡ (' + (a.total / PYEONG_M2).toFixed(1) + '평)';
+    $('resSplit').textContent = a.wall.toFixed(1) + '㎡ / ' + (a.ceiling ? a.ceiling.toFixed(1) + '㎡' : '없음');
+    $('resLiters').textContent = r.liters.toFixed(1) + 'L (' + coats + '회 기준)';
+    $('resCans').textContent = a.total > 0 ? canText(r.pack) + ' · ' + r.pack.liters + 'L' : '—';
+    $('resPaintCost').textContent = won(r.paintCost);
+    $('resExtraCost').textContent = won(r.extra) + (primer && a.total > 0 ? ' (젯소 포함)' : '');
+    $('resLabor').textContent = won(r.labor);
+    $('resSum').textContent = won(r.total);
+
+    var coatBody = '';
+    [1, 2, 3].forEach(function (c) {
+      var e = estimate(key, a, c, primer);
+      var bold = (c === coats);
+      coatBody += '<tr><td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>'
+        + c + '회' + (c === 2 ? ' (권장)' : '') + '</td>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong)"' : '') + '>' + e.liters.toFixed(1) + 'L</td>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:800"' : '') + '>' + won(e.paintCost) + '</td></tr>';
+    });
+    $('coatBody').innerHTML = coatBody;
+
+    var typeBody = '';
+    ['water', 'enamel', 'urethane'].forEach(function (k, i) {
+      var e = estimate(k, a, coats, primer);
+      var bold = (k === key);
+      typeBody += '<tr><td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>' + e.name + '</td>'
+        + '<td>' + e.liters.toFixed(1) + 'L</td>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:800"' : '') + '>' + won(e.paintCost) + '</td></tr>';
+    });
+    $('typeBody').innerHTML = typeBody;
+
+    var basis;
+    if (state.mode === 'measure') {
+      basis = '벽 ' + num($('mWidth').value, 4).toFixed(1) + 'm × ' + num($('mDepth').value, 3).toFixed(1) + 'm × '
+        + num($('mHeight').value, 2.3).toFixed(1) + 'm';
+    } else {
+      basis = $('areaUnitSel').value === 'm2'
+        ? '바닥 ' + num($('floorArea').value, 24).toFixed(1) + '㎡'
+        : '바닥 ' + num($('floorArea').value, 24).toFixed(1) + '평';
+    }
+    if (a.deduct > 0) basis += ' · 문 ' + a.doors + '개·창 ' + a.wins + '개 공제 ' + a.deduct.toFixed(1) + '㎡';
+    $('resBasis').textContent = basis + ' · ' + PAINT[key].name + ' ' + coats + '회 기준';
+
+    $('areaUnit').textContent = $('areaUnitSel').value === 'm2' ? '㎡' : '평';
+  }
+
+  ['mWidth', 'mDepth', 'mHeight', 'mRooms', 'floorArea', 'areaUnitSel', 'ceilH2', 'doors', 'windows',
+   'wallCheck', 'ceilCheck', 'deductCheck', 'paintType', 'primerCheck'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+
+  var modeBtns = document.querySelectorAll('[data-mode]');
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      modeBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      btn.setAttribute('aria-selected', 'true');
+      $('measureFields').hidden = state.mode !== 'measure';
+      $('areaFields').hidden = state.mode !== 'area';
+      calc();
+    });
+  });
+
+  var coatBtns = document.querySelectorAll('[data-coat]');
+  coatBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.coat = parseInt(btn.getAttribute('data-coat'), 10);
+      coatBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      btn.setAttribute('aria-selected', 'true');
+      $('coatHint').textContent = state.coat === 1
+        ? '1회는 기존 색과 얼룩이 비칩니다. 부분 보수나 눈에 띄지 않는 공간에만 쓰세요.'
+        : state.coat === 3
+          ? '3회는 진한 색에서 밝은 색으로 바꿀 때, 신규 석고보드일 때 씁니다.'
+          : '2회가 기본입니다. 피막이 두꺼워져 색이 균일해지고 걸레질에 견딥니다.';
+      calc();
+    });
+  });
+
+  var paintHints = {
+    water: '실내 벽과 천장용. 냄새가 적고 건조가 빨라 입주 직전에도 쓰기 좋습니다. 1L당 약 9㎡(1회).',
+    enamel: '문·창틀·가구용. 광택이 있고 단단해 손이 닿는 곳에 적합합니다. 1L당 약 11㎡(1회).',
+    urethane: '베란다·욕실·바닥용. 피막이 두꺼워 1L당 약 5㎡로 소요량이 많습니다. 환기 필수.'
+  };
+  $('paintType').addEventListener('change', function () {
+    $('paintHint').textContent = paintHints[$('paintType').value];
+  });
+  $('paintHint').textContent = paintHints[$('paintType').value];
+
+  $('areaUnitSel').addEventListener('change', function () {
+    $('areaUnit').textContent = $('areaUnitSel').value === 'm2' ? '㎡' : '평';
+    $('floorArea').value = $('areaUnitSel').value === 'm2' ? 79.3 : 24;
+    calc();
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

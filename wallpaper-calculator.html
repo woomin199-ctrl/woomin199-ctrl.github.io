@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>벽지 소요량 계산기 — 도배 롤 수·인건비(품) 견적 | 인테리어 계산소</title>
+<meta name="description" content="평수와 천장고만 넣으면 벽면적과 벽지 롤 수를 자동으로 계산합니다. 합지 소폭·광폭, 실크, 풀바른 벽지의 롤 수와 자재비·인건비(품)를 같은 면적에서 비교하세요.">
+<meta name="keywords" content="벽지 소요량 계산기, 도배 롤 계산, 벽지 롤 수, 합지 광폭 롤 수, 실크벽지 롤, 풀바른 벽지, 도배 인건비, 도배 품값">
+<meta name="author" content="인테리어 계산소">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/wallpaper-calculator.html">
+<meta name="theme-color" content="#0e7c6b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인테리어 계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="벽지 소요량 계산기 — 도배 롤 수·인건비(품) 견적">
+<meta property="og:description" content="평수와 천장고만 넣으면 벽 면적과 벽지 롤 수가 바로 나옵니다. 합지·실크·풀바른 벽지 자재비와 품값 비교까지.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/wallpaper-calculator.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인테리어 계산소 — 벽지 소요량 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="벽지 소요량 계산기 — 도배 롤 수·인건비 견적">
+<meta name="twitter:description" content="평수와 천장고만 넣으면 벽 면적과 벽지 롤 수가 바로 나옵니다. 합지·실크·풀바른 벽지 자재비와 품값 비교까지.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261214a">
+<script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "벽지 소요량 계산기 — 도배 롤 수·인건비 견적",
+  "url": "https://woomin199-ctrl.github.io/wallpaper-calculator.html",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "전용면적과 천장고를 입력하면 벽 면적을 산출하고, 합지·실크·풀바른 벽지의 롤 수와 자재비·인건비(품)를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "인테리어 계산소", "url": "https://woomin199-ctrl.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "24평 아파트 도배에 벽지가 몇 롤 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용면적 24평(약 79㎡) 기준으로 천장을 포함하면 합지 소폭은 약 24롤, 합지 광폭은 약 12롤, 실크는 약 19롤입니다. 벽 면적을 바닥면적의 2.2배로 잡고 천장을 더한 뒤 무늬 로스 8%를 반영한 값이며, 문·창과 방 구성에 따라 1~3롤 차이가 납니다." } },
+    { "@type": "Question", "name": "합지 광폭과 소폭은 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "폭이 다릅니다. 소폭은 폭 106cm로 벽 높이만큼 잘라 쓰고 이음매가 벽마다 3~6장 생깁니다. 광폭은 폭 180cm라 이음매가 1~2장으로 줄고 시공이 빠르며 롤 수가 절반 가까이 줄어듭니다. 대신 광폭은 롤 단가가 높고, 벽 높이가 2.4m를 넘거나 곡면이 많은 집에서는 손실이 커집니다." } },
+    { "@type": "Question", "name": "풀바른 벽지가 일반 도배보다 싼가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "자재비는 롤당 8,000~10,000원 비싸지만 풀 칠하는 시간이 없어 인건비(품값)가 평당 4,000~6,000원 낮습니다. 24평 기준으로 총액 차이는 10만원 안쪽이고, 공정이 하루 빨리 끝나는 장점이 있습니다. 다만 벽면이 고르지 않으면 초배와 퍼티가 더 필요합니다." } },
+    { "@type": "Question", "name": "도배 인건비(품)는 보통 평당 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2025~2026년 기준 합지 도배는 평당 2만5천~3만5천원, 실크는 평당 3만5천~4만5천원이 일반적입니다. 여기에 철거·초배·걸레받이·몰딩 작업이 붙으면 별도로 책정됩니다. 자재를 직접 사고 시공만 맡기는 '품만' 견적은 이 값에 가깝습니다." } }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4158374258741071"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="인테리어 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="tile-calculator.html">타일 자재비</a>
+      <a href="flooring-calculator.html">도배·장판</a>
+      <a href="wallpaper-calculator.html" aria-current="page">벽지 소요량</a>
+      <a href="paint-calculator.html">페인트</a>
+      <a href="area-calculator.html">평수 변환</a>
+      <a href="loan-calculator.html">대출·수수료</a>
+      <a href="checklist.html">체크리스트</a>
+      <a href="tips.html">가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span aria-hidden="true">/</span><span>벽지 소요량 계산기</span>
+    </nav>
+    <h1>벽지 소요량 계산기</h1>
+    <p class="lead">
+      평수와 천장고만 넣으면 벽 면적이 나오고, 벽지 종류를 고르면 롤 수가 바로 나옵니다.
+      합지 소폭·광폭과 실크, 풀바른 벽지의 <strong>자재비와 인건비(품)</strong>를 같은 면적에서 비교해 보세요.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+
+      <div class="calc-col">
+        <section class="panel" aria-labelledby="f1">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <h2 id="f1">도배할 공간</h2>
+            <span class="hint">전용면적 기준</span>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="modeLabel">어떻게 입력할까요</span>
+            <div class="segmented" role="tablist" aria-labelledby="modeLabel">
+              <button type="button" role="tab" data-mode="pyeong" aria-selected="true">평수로 입력</button>
+              <button type="button" role="tab" data-mode="measure" aria-selected="false">실측 치수로</button>
+            </div>
+            <span class="field-sub" id="modeHint">평수만 알면 됩니다. 벽 면적은 바닥면적 × 2.2(벽 계수) × 천장고 보정으로 계산합니다.</span>
+          </div>
+
+          <div id="pyeongFields">
+            <div class="field">
+              <label for="pyeong">전용면적</label>
+              <div class="input-group">
+                <input type="number" id="pyeong" value="24" step="0.5" min="1" max="300" inputmode="decimal">
+                <span class="unit">평</span>
+              </div>
+              <div class="chips" role="group" aria-label="평수 빠른 선택">
+                <button class="chip" type="button" data-pyeong="6">원룸 6평</button>
+                <button class="chip" type="button" data-pyeong="12">투룸 12평</button>
+                <button class="chip" type="button" data-pyeong="18">18평</button>
+                <button class="chip" type="button" data-pyeong="24" aria-pressed="true">24평</button>
+                <button class="chip" type="button" data-pyeong="32">32평</button>
+                <button class="chip" type="button" data-pyeong="40">40평</button>
+              </div>
+              <span class="field-sub" id="m2Hint"></span>
+            </div>
+          </div>
+
+          <div id="measureFields" hidden>
+            <div class="field">
+              <span class="field-label">방 하나의 치수</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="input-group">
+                  <input type="number" id="mWidth" value="4" step="0.1" min="1" max="40" inputmode="decimal" aria-label="가로(m)">
+                  <span class="unit">가로 m</span>
+                </div>
+                <div class="input-group">
+                  <input type="number" id="mDepth" value="3" step="0.1" min="1" max="40" inputmode="decimal" aria-label="세로(m)">
+                  <span class="unit">세로 m</span>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+                <div class="input-group">
+                  <input type="number" id="mHeight" value="2.3" step="0.1" min="2" max="5" inputmode="decimal" aria-label="높이(m)">
+                  <span class="unit">높이 m</span>
+                </div>
+                <div class="input-group">
+                  <input type="number" id="mRooms" value="1" step="1" min="1" max="20" inputmode="numeric" aria-label="같은 크기 방 개수">
+                  <span class="unit">방 개수</span>
+                </div>
+              </div>
+              <span class="field-sub">벽 면적 = (가로 + 세로) × 2 × 높이 × 방 개수. 거실·방을 따로 재면 각각 넣고 더하세요.</span>
+            </div>
+          </div>
+
+          <div class="field" id="heightField">
+            <label for="ceilH">천장고</label>
+            <div class="input-group">
+              <input type="number" id="ceilH" value="2.3" step="0.1" min="2" max="5" inputmode="decimal">
+              <span class="unit">m</span>
+            </div>
+            <span class="field-sub">아파트는 보통 2.3m, 복도식 구축은 2.5~2.6m, 상가는 3m 이상입니다. 천장고가 높을수록 벽 면적이 늘어 롤이 더 필요합니다.</span>
+          </div>
+
+          <div class="field">
+            <label class="check" for="ceilCheck">
+              <input type="checkbox" id="ceilCheck" checked>
+              <span><b>천장까지 도배</b>합니다 <span class="small">(미체크 시 벽면만 계산)</span></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="f2">
+          <div class="panel-head">
+            <span class="step">2</span>
+            <h2 id="f2">벽지와 시공 방식</h2>
+          </div>
+
+          <div class="field">
+            <label for="paperType">벽지 종류</label>
+            <select id="paperType">
+              <option value="jipji-narrow" selected>합지 소폭 — 1.06m 폭 12.5m, 가장 흔함</option>
+              <option value="jipji-wide">합지 광폭 — 1.80m 폭, 이음매 적고 빠름</option>
+              <option value="silk-narrow">실크 소폭 — 1.06m 폭 15.5m, 물세척 가능</option>
+              <option value="silk-wide">실크 광폭 — 1.80m 폭, 대형 평수·상가</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="field-label" id="workLabel">시공 방식</span>
+            <div class="segmented" role="tablist" aria-labelledby="workLabel">
+              <button type="button" role="tab" data-work="normal" aria-selected="true">일반 도배(풀 칠)</button>
+              <button type="button" role="tab" data-work="prepasted" aria-selected="false">풀바른 벽지</button>
+            </div>
+            <span class="field-sub" id="workHint">일반 도배는 현장에서 풀을 만들어 바릅니다. 풀바른 벽지는 풀이 미리 발라져 있어 자재비가 높고 품값이 낮습니다.</span>
+          </div>
+
+          <div class="note-box">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
+            <p>롤 수에는 무늬 맞춤 로스 8%가 들어 있습니다. 계산 결과에는 <b>철거·초배·걸레받이</b>가 포함되지 않습니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col">
+        <section class="result-card" aria-labelledby="resTitle" aria-live="polite">
+          <div class="result-top">
+            <p class="label" id="resTitle">도배 예상 비용 (자재 + 품)</p>
+            <p class="amount" id="resTotal">0<small>원</small></p>
+            <p class="sub" id="resSubTotal">자재 0원 + 인건비 0원</p>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span class="k">도배 면적</span><span class="v" id="resArea">0㎡</span></div>
+            <div class="kv"><span class="k">벽 면적 / 천장</span><span class="v" id="resWall">0㎡ / 0㎡</span></div>
+            <div class="kv"><span class="k">벽지 소요량</span><span class="v" id="resRolls">0롤</span></div>
+            <div class="kv"><span class="k">자재비 (벽지+풀·부자재)</span><span class="v" id="resMaterial">0원</span></div>
+            <div class="kv"><span class="k">인건비 (품값)</span><span class="v" id="resLabor">0원</span></div>
+            <div class="kv strong"><span class="k">합계</span><span class="v" id="resSum">0원</span></div>
+
+            <h3 class="mt-24" style="font-size:14px">벽지별 롤 수와 총액 비교</h3>
+            <table class="mini-table" aria-label="벽지 종류별 롤 수와 예상 비용">
+              <thead><tr><th scope="col">벽지</th><th scope="col">롤</th><th scope="col">총액</th></tr></thead>
+              <tbody id="cmpBody"></tbody>
+            </table>
+          </div>
+          <div class="result-note">
+            <p id="resBasis">전용면적 24평 · 천장고 2.3m · 벽 계수 2.2 · 무늬 로스 8% 기준</p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section guide">
+    <div class="wrap">
+      <div class="guide-grid">
+        <article class="prose">
+
+          <h2 id="formula">벽지 소요량 계산식</h2>
+          <p>
+            도배 견적의 출발점은 <strong>침을 바를 면적</strong>입니다. 벽지 롤 수는 그 면적을 롤 하나가 실제로 덮는
+            면적으로 나눈 값이지요. 순서대로 보면 이렇습니다.
+          </p>
+          <ol>
+            <li><strong>벽 면적</strong> = 바닥면적 × 2.2 × (천장고 ÷ 2.3) — 2.2는 문·창·붙박이장이 있는 일반 아파트의 벽 면적 계수입니다.</li>
+            <li><strong>천장 면적</strong> = 바닥면적 (천장까지 도배할 때만 더함)</li>
+            <li><strong>필요 면적</strong> = (벽 + 천장) × 1.08 — 무늬 맞춤과 모서리 로스 8%</li>
+            <li><strong>롤 수</strong> = 필요 면적 ÷ 롤 유효면적, 소수점은 올림</li>
+          </ol>
+          <p>
+            예를 들어 전용 24평(79.3㎡) 아파트에 천장까지 합지 소폭(유효 11.5㎡)으로 도배하면
+            벽 174㎡ + 천장 79㎡ = 253㎡, 여기에 8%를 더한 273㎡가 필요 면적입니다.
+            273 ÷ 11.5 = 23.7이므로 <strong>24롤</strong>입니다. 계산기에 24평을 넣고 천장 체크를 켜면 같은 숫자가 나옵니다.
+          </p>
+
+          <div class="table-wrap mt-24">
+            <table class="data">
+              <caption>벽지 규격과 롤당 유효 면적 (참고값)</caption>
+              <thead><tr><th>종류</th><th>규격 (폭 × 길이)</th><th class="num">이론 면적</th><th class="num">유효 면적</th><th class="num">롤 단가</th></tr></thead>
+              <tbody>
+                <tr><td>합지 소폭</td><td>1.06m × 12.5m</td><td class="num">13.3㎡</td><td class="num">11.5㎡</td><td class="num">1.8~2.6만원</td></tr>
+                <tr><td>합지 광폭</td><td>1.80m × 15m</td><td class="num">27.0㎡</td><td class="num">23.0㎡</td><td class="num">4~6만원</td></tr>
+                <tr><td>실크 소폭</td><td>1.06m × 15.5m</td><td class="num">16.4㎡</td><td class="num">14.5㎡</td><td class="num">4~6만원</td></tr>
+                <tr><td>실크 광폭</td><td>1.80m × 20m</td><td class="num">36.0㎡</td><td class="num">30.0㎡</td><td class="num">8~11만원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            이론 면적은 폭 × 길이 그대로입니다. 실제로는 벽 높이에 맞춰 잘라 버리는 끝부분과 무늬 반복 때문에
+            유효 면적이 15~20% 작아집니다. 큰 무늬·가로 줄무늬 벽지는 로스를 12~15%로 잡으세요.
+          </p>
+
+          <h2 id="wide">합지 소폭과 광폭, 어느 쪽이 유리한가</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>합지 소폭 vs 광폭</caption>
+              <thead><tr><th>항목</th><th>소폭 (1.06m)</th><th>광폭 (1.80m)</th></tr></thead>
+              <tbody>
+                <tr><td>24평 롤 수 (천장 포함)</td><td>약 24롤</td><td>약 12롤</td></tr>
+                <tr><td>이음매</td><td>벽마다 3~6장</td><td>1~2장</td></tr>
+                <tr><td>시공 속도</td><td>보통</td><td>30~40% 빠름</td></tr>
+                <tr><td>자재비</td><td>상대적으로 저렴</td><td>롤당 2배, 총액은 비슷</td></tr>
+                <tr><td>유리한 집</td><td>방이 많고 좁은 집, 자재 선택 폭이 넓어야 할 때</td><td>거실이 넓은 집, 이음매를 줄이고 싶을 때</td></tr>
+                <tr><td>주의</td><td>이음매 들뜸·벌어짐</td><td>벽 높이 2.4m 초과 시 손실 큼</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            광폭은 롤 수가 절반으로 줄어 총 자재비가 비슷하게 맞춰지고, 이음매가 적어 하자 가능성이 낮습니다.
+            다만 <strong>벽 높이가 2.4m를 넘으면</strong> 한 폭으로 벽을 다 덮지 못해 잘라 붙이는 부분이 생겨
+            광폭의 장점이 사라집니다. 천장고가 높은 구축 아파트나 상가는 소폭이 오히려 낫습니다.
+          </p>
+
+          <h2 id="prepasted">풀바른 벽지 vs 일반 도배</h2>
+          <p>
+            풀바른 벽지는 공장에서 풀을 발라 말린 제품입니다. 현장에서 풀을 개어 바르는 작업(풀칠)이 없어
+            <strong>공정이 하루 짧고 품값이 평당 4,000~6,000원 낮습니다</strong>. 대신 롤당 8,000~10,000원 비쌉니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>같은 24평, 합지 기준 비교</caption>
+              <thead><tr><th>항목</th><th>일반 도배</th><th>풀바른 벽지</th></tr></thead>
+              <tbody>
+                <tr><td>롤 단가</td><td>약 2.2만원</td><td>약 3.0만원</td></tr>
+                <tr><td>품값 (평당)</td><td>2.6만원</td><td>2.1만원</td></tr>
+                <tr><td>공정 기간</td><td>1.5~2일</td><td>1일</td></tr>
+                <tr><td>초보 셀프 난이도</td><td>풀 농도·풀칠이 어려움</td><td>상대적으로 쉬움</td></tr>
+                <tr><td>주의</td><td>풀 양 조절 실패 시 들뜸</td><td>벽면 요철에 약함, 붙이는 속도가 중요</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            총액 차이는 24평 기준 10만원 안쪽입니다(풀바른 쪽이 조금 더 비쌉니다). <strong>일정이 급하거나 처음 도배를 맡기는 경우</strong>라면
+            풀바른 벽지가 실패 확률이 낮습니다. 반대로 벽면이 거칠고 퍼티 작업이 많이 필요한 집은
+            일반 도배로 품값을 올려 잡는 편이 결과가 좋습니다.
+          </p>
+
+          <h2 id="labor">인건비(품)는 어떻게 정해지나</h2>
+          <p>
+            도배 품값은 대개 <strong>바닥(전용) 평수 × 평당 단가</strong>로 정해집니다. 문제는 업체마다
+            '평수'를 다르게 잡는다는 점입니다. 바닥면적으로 잡는 곳, 벽 면적을 3.3으로 나눈 곳,
+            천장을 따로 더하는 곳이 모두 있습니다.
+          </p>
+          <ul>
+            <li><strong>바닥 기준</strong> — 24평 × 평당 2.6만원(합지) = 62만원. 가장 흔하고 계산이 쉽습니다. 실크는 평당 3.4만원 정도입니다.</li>
+            <li><strong>벽 면적 기준</strong> — 벽 253㎡ ÷ 3.3 = 77평 × 3만원 = 231만원. 이렇게 부르면 과대 견적입니다.</li>
+            <li><strong>품만 (자재 별도)</strong> — 자재를 직접 사면 시공만 맡기며, 보통 평당 2만~2.8만원 선입니다.</li>
+          </ul>
+          <p>
+            견적서에 <strong>품값의 기준 평수와 단가</strong>가 적혀 있는지 확인하세요. '24평 도배 ○○만원'처럼
+            총액만 적혀 있으면, 자재비와 인건비를 나눠 달라고 요청하는 것이 좋습니다.
+            나중에 자재를 바꾸거나 일부만 다시 할 때 기준이 됩니다.
+          </p>
+
+          <h2 id="before">도배 시공 전 체크리스트</h2>
+          <ul class="checklist">
+            <li><b>벽면 상태 확인</b> — 곰팡이·물얼룩·크랙이 있으면 도배 전에 원인을 처리해야 합니다. 덮고 바르면 3개월 안에 다시 올라옵니다.</li>
+            <li><b>결로 여부</b> — 외벽 쪽 벽지가 들떠 있었다면 단열·환기 문제입니다. 도배만 다시 하면 재발합니다.</li>
+            <li><b>콘센트·스위치 커버 분리</b> — 도배 후 덮개를 다시 끼우며 벽지 절단면이 들뜨는 경우가 많습니다.</li>
+            <li><b>걸레받이·몰딩 상태</b> — 재사용하면 도배면과 단차가 생깁니다. 교체 여부를 견적에 넣으세요.</li>
+            <li><b>가구·붙박이장</b> — 붙박이장 뒤는 도배를 생략하는 경우가 있습니다. 생략하면 롤 1~2개가 줄어듭니다.</li>
+            <li><b>바닥 보양</b> — 장판을 새로 깔 예정이면 상관없지만, 기존 바닥을 유지한다면 보양재를 요구하세요.</li>
+            <li><b>남은 벽지 보관</b> — 여분 1롤은 버리지 말고 보관하세요. 나중에 물얼룩·파손 부위를 같은 무늬로 보수할 수 있습니다.</li>
+            <li><b>초배 여부 확인</b> — 철거 후 벽면이 거칠면 초배지가 필요합니다. 견적에 빠져 있으면 현장에서 추가 요구를 받습니다.</li>
+          </ul>
+
+          <h2 id="defect">도배 하자는 어디서 생기나</h2>
+          <h3>이음매가 벌어지거나 들뜨는 경우</h3>
+          <p>
+            풀이 마르면서 수축해 생기는 현상입니다. 풀 농도가 묽거나, 벽면의 먼지를 제거하지 않았거나,
+            초배 없이 바로 발랐을 때 나타납니다. 시공 후 <strong>1~2주 안에</strong> 확인하고 업체에 보수를 요구하세요.
+            보통 하자보수 기간 내 무상 보수가 가능합니다.
+          </p>
+          <h3>곰팡이가 다시 올라오는 경우</h3>
+          <p>
+            벽지 자체의 문제가 아니라 습기 문제입니다. 결로가 생기는 외벽·욕실 인접 벽은
+            <strong>방습 벽지나 항균 처리</strong>를 쓰거나, 근본적으로 환기·단열을 손봐야 합니다.
+            도배만 반복하면 비용만 계속 나갑니다.
+          </p>
+          <h3>무늬가 어긋나는 경우</h3>
+          <p>
+            큰 무늬 벽지는 무늬 반복 폭이 커서 롤을 더 잡아야 합니다. 시공 전에
+            <strong>"무늬 맞춤 로스 포함"</strong>이라고 견적에 명시하고, 롤 수가 8% 로스로 계산됐는지 확인하세요.
+          </p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq">
+            <details class="qa">
+              <summary>계산한 롤 수보다 업체 견적이 3롤 많습니다.</summary>
+              <div class="a"><p>
+                업체는 손실을 감안해 여유분을 더 잡는 경우가 많습니다. 무늬 로스를 10~15%로 보거나,
+                벽 면적 계수를 2.5~2.6으로 잡으면 차이가 납니다. 견적서에 <strong>롤 수와 함께 벽 면적</strong>이
+                적혀 있는지 확인하고, 남은 벽지의 처리(반품·보관)를 미리 정하세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>천장 도배를 빼면 얼마나 아끼나요?</summary>
+              <div class="a"><p>
+                24평 기준 천장 면적은 약 79㎡로, 전체 도배 면적의 약 30%입니다.
+                합지 소폭 기준 7롤 정도가 줄어 자재비 15만원, 품값 20만원 안팎이 절약됩니다.
+                다만 아파트는 천장까지 도배하는 것이 일반적이고, 천장을 빼면 벽과 천장의 색·질감 차이가 보입니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>실크벽지는 습한 집에 안 좋다던데요.</summary>
+              <div class="a"><p>
+                실크는 표면이 비닐 코팅이라 물은 막지만, 접착력이 합지보다 약해 습기 많은 벽에서 들뜨기 쉽습니다.
+                결로가 심한 집은 실크 대신 합지에 방습 처리를 하거나, 결로 원인(환기·단열)을 먼저 해결하는 편이 낫습니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>일부만 도배할 수 있나요?</summary>
+              <div class="a"><p>
+                가능합니다. 방 하나나 거실만 하는 경우가 흔합니다. 다만 같은 벽지라도 <strong>생산 로트가 다르면 색이 미세하게 다릅니다.</strong>
+                기존 벽지와 이어 붙이려면 남은 벽지가 있어야 하고, 없으면 그 벽 전체를 다시 해야 합니다.
+                일부 시공은 출장비가 붙어 평당 단가가 전체 시공보다 20~30% 높습니다.
+              </p></div>
+            </details>
+          </div>
+
+          <hr>
+          <p class="small">
+            롤 단가와 품값은 2025~2026년 수도권 기준 일반 자재·시공의 대략적인 범위입니다.
+            브랜드, 벽지 등급, 지역, 현장 여건에 따라 달라지므로 계약 전 서면 견적을 기준으로 판단하세요.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="paint-calculator.html">페인트 소요량 계산하기</a>
+            <a class="btn btn-ghost" href="flooring-calculator.html">도배·장판 평수 계산</a>
+            <a class="btn btn-ghost" href="checklist.html">공정별 체크리스트</a>
+          </div>
+
+        </article>
+
+        <aside class="toc" aria-label="목차">
+          <h3>이 페이지 목차</h3>
+          <ol>
+            <li><a href="#formula">벽지 소요량 계산식</a></li>
+            <li><a href="#wide">소폭 vs 광폭</a></li>
+            <li><a href="#prepasted">풀바른 벽지 vs 일반 도배</a></li>
+            <li><a href="#labor">인건비(품) 기준</a></li>
+            <li><a href="#before">시공 전 체크리스트</a></li>
+            <li><a href="#defect">하자 예방</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+      </a>
+      <p>인테리어 자재비와 평수, 대출·중개보수를 계산하는 무료 도구 모음입니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
+          <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
+          <li><a href="wallpaper-calculator.html">벽지 소요량·품값</a></li>
+          <li><a href="paint-calculator.html">페인트 도장 면적</a></li>
+          <li><a href="area-calculator.html">평수 ↔ ㎡ 변환</a></li>
+          <li><a href="loan-calculator.html">대출 이자</a></li>
+          <li><a href="loan-calculator.html#fee">중개수수료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="checklist.html">공정별 체크리스트</a></li>
+          <li><a href="tips.html">인테리어 가이드</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li><a href="mailto:woomin199@gmail.com">woomin199@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 인테리어 계산소. 모든 계산 결과는 참고용 추정치입니다.</p>
+    <p>표시된 금액은 실제 견적·계약 조건과 다를 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js?v=20261214a" defer></script>
+<script>
+(function () {
+  var PYEONG_M2 = 3.3058;
+  var WALL_K = 2.2;        // 일반 아파트 벽 면적 계수
+  var BASE_H = 2.3;        // 계수 기준 천장고
+  var LOSS = 1.08;         // 무늬 맞춤·모서리 로스 8%
+  var GLUE_PER_M2 = 500;   // 풀·부자재 (㎡당)
+  var $ = function (id) { return document.getElementById(id); };
+
+  // labor: 바닥(전용) 평수 기준 평당 품값
+  var PAPER = {
+    'jipji-narrow': { name: '합지 소폭', eff: 11.5, price: 22000, labor: 26000 },
+    'jipji-wide':   { name: '합지 광폭', eff: 23.0, price: 45000, labor: 24000 },
+    'silk-narrow':  { name: '실크 소폭', eff: 14.5, price: 48000, labor: 34000 },
+    'silk-wide':    { name: '실크 광폭', eff: 30.0, price: 92000, labor: 32000 }
+  };
+  var ORDER = ['jipji-narrow', 'jipji-wide', 'silk-narrow', 'silk-wide'];
+
+  var state = { mode: 'pyeong', work: 'normal' };
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  function areas() {
+    var floorM2, wallM2;
+    if (state.mode === 'measure') {
+      var w = Math.max(1, num($('mWidth').value, 4));
+      var d = Math.max(1, num($('mDepth').value, 3));
+      var h = Math.max(2, num($('mHeight').value, 2.3));
+      var rooms = Math.max(1, Math.round(num($('mRooms').value, 1)));
+      floorM2 = w * d * rooms;
+      wallM2 = 2 * (w + d) * h * rooms;
+    } else {
+      var pyeong = Math.max(1, num($('pyeong').value, 24));
+      var hh = Math.max(2, num($('ceilH').value, 2.3));
+      floorM2 = pyeong * PYEONG_M2;
+      wallM2 = floorM2 * WALL_K * (hh / BASE_H);
+    }
+    var ceiling = $('ceilCheck').checked ? floorM2 : 0;
+    return { floor: floorM2, wall: wallM2, ceiling: ceiling, total: wallM2 + ceiling };
+  }
+
+  function estimate(key, a, work) {
+    var p = PAPER[key];
+    var prepasted = (work === 'prepasted');
+    var need = a.total * LOSS;
+    var rolls = Math.max(1, Math.ceil(need / p.eff));
+    var rollPrice = p.price + (prepasted ? 8000 : 0);
+    var material = rolls * rollPrice + Math.round(a.total * GLUE_PER_M2);
+    var laborPerPyeong = prepasted ? Math.max(18000, p.labor - 5000) : p.labor;
+    var labor = Math.round((a.floor / PYEONG_M2) * laborPerPyeong);
+    return { key: key, name: p.name, rolls: rolls, material: material, labor: labor, total: material + labor };
+  }
+
+  function calc() {
+    var a = areas();
+    var key = $('paperType').value;
+    var r = estimate(key, a, state.work);
+
+    $('resTotal').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
+    $('resSubTotal').textContent = '자재 ' + Math.round(r.material).toLocaleString('ko-KR')
+      + '원 + 인건비 ' + Math.round(r.labor).toLocaleString('ko-KR') + '원';
+    $('resArea').textContent = a.total.toFixed(1) + '㎡ (' + (a.total / PYEONG_M2).toFixed(1) + '평)';
+    $('resWall').textContent = a.wall.toFixed(0) + '㎡ / ' + (a.ceiling ? a.ceiling.toFixed(0) + '㎡' : '없음');
+    $('resRolls').textContent = r.rolls + '롤 (' + PAPER[key].name + ')';
+    $('resMaterial').textContent = won(r.material);
+    $('resLabor').textContent = won(r.labor);
+    $('resSum').textContent = won(r.total);
+
+    var body = '';
+    ORDER.forEach(function (k, i) {
+      var e = estimate(k, a, state.work);
+      var bold = (k === key);
+      body += '<tr' + (i === ORDER.length - 1 ? ' style="border-bottom:0"' : '') + '>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>' + e.name + '</td>'
+        + '<td>' + e.rolls + '롤</td>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:800"' : '') + '>' + won(e.total) + '</td>'
+        + '</tr>';
+    });
+    body += '<tr><td colspan="3" class="small" style="text-align:left;color:var(--muted);font-weight:500;padding-top:8px">'
+      + (state.work === 'prepasted' ? '풀바른 벽지 기준 (롤 단가 +8,000원, 품값 −6,000원/평)' : '일반 도배 기준 (풀 칠 포함)')
+      + '</td></tr>';
+    $('cmpBody').innerHTML = body;
+
+    var hTxt = state.mode === 'measure'
+      ? '실측 기준 · 벽 계수 없음(직접 계산)'
+      : '전용면적 ' + num($('pyeong').value, 24).toFixed(1) + '평 · 천장고 ' + num($('ceilH').value, 2.3).toFixed(1) + 'm';
+    $('resBasis').textContent = hTxt + ' · ' + ($('ceilCheck').checked ? '천장 포함' : '벽면만')
+      + ' · 무늬 로스 8% 기준';
+
+    if (state.mode === 'pyeong') {
+      $('m2Hint').textContent = '㎡로 환산하면 ' + (num($('pyeong').value, 24) * PYEONG_M2).toFixed(1) + '㎡';
+    }
+  }
+
+  ['pyeong', 'ceilH', 'mWidth', 'mDepth', 'mHeight', 'mRooms', 'paperType', 'ceilCheck'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+
+  var modeBtns = document.querySelectorAll('[data-mode]');
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      modeBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      btn.setAttribute('aria-selected', 'true');
+      var isPyeong = state.mode === 'pyeong';
+      $('pyeongFields').hidden = !isPyeong;
+      $('measureFields').hidden = isPyeong;
+      $('heightField').hidden = !isPyeong;
+      $('modeHint').textContent = isPyeong
+        ? '평수만 알면 됩니다. 벽 면적은 바닥면적 × 2.2(벽 계수) × 천장고 보정으로 계산합니다.'
+        : '벽 면적을 직접 입력합니다. 실제 치수로 재면 가장 정확합니다.';
+      calc();
+    });
+  });
+
+  var workBtns = document.querySelectorAll('[data-work]');
+  workBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.work = btn.getAttribute('data-work');
+      workBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      btn.setAttribute('aria-selected', 'true');
+      $('workHint').textContent = state.work === 'prepasted'
+        ? '풀바른 벽지는 롤 단가가 8,000원 높고, 품값이 평당 6,000원 낮게 계산됩니다. 공정이 하루 짧습니다.'
+        : '일반 도배는 현장에서 풀을 개어 바릅니다. 자재비가 낮고 품값이 높습니다.';
+      calc();
+    });
+  });
+
+  var chips = document.querySelectorAll('.chip[data-pyeong]');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      $('pyeong').value = chip.getAttribute('data-pyeong');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      calc();
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

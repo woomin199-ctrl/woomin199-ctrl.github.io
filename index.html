@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>인테리어 계산소 — 평수 변환·욕실 타일·도배·대출 계산기</title>
-<meta name="description" content="평수 ↔ ㎡ 변환, 욕실 타일 자재비, 도배·장판·강마루 평수, 인테리어 대출 이자와 중개보수까지. 현장에서 쓰는 계산 공식 그대로 숫자만 넣으면 바로 나오는 무료 계산기 4종.">
-<meta name="keywords" content="평수 계산기, 평수 변환, ㎡ 평 변환, 타일 자재비 계산기, 도배 평수 계산, 장판 평수, 강마루 수량, 인테리어 대출 이자 계산, 중개수수료 계산기">
+<title>인테리어 계산소 — 평수·타일·벽지·페인트·대출 계산기 모음</title>
+<meta name="description" content="평수 ↔ ㎡ 변환, 욕실 타일 자재비, 도배·장판, 벽지 롤 수와 인건비, 페인트 소요량과 캔 수, 대출 이자·중개보수까지. 현장에서 쓰는 계산 공식 그대로 숫자만 넣으면 바로 나오는 무료 계산기 6종과 공정별 하자 예방 체크리스트.">
+<meta name="keywords" content="평수 계산기, 평수 변환, ㎡ 평 변환, 타일 자재비 계산기, 도배 평수 계산, 벽지 소요량 계산기, 페인트 소요량 계산, 장판 평수, 강마루 수량, 인테리어 체크리스트, 인테리어 대출 이자 계산, 중개수수료 계산기">
 <meta name="author" content="인테리어 계산소">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://woomin199-ctrl.github.io/">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="인테리어 계산소">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="인테리어 계산소 — 평수 변환·욕실 타일·도배·대출 계산기">
-<meta property="og:description" content="평수 ↔ ㎡ 변환, 타일 박스 수량, 벽지 롤 수, 장판·강마루 수량, 대출 월 상환액과 중개보수 상한까지 한 곳에서 계산합니다.">
+<meta property="og:title" content="인테리어 계산소 — 평수·타일·벽지·페인트·대출 계산기 모음">
+<meta property="og:description" content="평수 ↔ ㎡ 변환, 타일 박스 수량, 벽지 롤 수와 품값, 페인트 리터·캔 수, 장판·강마루 수량, 대출 월 상환액과 중개보수 상한까지 한 곳에서 계산합니다.">
 <meta property="og:url" content="https://woomin199-ctrl.github.io/">
 <meta property="og:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
 <meta property="og:image:type" content="image/png">
@@ -23,15 +23,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="None">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="인테리어 계산소 — 평수 변환·욕실 타일·도배·대출 계산기">
-<meta name="twitter:description" content="평수 ↔ ㎡ 변환, 타일 박스 수량, 벽지 롤 수, 장판·강마루 수량, 대출 월 상환액과 중개보수 상한까지 한 곳에서 계산합니다.">
+<meta name="twitter:title" content="인테리어 계산소 — 평수·타일·벽지·페인트·대출 계산기 모음">
+<meta name="twitter:description" content="평수 ↔ ㎡ 변환, 타일 박스 수량, 벽지 롤 수와 품값, 페인트 리터·캔 수, 장판·강마루 수량, 대출 월 상환액과 중개보수 상한까지 한 곳에서 계산합니다.">
 <meta name="twitter:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261213b">
+<link rel="stylesheet" href="assets/style.css?v=20261214a">
 <script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -40,12 +40,15 @@
   "name": "인테리어 계산소",
   "url": "https://woomin199-ctrl.github.io/",
   "inLanguage": "ko-KR",
-  "description": "평수와 제곱미터 변환, 욕실 타일 자재비, 도배·장판·강마루 평수, 인테리어 대출 이자와 부동산 중개보수를 계산하는 무료 도구 모음",
+  "description": "평수와 제곱미터 변환, 욕실 타일 자재비, 도배·장판·강마루 평수, 벽지 소요량과 인건비, 페인트 도장 면적, 인테리어 대출 이자와 부동산 중개보수를 계산하는 무료 도구 모음",
   "hasPart": [
     { "@type": "WebApplication", "name": "평수 계산기 — 평 ↔ ㎡ 양방향 변환", "url": "https://woomin199-ctrl.github.io/area-calculator.html", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
     { "@type": "WebApplication", "name": "욕실·타일 자재비 계산기", "url": "https://woomin199-ctrl.github.io/tile-calculator.html", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
     { "@type": "WebApplication", "name": "도배·장판·강마루 평수 계산기", "url": "https://woomin199-ctrl.github.io/flooring-calculator.html", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "인테리어·주택 대출 이자 및 중개수수료 계산기", "url": "https://woomin199-ctrl.github.io/loan-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } }
+    { "@type": "WebApplication", "name": "벽지 소요량 계산기 — 도배 롤 수·인건비", "url": "https://woomin199-ctrl.github.io/wallpaper-calculator.html", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "페인트 소요량 계산기 — 도장 면적·리터·캔 수", "url": "https://woomin199-ctrl.github.io/paint-calculator.html", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "인테리어·주택 대출 이자 및 중개수수료 계산기", "url": "https://woomin199-ctrl.github.io/loan-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebPage", "name": "인테리어 공정별 하자 예방 & 계약 체크리스트", "url": "https://woomin199-ctrl.github.io/checklist.html" }
   ]
 }
 </script>
@@ -66,8 +69,11 @@
     <nav class="nav" aria-label="주요 메뉴">
       <a href="tile-calculator.html">타일 자재비</a>
       <a href="flooring-calculator.html">도배·장판</a>
+      <a href="wallpaper-calculator.html">벽지 소요량</a>
+      <a href="paint-calculator.html">페인트</a>
       <a href="area-calculator.html">평수 변환</a>
-      <a href="loan-calculator.html">대출·중개보수</a>
+      <a href="loan-calculator.html">대출·수수료</a>
+      <a href="checklist.html">체크리스트</a>
       <a href="tips.html">가이드</a>
       <a href="about.html">소개</a>
     </nav>
@@ -82,11 +88,13 @@
       <p class="eyebrow">Free interior calculators</p>
       <h1>견적서 받기 전에<br>먼저 계산해 보세요</h1>
       <p class="lead">
-        24평이 몇 ㎡인지, 욕실 타일 몇 박스인지, 24평 도배에 벽지가 몇 롤인지, 3억 대출의 월 이자가 얼마인지.
-        현장에서 실제로 쓰는 계산식을 그대로 담았습니다. 회원가입 없이 숫자만 넣으면 바로 나옵니다.
+        24평이 몇 ㎡인지, 욕실 타일 몇 박스인지, 24평 도배에 벽지가 몇 롤인지, 벽 30㎡에 페인트가 몇 리터인지,
+        3억 대출의 월 이자가 얼마인지. 현장에서 실제로 쓰는 계산식을 그대로 담았습니다.
+        회원가입 없이 숫자만 넣으면 바로 나옵니다.
       </p>
       <div class="hero-meta">
-        <span class="pill"><b>4</b>개의 계산기</span>
+        <span class="pill"><b>6</b>개의 계산기</span>
+        <span class="pill">공정별 체크리스트</span>
         <span class="pill">인테리어 가이드</span>
         <span class="pill">설치·로그인 없음</span>
         <span class="pill">휴대폰·PC 모두 지원</span>
@@ -135,6 +143,30 @@
           </span>
         </a>
 
+        <a class="calc-card" href="wallpaper-calculator.html">
+          <span class="tag">도배</span>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="6" rx="2"/><path d="M17 7h3v3h-6v2.5"/><rect x="12" y="15.5" width="4" height="5.5" rx="1"/></svg>
+          </span>
+          <h3>벽지 소요량 계산기</h3>
+          <p>평수와 천장고만 넣으면 벽 면적과 벽지 롤 수가 나옵니다. 합지 소폭·광폭, 실크, 풀바른 벽지의 자재비와 인건비(품)를 같은 면적에서 비교하세요.</p>
+          <span class="go">계산기 열기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="calc-card" href="paint-calculator.html">
+          <span class="tag">도장</span>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.4 10.7a2 2 0 0 1-2 1.8h-5.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8"/><path d="M9.5 12.5h5"/></svg>
+          </span>
+          <h3>페인트 소요량 계산기</h3>
+          <p>문·창을 제외한 도장 면적과 필요한 페인트 리터, 1L·4L·18L 캔 수를 계산합니다. 수성·에나멜·우레탄별 소요량과 자재비 비교.</p>
+          <span class="go">계산기 열기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
         <a class="calc-card" href="loan-calculator.html">
           <span class="tag">대출·수수료</span>
           <span class="icon" aria-hidden="true">
@@ -143,6 +175,18 @@
           <h3>대출 이자 &amp; 중개수수료 계산기</h3>
           <p>인테리어·주택담보대출의 월 상환액과 총 이자를 상환 방식별로 비교하고, 매매·전세·월세 중개보수 상한요율도 확인하세요.</p>
           <span class="go">계산기 열기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="calc-card" href="checklist.html">
+          <span class="tag">체크리스트</span>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.8 1.8L9 5"/><path d="M4 15.5l1.8 1.8L9 14"/><path d="M12 7h8M12 16h8"/></svg>
+          </span>
+          <h3>공정별 하자 예방 &amp; 계약 체크리스트</h3>
+          <p>철거부터 마감까지 공정별 점검 항목과 계약서에 넣어야 할 지체상금·하자보수 특약 문구 예시. 체크한 항목은 저장됩니다.</p>
+          <span class="go">체크리스트 열기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
           </span>
         </a>
@@ -205,7 +249,10 @@
             <li><a href="area-calculator.html">평수 ↔ ㎡ 변환 계산기</a></li>
             <li><a href="tile-calculator.html">욕실·타일 자재비 계산기</a></li>
             <li><a href="flooring-calculator.html">도배·장판·강마루 계산기</a></li>
+            <li><a href="wallpaper-calculator.html">벽지 소요량·인건비 계산기</a></li>
+            <li><a href="paint-calculator.html">페인트 소요량 계산기</a></li>
             <li><a href="loan-calculator.html">대출 이자 계산기</a></li>
+            <li><a href="checklist.html">공정별 하자 예방 체크리스트</a></li>
             <li><a href="tips.html">인테리어 자재비 체크리스트</a></li>
             <li><a href="loan-calculator.html#fee">중개수수료 계산기</a></li>
             <li><a href="about.html">사이트 소개·문의</a></li>
@@ -235,6 +282,8 @@
         <ul>
           <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
           <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
+          <li><a href="wallpaper-calculator.html">벽지 소요량·품값</a></li>
+          <li><a href="paint-calculator.html">페인트 도장 면적</a></li>
           <li><a href="area-calculator.html">평수 ↔ ㎡ 변환</a></li>
           <li><a href="loan-calculator.html">대출 이자</a></li>
           <li><a href="loan-calculator.html#fee">중개수수료</a></li>
@@ -243,6 +292,7 @@
       <div>
         <h4>사이트</h4>
         <ul>
+          <li><a href="checklist.html">공정별 체크리스트</a></li>
           <li><a href="tips.html">인테리어 가이드</a></li>
           <li><a href="about.html">사이트 소개</a></li>
           <li><a href="privacy.html">개인정보처리방침</a></li>
@@ -262,6 +312,6 @@
   </div>
 </footer>
 
-<script src="assets/common.js?v=20261213b" defer></script>
+<script src="assets/common.js?v=20261214a" defer></script>
 </body>
 </html>
