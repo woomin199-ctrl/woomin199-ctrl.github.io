@@ -57,7 +57,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "디딤돌대출과 신생아 특례대출이 둘 다 되면 어느 쪽이 유리한가요?", "acceptedAnswer": { "@type": "Answer", "text": "한도가 커야 하면 신생아 특례(최대 4억 원, 집값 9억 원 이하)가 유리하고, 금리만 보면 소득 구간에 따라 다릅니다. 다만 신생아 특례는 특례금리가 기본 5년만 적용되고 이후에는 연 0.55%p가 붙거나 시중금리로 바뀝니다. 10년 이상 오래 갚을 계획이라면 5년 뒤 금리를 함께 따져야 합니다." } },
-        { "@type": "Question", "name": "상품 한도보다 실제 한도가 적게 나오는 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "한도는 상품 한도, 담보주택 평가액에 LTV를 곱한 금액에서 선순위채권과 방공제(최우선변제 소액임차보증금)를 뺀 금액, DTI 60%로 역산한 금액, 매매가 가운데 가장 작은 값으로 정해집니다. 집값이 낮으면 LTV가, 소득이 낮으면 DTI가 먼저 한도를 막습니다." } },
+        { "@type": "Question", "name": "상품 한도보다 실제 한도가 적게 나오는 이유는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "한도는 상품별 최대 한도와 주택가격 × LTV(수도권 아파트는 방공제 차감) 가운데 작은 값으로 정해집니다. 예를 들어 4억 5,000만 원 집은 LTV 70%로 3억 1,500만 원이지만 디딤돌 일반 상품 한도가 2억 원이라 실제 한도는 2억 원입니다." } },
         { "@type": "Question", "name": "보금자리론은 DSR을 보지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "보금자리론·디딤돌·신생아 특례 같은 정책대출은 은행권 DSR 규제 대신 DTI 60%로 심사합니다. 다만 DSR은 신용대출·자동차할부 등 다른 빚까지 합쳐 보는 지표라, 정책대출을 받은 뒤 추가로 신용대출을 받을 때는 DSR이 걸릴 수 있습니다." } },
         { "@type": "Question", "name": "신생아 특례의 1~3%대 금리는 계속 유지되나요?", "acceptedAnswer": { "@type": "Answer", "text": "특례금리는 대출 접수일부터 기본 5년만 적용됩니다. 5년이 지나면 부부합산 소득 8,500만 원 이하 가구는 특례금리에 연 0.55%p를 더한 금리가, 8,500만 원 초과 가구는 시중금리(2026년 12월 접수분 공시 4.86%)가 적용됩니다. 특례 기간 중 자녀를 더 낳으면 1명당 5년씩 늘어납니다." } },
         { "@type": "Question", "name": "신생아 특례 맞벌이 2억 원 기준은 조건이 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "있습니다. 부부가 각각 소득이 있으면서 두 사람의 합산 소득이 2억 원 이하이고, 부부 중 한 사람의 소득이 1억 3,000만 원 이하여야 합니다. 합산이 2억 원 아래여도 한쪽 소득이 1억 3,000만 원을 넘으면 신청할 수 없습니다." } },
@@ -101,7 +101,7 @@
     <div class="page-head">
       <span class="eyebrow">Policy mortgage</span>
       <h1>디딤돌·보금자리론·신생아 특례<br>자격·한도·월 상환액 비교 계산기</h1>
-      <p>내 소득과 순자산, 사려는 집 가격을 넣으면 <strong>내집마련 디딤돌대출</strong>, <strong>아낌e 보금자리론</strong>, <strong>신생아 특례 디딤돌대출</strong> 세 상품의 자격 가능 여부와 예상 최대 한도, 적용 금리, 월 원리금균등 상환액을 한 화면에서 나란히 보여줍니다. 2026년 12월 주택도시기금·주택금융공사 공시 기준입니다.</p>
+      <p>가구 유형과 소득·순자산, 사려는 집 가격·소재지, 자녀 유무를 넣으면 <strong>내집마련 디딤돌대출</strong>, <strong>아낌e 보금자리론</strong>, <strong>신생아 특례 디딤돌대출</strong> 세 상품의 자격 가능 여부와 예상 최대 한도, 적용 금리, 월 원리금균등 상환액을 한 화면에서 나란히 보여줍니다. 2026년 12월 주택도시기금·주택금융공사 공시 기준입니다.</p>
     </div>
 
     <div class="panel">
@@ -112,10 +112,9 @@
           <div class="input-wrap"><select id="houseType">
             <option value="general">일반 무주택</option>
             <option value="first">생애최초 (첫 집)</option>
-            <option value="newlywed">신혼가구 (혼인 7년 이내)</option>
-            <option value="twochild">2자녀 이상</option>
-            <option value="newborn">신생아 출산 (2년 내)</option>
+            <option value="newlywed">신혼부부 (혼인 7년 이내)</option>
           </select></div>
+          <p class="bnote" style="margin-top:7px">생애최초는 LTV 80%(수도권·규제지역 70%), 신혼부부는 디딤돌 한도 3억 2,000만 원이 적용됩니다.</p>
         </div>
         <div class="field">
           <span class="field-label">외벌이 / 맞벌이</span>
@@ -157,40 +156,46 @@
       </div>
       <div class="grid-2">
         <div class="field">
-          <label for="area">전용면적</label>
-          <div class="input-wrap"><select id="area">
-            <option value="lte85" selected>85㎡ 이하</option>
-            <option value="lte100">85㎡ 초과 ~ 100㎡ 이하</option>
-            <option value="over100">100㎡ 초과</option>
-          </select></div>
-        </div>
-        <div class="field">
           <label for="region">주택 소재지</label>
           <div class="input-wrap"><select id="region">
-            <option value="local" selected>지방 (서울·경기·인천 외)</option>
-            <option value="metro">수도권 · 비규제지역</option>
-            <option value="regulated">규제지역</option>
+            <option value="local" selected>지방</option>
+            <option value="city">광역시 · 기타 수도권</option>
+            <option value="metro">경기·인천 과밀억제권역 (화성·김포·용인·세종)</option>
+            <option value="seoul">서울</option>
           </select></div>
+          <p class="bnote" style="margin-top:7px" id="deductNote">방공제 자동 계산</p>
+        </div>
+        <div class="field">
+          <label for="houseKind">주택 유형</label>
+          <div class="input-wrap"><select id="houseKind">
+            <option value="apt" selected>아파트</option>
+            <option value="nonapt">빌라·다세대·단독 등 비아파트</option>
+          </select></div>
+          <p class="bnote" style="margin-top:7px">방공제는 수도권 아파트에만 적용합니다.</p>
         </div>
       </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="deduct">방공제 <span class="sub">최우선변제 소액임차보증금</span></label>
-          <div class="input-wrap"><input type="number" id="deduct" inputmode="numeric" value="0" min="0" step="100"><span class="unit">만원</span></div>
-          <p class="bnote" style="margin-top:7px">서울 5,500 · 과밀억제권역 4,800 · 광역시 일부 2,800 · 그 외 2,500만 원</p>
-        </div>
-        <div class="field">
-          <label for="mainIncome">신청인 본인 소득 <span class="sub">선택 · 맞벌이 각자 조건 확인</span></label>
-          <div class="input-wrap"><input type="number" id="mainIncome" inputmode="numeric" value="" placeholder="예: 4000" min="0" step="100"><span class="unit">만원</span></div>
-        </div>
+      <div class="field" style="margin-top:16px">
+        <label for="area">전용면적</label>
+        <div class="input-wrap"><select id="area">
+          <option value="lte85" selected>85㎡ 이하</option>
+          <option value="lte100">85㎡ 초과 ~ 100㎡ 이하</option>
+          <option value="over100">100㎡ 초과</option>
+        </select></div>
       </div>
       <div class="field">
-        <label class="switch" for="firstTime">
-          <input type="checkbox" id="firstTime">
-          <span>생애최초 주택구입자입니다 (첫 집 · LTV 80% 대상)
-            <small>수도권·규제지역은 생애최초도 LTV 70%가 적용됩니다.</small>
+        <span class="field-label">자녀</span>
+        <label class="switch" for="newbornChild">
+          <input type="checkbox" id="newbornChild">
+          <span>최근 2년 내 출산·입양한 자녀(신생아)가 있습니다
+            <small>신생아 특례 디딤돌(최대 4억 원)의 필수 요건입니다. 체크하면 신생아 특례 자격을 바로 판정합니다.</small>
           </span>
         </label>
+        <div class="segmented" style="margin-top:9px" role="radiogroup" aria-label="자녀 수">
+          <label><input type="radio" name="childCount" value="0" checked><span>자녀 없음</span></label>
+          <label><input type="radio" name="childCount" value="1"><span>1자녀</span></label>
+          <label><input type="radio" name="childCount" value="2"><span>2자녀 이상</span></label>
+        </div>
+        <p class="bnote" style="margin-top:7px">2자녀 이상은 디딤돌(한도 3억 2,000만 원·집값 6억)·보금자리론(한도 4억·소득 1억) 기준이 넓어집니다.</p>
       </div>
       <div class="field">
         <label class="switch" for="eup">
@@ -200,6 +205,22 @@
           </span>
         </label>
       </div>
+      <details class="qa" style="margin-top:4px">
+        <summary>고급 설정 — 규제지역 · 신청인 본인 소득</summary>
+        <div class="a" style="padding-top:4px">
+          <label class="switch" for="regulated" style="margin-bottom:12px">
+            <input type="checkbox" id="regulated">
+            <span>규제지역·투기과열지구 소재입니다
+              <small>생애최초도 LTV 70%가 적용되고 보금자리론에 0.2%p가 붙습니다. 서울은 대부분 규제지역입니다.</small>
+            </span>
+          </label>
+          <div class="field">
+            <label for="mainIncome">신청인 본인 소득 <span class="sub">선택 · 맞벌이 1인 기준 확인</span></label>
+            <div class="input-wrap"><input type="number" id="mainIncome" inputmode="numeric" value="" placeholder="예: 4000" min="0" step="100"><span class="unit">만원</span></div>
+            <p class="bnote" style="margin-top:7px">신생아 특례 맞벌이는 각 1억 3,000만 원 이하, 신혼 1인 소득 특례는 6,000만 원 이하인지 확인합니다.</p>
+          </div>
+        </div>
+      </details>
     </div>
 
     <div class="panel" style="margin-top:16px">
@@ -272,22 +293,22 @@
       </table>
     </div>
 
-    <h3>한도는 네 숫자 중 가장 작은 값입니다</h3>
-    <p>상품별 최대 한도가 3억 2,000만 원이어도 실제로 그만큼 나오지는 않습니다. ① 상품 한도 ② 담보주택 평가액 × LTV − 선순위채권 − 방공제 ③ DTI 60%로 역산한 금액 ④ 매매가격, 이 네 값 가운데 가장 작은 금액이 한도입니다. 계산기 카드의 작은 글씨에 어느 조건이 한도를 결정했는지 표시됩니다.</p>
-    <p>예를 들어 4억 5,000만 원 집을 생애최초로 사면서 LTV 80%를 적용받으면 3억 6,000만 원까지 가능해 보이지만, 디딤돌 생애최초 상품 한도가 2억 4,000만 원이라 실제 한도는 2억 4,000만 원입니다. 반대로 소득이 낮으면 DTI가 먼저 천장을 만듭니다.</p>
+    <h3>한도는 ‘상품 한도’와 ‘주택가격 × LTV’ 중 작은 값입니다</h3>
+    <p>한도는 ① 상품별 최대 한도와 ② 주택가격(담보 평가액) × LTV에서 방공제를 뺀 금액, 이 두 값 가운데 작은 금액으로 정해집니다. 매매가보다 많이 나올 수는 없으므로 매매가도 함께 봅니다. 계산기 카드에는 <strong>주택가격 × LTV = 금액 → 상품 한도 적용</strong>처럼 계산 과정이 그대로 표시됩니다.</p>
+    <p>예를 들어 4억 5,000만 원 집을 일반 무주택으로 사면 4억 5,000만 원 × 70% = 3억 1,500만 원까지 가능해 보이지만, 디딤돌 일반 상품 한도가 2억 원이라 실제 한도는 2억 원입니다. 2억 5,000만 원 집이라면 70%인 1억 7,500만 원이 한도가 됩니다.</p>
 
-    <h3>LTV와 방공제(소액임차보증금)</h3>
-    <p>LTV는 담보주택 평가액 대비 대출 비율입니다. 일반 70%, 생애최초 80%이지만 <strong>수도권·규제지역 주택은 생애최초도 70%</strong>입니다. 여기서 빼는 <strong>방공제</strong>는 경매 때 소액임차인이 은행보다 먼저 돌려받는 최우선변제금을 미리 한도에서 공제하는 계산입니다. 주택임대차보호법 시행령 기준으로 서울 5,500만 원, 서울을 뺀 과밀억제권역·세종·용인·화성·김포 4,800만 원, 광역시 일부·안산·광주·파주·이천·평택 2,800만 원, 그 밖의 지역 2,500만 원입니다.</p>
-    <p>디딤돌은 세입자가 없는 집이라도 공제 방 수에 지역 금액을 곱해 빼고, 그 합계가 주택 평가액의 50%를 넘지 않게 합니다. 계산기의 ‘방공제’ 칸에 실제로 적용될 금액을 넣으면 LTV 한도에서 자동으로 차감됩니다.</p>
+    <h3>LTV와 방공제(최우선변제 소액임차보증금)</h3>
+    <p>LTV는 담보주택 평가액 대비 대출 비율입니다. 일반 70%, 생애최초 80%이지만 <strong>수도권·규제지역 주택은 생애최초도 70%</strong>입니다. 여기서 빼는 <strong>방공제</strong>는 경매 때 소액임차인이 은행보다 먼저 돌려받는 최우선변제금을 미리 한도에서 공제하는 계산입니다. 금액은 서울 5,500만 원, 서울을 뺀 과밀억제권역·세종·용인·화성·김포 4,800만 원, 광역시와 안산·광주·파주·이천·평택 2,800만 원, 그 밖의 지역 2,500만 원입니다.</p>
+    <p>2024년 12월 2일 디딤돌 맞춤형 관리방안부터 방공제는 <strong>수도권 소재 아파트에만</strong> 적용합니다. 지방 아파트와 빌라·다세대·단독 같은 비아파트는 방공제 없이 LTV 70%(생애최초 80%) 전액이 나옵니다. 또 <strong>매매가 3억 원 이하이면서 부부합산 연소득 4,000만 원 이하</strong>인 가구는 방공제를 적용하지 않고, <strong>신생아 특례는 6억 원 이하 주택</strong>이면 방공제를 빼지 않습니다(6억 초과~9억은 적용). 계산기는 소재지·주택 유형·매매가·소득·신생아 여부를 보고 방공제 금액을 자동으로 계산해 카드에 표시합니다.</p>
 
     <h3>DSR은 적용되지 않습니다 — 대신 DTI 60%</h3>
-    <p>디딤돌·보금자리론·신생아 특례 같은 정책대출은 은행권 <strong>DSR(총부채원리금상환비율) 규제 대상에서 제외</strong>되고, DTI 60%로 상환 능력을 봅니다. DSR은 신용대출·자동차할부·카드론까지 합산해 연소득 대비 원리금 상환액을 보는 지표라, 정책대출을 받은 뒤 생활비로 신용대출을 추가로 받으려 하면 DSR이 막을 수 있습니다. 2027년 1월부터는 DSR 소득 산정이 최근 1개년에서, 소득이 20% 넘게 늘면 2년 평균, 30% 넘게 늘면 3년 평균으로 바뀝니다.</p>
+    <p>디딤돌·보금자리론·신생아 특례 같은 정책대출은 은행권 <strong>DSR(총부채원리금상환비율) 규제 대상에서 제외</strong>되고, DTI 60%로 상환 능력을 봅니다. DSR은 신용대출·자동차할부·카드론까지 합산해 연소득 대비 원리금 상환액을 보는 지표라, 정책대출을 받은 뒤 생활비로 신용대출을 추가로 받으려 하면 DSR이 막을 수 있습니다. 2027년 1월부터는 DSR 소득 산정이 최근 1개년에서, 소득이 20% 넘게 늘면 2년 평균, 30% 넘게 늘면 3년 평균으로 바뀝니다. 계산기의 한도는 LTV와 상품 한도로만 산출하고, DTI 60%는 은행 심사 단계에서 따로 확인합니다.</p>
 
     <h3>신생아 특례의 1%대 금리는 5년짜리입니다</h3>
     <p>특례금리는 접수일부터 기본 5년만 적용됩니다. 5년 뒤에는 부부합산 소득 8,500만 원 이하 가구가 특례금리에 연 0.55%p를 더한 금리로, 8,500만 원 초과 가구가 시중금리(2026년 12월 접수분 공시 4.86%)로 바뀝니다. 특례 기간 중 자녀를 더 낳으면 1명당 특례 기간이 5년씩 늘고(최장 20년) 금리도 0.2%p 내려갑니다. 우대금리는 합쳐서 0.5%p까지, 최종 금리는 연 1.2% 아래로 내려가지 않습니다.</p>
 
     <h3>신청 전에 걸리는 함정 네 가지</h3>
-    <p><strong>① 맞벌이 2억 원에는 괄호가 붙습니다.</strong> 신생아 특례는 부부합산 2억 원 이하여도 한 사람 소득이 1억 3,000만 원을 넘으면 탈락합니다. 계산기의 ‘신청인 본인 소득’을 넣으면 이 조건을 함께 확인합니다.</p>
+    <p><strong>① 맞벌이 2억 원에는 괄호가 붙습니다.</strong> 신생아 특례는 부부합산 2억 원 이하여도 한 사람 소득이 1억 3,000만 원을 넘으면 탈락합니다. 계산기 <strong>고급 설정</strong>의 ‘신청인 본인 소득’을 넣으면 이 조건을 함께 확인합니다.</p>
     <p><strong>② 신혼 1인 소득 특례(2026.10.19 시행).</strong> 신혼가구는 합산 소득이 기준을 넘어도 신청인 한 사람 소득이 디딤돌 6,000만 원·보금자리론 7,000만 원 이하면 신청할 수 있습니다. 디딤돌은 이때 만기별 최고금리에 0.3%p가 붙고 DTI도 신청인 소득으로만 계산합니다.</p>
     <p><strong>③ 순자산은 사후심사가 한 번 더 있습니다.</strong> 대출 실행 뒤 전체 금융기관 자료로 재심사하고, 기준을 넘으면 금리를 올려 받습니다(초과 1,000만 원 이하 0.2%p, 5,000만 원 초과~1억 원 5.0%p 등).</p>
     <p><strong>④ 보금자리론 40·50년은 나이 제한이 있습니다.</strong> 40년은 만 39세 이하(신혼 49세 이하), 50년은 만 34세 이하(신혼 39세 이하)만 고를 수 있습니다.</p>
@@ -370,7 +391,8 @@
     <div class="section-head"><span class="eyebrow">FAQ</span><h2>정책대출 자주 묻는 질문</h2></div>
     <div class="faq">
       <details class="qa" open><summary>디딤돌대출과 신생아 특례대출이 둘 다 되면 어느 쪽이 유리한가요?</summary><div class="a">한도가 커야 하면 신생아 특례(최대 4억 원, 집값 9억 원 이하)가 유리하고, 금리만 보면 소득 구간에 따라 다릅니다. 다만 신생아 특례는 특례금리가 기본 5년만 적용되고 이후에는 연 0.55%p가 붙거나 시중금리로 바뀝니다. 10년 이상 오래 갚을 계획이라면 5년 뒤 금리를 함께 따져야 합니다.</div></details>
-      <details class="qa"><summary>상품 한도보다 실제 한도가 적게 나오는 이유는 무엇인가요?</summary><div class="a">한도는 상품 한도, 담보주택 평가액에 LTV를 곱한 금액에서 선순위채권과 방공제(최우선변제 소액임차보증금)를 뺀 금액, DTI 60%로 역산한 금액, 매매가 가운데 가장 작은 값으로 정해집니다. 집값이 낮으면 LTV가, 소득이 낮으면 DTI가 먼저 한도를 막습니다.</div></details>
+      <details class="qa"><summary>상품 한도보다 실제 한도가 적게 나오는 이유는 무엇인가요?</summary><div class="a">한도는 상품별 최대 한도와 주택가격 × LTV(수도권 아파트는 방공제 차감) 가운데 작은 값으로 정해집니다. 예를 들어 4억 5,000만 원 집은 LTV 70%로 3억 1,500만 원이지만 디딤돌 일반 상품 한도가 2억 원이라 실제 한도는 2억 원입니다. 카드에 ‘주택가격 × LTV = 금액 → 상품 한도 적용’처럼 계산 과정이 표시됩니다.</div></details>
+      <details class="qa"><summary>신생아 특례는 아이가 있어야만 받을 수 있나요?</summary><div class="a">네. 대출 접수일 기준 2년 내 출산·입양한 자녀가 있어야 합니다. 가구 유형과 별개로 ‘최근 2년 내 출산·입양한 자녀(신생아)가 있습니다’를 체크하면 신생아 특례 자격을 바로 판정하고, 체크하지 않으면 빨간 ‘불가’ 대신 ‘확인 필요’로 표시해 조건만 갖추면 신청할 수 있다는 것을 보여줍니다.</div></details>
       <details class="qa"><summary>보금자리론은 DSR을 보지 않나요?</summary><div class="a">보금자리론·디딤돌·신생아 특례 같은 정책대출은 은행권 DSR 규제 대신 DTI 60%로 심사합니다. 다만 DSR은 신용대출·자동차할부 등 다른 빚까지 합쳐 보는 지표라, 정책대출을 받은 뒤 추가로 신용대출을 받을 때는 DSR이 걸릴 수 있습니다.</div></details>
       <details class="qa"><summary>신생아 특례의 1~3%대 금리는 계속 유지되나요?</summary><div class="a">특례금리는 대출 접수일부터 기본 5년만 적용됩니다. 5년이 지나면 부부합산 소득 8,500만 원 이하 가구는 특례금리에 연 0.55%p를 더한 금리가, 8,500만 원 초과 가구는 시중금리(2026년 12월 접수분 공시 4.86%)가 적용됩니다. 특례 기간 중 자녀를 더 낳으면 1명당 5년씩 늘어납니다.</div></details>
       <details class="qa"><summary>신생아 특례 맞벌이 2억 원 기준은 조건이 있나요?</summary><div class="a">있습니다. 부부가 각각 소득이 있으면서 두 사람의 합산 소득이 2억 원 이하이고, 부부 중 한 사람의 소득이 1억 3,000만 원 이하여야 합니다. 합산이 2억 원 아래여도 한쪽 소득이 1억 3,000만 원을 넘으면 신청할 수 없습니다.</div></details>
@@ -412,7 +434,10 @@
     { max: 20000, r: [4.20, 4.30, 4.40, 4.50] }
   ];
   var BGM = { 10: 5.00, 15: 5.10, 20: 5.15, 30: 5.20, 40: 5.25, 50: 5.30 };
-  var TYPE_NAME = { general: '일반 무주택', first: '생애최초', newlywed: '신혼가구', twochild: '2자녀 이상', newborn: '신생아 출산' };
+  var TYPE_NAME = { general: '일반 무주택', first: '생애최초', newlywed: '신혼부부' };
+  var DEDUCT = { seoul: 5500, metro: 4800, city: 2800, local: 2500 };
+  var REGION_NAME = { seoul: '서울', metro: '경기·인천 과밀억제권역', city: '광역시·기타 수도권', local: '지방' };
+  var LOW_PRICE = 30000, LOW_INCOME = 4000, NEWBORN_FREE = 60000;
 
   function man(n) {
     n = Math.round(n);
@@ -434,12 +459,6 @@
     if (r <= 0) return P / n;
     return P * r / (1 - Math.pow(1 + r, -n));
   }
-  function pv(payAmt, annual, years) {
-    var r = annual / 100 / 12, n = Math.round(years * 12);
-    if (payAmt <= 0 || n <= 0) return 0;
-    if (r <= 0) return payAmt * n;
-    return payAmt * (1 - Math.pow(1 + r, -n)) / r;
-  }
   function bracket(t, income) {
     for (var i = 0; i < t.length; i++) { if (income <= t[i].max) return t[i]; }
     return t[t.length - 1];
@@ -454,42 +473,95 @@
     if (c < 0xAC00 || c > 0xD7A3) return '는';
     return ((c - 0xAC00) % 28 === 0) ? '는' : '은';
   }
+  function isMetro(r) { return r === 'seoul' || r === 'metro'; }
+  function isLocal(r) { return !isMetro(r); }
+  function kidsName(k) { return k >= 2 ? '2자녀 이상' : (k === 1 ? '1자녀' : '자녀 없음'); }
+
+  /* 방공제(최우선변제 소액임차보증금) — 디딤돌 맞춤형 관리방안 기준 자동 산정
+     · 수도권 아파트에만 적용(지방 아파트·비아파트는 미적용)
+     · 3억 원 이하 + 연소득 4,000만 원 이하 가구는 면제
+     · 신생아 특례는 6억 원 이하 구간 면제 */
+  function deductFor(s, line) {
+    if (s.kind !== 'apt') return { amount: 0, why: '비아파트는 미적용' };
+    if (!isMetro(s.region)) return { amount: 0, why: '지방 아파트는 미적용' };
+    if (s.price > 0 && s.price <= LOW_PRICE && s.income <= LOW_INCOME) return { amount: 0, why: '3억 원 이하 · 소득 4,000만 원 이하 면제' };
+    if (line === 'newborn' && s.price > 0 && s.price <= NEWBORN_FREE) return { amount: 0, why: '신생아 특례 6억 원 이하 면제' };
+    return { amount: DEDUCT[s.region] || 0, why: '' };
+  }
 
   function state() {
-    var type = $('houseType').value;
     var earner = document.querySelector('input[name="earner"]:checked');
-    return {
-      type: type,
-      first: type === 'first' || $('firstTime').checked,
+    var kidsEl = document.querySelector('input[name="childCount"]:checked');
+    var s = {
+      type: $('houseType').value,
+      first: $('houseType').value === 'first',
       dual: !!earner && earner.value === 'dual',
+      newborn: $('newbornChild').checked,
+      kids: kidsEl ? Number(kidsEl.value) : 0,
       income: Number($('income').value) || 0,
       net: (Number($('netWorth').value) || 0) * 10000,
       price: Number($('price').value) || 0,
       area: $('area').value,
       eup: $('eup').checked,
       region: $('region').value,
+      kind: $('houseKind').value,
+      regulated: $('regulated').checked,
       term: Number($('term').value) || 30,
-      deduct: Number($('deduct').value) || 0,
       main: Number($('mainIncome').value) || 0
     };
+    if (s.newborn && s.kids < 1) s.kids = 1;
+    return s;
   }
 
-  function finish(p, limit, rateNet, term) {
-    var month = pay(limit * 10000, rateNet, term);
-    p.limit = limit;
-    p.month = month;
-    p.total = month * term * 12;
-    p.interest = p.total - limit * 10000;
-    p.own = Math.max(0, p.price - limit);
+  /* 한도 = min(상품 한도, 주택가격 × LTV − 방공제, 매매가) */
+  function limitOf(s, cap, ltv, deduct) {
+    var full = Math.floor(s.price * ltv / 100);
+    var ltvRaw = Math.max(0, full - deduct);
+    var bound = Math.min(cap, ltvRaw);
+    if (s.price > 0) bound = Math.min(bound, s.price);
+    var limit = Math.max(0, Math.floor(bound / 10) * 10);
+    var bind = limit === cap ? '상품 한도' : (limit === Math.floor(ltvRaw / 10) * 10 ? 'LTV ' + ltv + '%' : '매매가');
+    return { ltv: ltv, full: full, ltvRaw: ltvRaw, cap: cap, limit: limit, bind: bind, overCap: cap <= ltvRaw };
+  }
+
+  function calcLine(s, L, deduct) {
+    var t = '주택가격 ' + man(s.price) + ' × LTV ' + L.ltv + '% = ' + man(L.full);
+    if (deduct > 0) t += ' − 방공제 ' + man(deduct) + ' = ' + man(L.ltvRaw);
+    if (L.overCap) t += ' <b>→ 상품 한도 ' + man(L.cap) + ' 적용</b>';
+    else t += ' <b>→ LTV 한도 그대로 적용</b>';
+    return '<div class="pl-calc">' + t + '</div>';
+  }
+
+  function finish(p, s, L, rateNet, term, deduct) {
+    p.limit = L.limit;
+    p.month = pay(L.limit * 10000, rateNet, term);
+    p.total = p.month * term * 12;
+    p.interest = p.total - L.limit * 10000;
+    p.own = Math.max(0, p.price - L.limit);
+    p.term = term;
+    p.rateNet = rateNet;
+    p.ltv = L.ltv; p.ltvRaw = L.ltvRaw; p.cap = L.cap; p.bind = L.bind;
+    p.calc = calcLine(s, L, deduct);
     return p;
   }
 
+  function ltvNote(s, ltv, d) {
+    var t = 'LTV ' + ltv + '%';
+    if (ltv === 80) t += ' (생애최초)';
+    else if (s.first) t += ' (수도권·규제지역 생애최초)';
+    t += d.amount > 0 ? ' · 방공제 ' + man(d.amount) + ' 차감' : ' · 방공제 0원(' + d.why + ')';
+    return t;
+  }
+
   function calcDidimdol(s) {
-    var p = { key: 'didimdol', name: '디딤돌대출', org: '주택도시기금 · 무주택 세대주', price: s.price, why: [], fine: [], notes: [] };
-    var incCap = 6000, priceCap = 50000, cap = 20000;
-    if (s.type === 'newlywed') { incCap = 8500; priceCap = 60000; cap = 32000; }
-    else if (s.type === 'twochild') { incCap = 7000; priceCap = 60000; cap = 32000; }
-    else if (s.type === 'first' || s.first) { incCap = 7000; cap = 24000; }
+    var p = { key: 'didimdol', name: '디딤돌대출', org: '주택도시기금 · 무주택 세대주', price: s.price, why: [], fine: [], notes: [], status: 'ok' };
+    var incCap = 6000, priceCap = 50000, cap = 20000, capLabel = '';
+    if (s.type === 'newlywed') { incCap = 8500; priceCap = 60000; cap = 32000; capLabel = '신혼'; }
+    else if (s.kids >= 2) { incCap = 7000; priceCap = 60000; cap = 32000; capLabel = '다자녀'; }
+    if (s.type === 'first') {
+      incCap = Math.max(incCap, 7000);
+      if (cap < 24000) { cap = 24000; capLabel = '생애최초'; }
+    }
 
     var special = s.type === 'newlywed' && s.income > 8500 && s.main > 0 && s.main <= 6000;
     var ok = true;
@@ -503,43 +575,36 @@
     if (s.term > 30) p.notes.push('디딤돌은 10·15·20·30년만 취급해 30년 기준으로 계산했습니다.');
     var base = bracket(DIDI, Math.min(s.income, 8500)).r[TERM_IDX[term]];
     if (special) { base += 0.3; p.notes.push('신혼 1인 소득 특례: 만기별 최고금리에 0.3%p 가산, DTI는 신청인 소득으로 계산'); }
-    if (s.region === 'local') { base -= 0.2; }
+    if (isLocal(s.region)) { base -= 0.2; }
     var dis = 0;
-    if (s.type === 'twochild') dis = 0.5;
-    else if (s.type === 'newborn') dis = 0.3;
+    if (s.kids >= 2) dis = 0.5;
+    else if (s.newborn) dis = 0.3;
     else if (s.type === 'newlywed' || s.first) dis = 0.2;
     var rateNet = Math.max(base - dis, 1.5);
 
-    var ltv = (s.first && s.region === 'local') ? 80 : 70;
-    var ltvAmt = s.price * ltv / 100 - s.deduct;
-    var dtiIncome = special ? s.main : s.income;
-    var dtiAmt = pv(dtiIncome * 0.6 / 12, rateNet, term);
-    var parts = [[cap, '상품 한도'], [ltvAmt, 'LTV'], [dtiAmt, 'DTI 60%'], [s.price, '매매가']];
-    var lim = Infinity, bind = '';
-    for (var i = 0; i < parts.length; i++) { if (parts[i][0] < lim) { lim = parts[i][0]; bind = parts[i][1]; } }
-    var limit = Math.max(0, Math.floor(lim / 10) * 10);
-    if (limit <= 0) { ok = false; p.why.push('LTV·DTI를 적용하면 대출 가능 금액이 남지 않습니다'); }
+    var ltv = (s.first && isLocal(s.region) && !s.regulated) ? 80 : 70;
+    var d = deductFor(s, 'didimdol');
+    var L = limitOf(s, cap, ltv, d.amount);
+    if (L.limit <= 0) { ok = false; p.why.push('LTV를 적용하면 대출 가능 금액이 남지 않습니다'); }
 
-    p.ok = ok; p.rate = base; p.rateNet = rateNet; p.dis = dis; p.term = term;
-    p.rateNote = dis > 0 ? '우대 전 ' + base.toFixed(2) + '% · 우대 ' + dis.toFixed(2) + '%p' : (s.region === 'local' ? '지방 −0.2%p 반영' : '');
-    p.ltv = ltv; p.cap = cap; p.ltvAmt = Math.max(0, ltvAmt); p.dtiAmt = dtiAmt; p.deduct = s.deduct; p.bind = bind;
+    p.status = ok ? 'ok' : 'no';
+    p.rate = base; p.dis = dis; p.term = term;
+    p.rateNote = dis > 0 ? '우대 전 ' + base.toFixed(2) + '% · 우대 ' + dis.toFixed(2) + '%p' : (isLocal(s.region) ? '지방 −0.2%p 반영' : '');
     p.criteria = '대상 기준: 소득 ' + man(incCap) + ' 이하 · 집값 ' + man(priceCap) + ' 이하 · 순자산 5억 1,100만 원 이하';
-    p.fine.push('상품 한도 ' + man(cap));
-    p.fine.push('LTV ' + ltv + '% × ' + man(s.price) + ' = ' + man(Math.max(0, ltvAmt)) + (s.deduct > 0 ? ' (방공제 ' + man(s.deduct) + ' 차감)' : ''));
-    p.fine.push('DTI 60% 역산 ' + man(dtiAmt) + (special ? ' (신청인 소득 기준)' : ''));
-    p.fine.push('한도 결정: ' + bind);
+    p.fine.push('상품 한도 ' + man(cap) + (capLabel ? ' (' + capLabel + ')' : ' (일반)'));
+    p.fine.push(ltvNote(s, ltv, d));
     if (dis > 0) p.fine.push('기본 우대 ' + dis.toFixed(2) + '%p 반영(심사 결과에 따라 달라짐)');
     p.fine.push('우대 반영 최저금리 하한 연 1.5%');
-    return finish(p, limit, rateNet, term);
+    return finish(p, s, L, rateNet, term, d.amount);
   }
 
   function calcBogeumjari(s) {
-    var p = { key: 'bogeumjari', name: '아낌e 보금자리론', org: '주택금융공사 · 만기 고정금리', price: s.price, why: [], fine: [], notes: [] };
-    var incCap = 7000, cap = 36000;
-    if (s.type === 'newlywed') incCap = 8500;
-    if (s.type === 'twochild') incCap = 10000;
-    if (s.type === 'twochild') cap = 40000;
-    if (s.type === 'first' || s.first) cap = 42000;
+    var p = { key: 'bogeumjari', name: '아낌e 보금자리론', org: '주택금융공사 · 만기 고정금리', price: s.price, why: [], fine: [], notes: [], status: 'ok' };
+    var incCap = 7000, cap = 36000, capLabel = '';
+    if (s.type === 'newlywed') { incCap = s.kids >= 2 ? 10000 : (s.kids === 1 ? 9000 : 8500); }
+    else if (s.kids >= 2) { incCap = 10000; }
+    if (s.kids >= 2) { cap = 40000; capLabel = '다자녀'; }
+    if (s.type === 'first') { cap = 42000; capLabel = '생애최초'; }
 
     var special = s.type === 'newlywed' && s.income > incCap && s.main > 0 && s.main <= 7000;
     var ok = true;
@@ -548,105 +613,105 @@
     if (s.price > 60000) { ok = false; p.why.push('주택가격 ' + man(s.price) + '이 기준 6억 원을 넘습니다'); }
 
     var term = s.term;
-    var base = BGM[term] + (s.region === 'regulated' ? 0.2 : 0);
-    if (s.region === 'regulated') p.notes.push('규제지역 담보주택은 가산금리 0.2%p가 붙습니다.');
+    var base = BGM[term] + (s.regulated ? 0.2 : 0);
+    if (s.regulated) p.notes.push('규제지역 담보주택은 가산금리 0.2%p가 붙습니다.');
     var dis = 0;
-    if (s.type === 'twochild') dis = 0.5;
-    else if (s.type === 'newborn') dis = 0.2;
+    if (s.kids >= 2) dis = 0.5;
+    else if (s.newborn) dis = 0.2;
     else if (s.type === 'newlywed') dis = 0.3;
     dis = Math.min(dis + 0.1, 1.0);
     var rateNet = base - dis;
     if (special) p.notes.push('신혼 1인 소득 특례: 합산 기준을 넘어도 신청인 소득 7,000만 원 이하로 신청 가능');
 
-    var ltv = (s.first && s.region === 'local') ? 80 : 70;
-    var ltvAmt = s.price * ltv / 100 - s.deduct;
-    var dtiAmt = pv(s.income * 0.6 / 12, rateNet, term);
-    var parts = [[cap, '상품 한도'], [ltvAmt, 'LTV'], [dtiAmt, 'DTI 60%'], [s.price, '매매가']];
-    var lim = Infinity, bind = '';
-    for (var i = 0; i < parts.length; i++) { if (parts[i][0] < lim) { lim = parts[i][0]; bind = parts[i][1]; } }
-    var limit = Math.max(0, Math.floor(lim / 10) * 10);
-    if (limit <= 0) { ok = false; p.why.push('LTV·DTI를 적용하면 대출 가능 금액이 남지 않습니다'); }
+    var ltv = (s.kind === 'apt') ? ((s.first && isLocal(s.region) && !s.regulated) ? 80 : 70) : 65;
+    var d = deductFor(s, 'bogeumjari');
+    var L = limitOf(s, cap, ltv, d.amount);
+    if (L.limit <= 0) { ok = false; p.why.push('LTV를 적용하면 대출 가능 금액이 남지 않습니다'); }
 
-    p.ok = ok; p.rate = base; p.rateNet = rateNet; p.dis = dis; p.term = term;
+    p.status = ok ? 'ok' : 'no';
+    p.rate = base; p.dis = dis; p.term = term;
     p.rateNote = dis > 0 ? '우대 전 ' + base.toFixed(2) + '% · 우대 ' + dis.toFixed(2) + '%p' : '';
-    p.ltv = ltv; p.cap = cap; p.ltvAmt = Math.max(0, ltvAmt); p.dtiAmt = dtiAmt; p.deduct = s.deduct; p.bind = bind;
     p.criteria = '대상 기준: 소득 ' + man(incCap) + ' 이하 · 집값 6억 원 이하 (순자산 기준 없음)';
-    p.fine.push('상품 한도 ' + man(cap) + (cap === 42000 ? ' (생애최초)' : (cap === 40000 ? ' (다자녀)' : '')));
-    p.fine.push('LTV ' + ltv + '% × ' + man(s.price) + ' = ' + man(Math.max(0, ltvAmt)) + (s.deduct > 0 ? ' (방공제 ' + man(s.deduct) + ' 차감)' : ''));
-    p.fine.push('DTI 60% 역산 ' + man(dtiAmt));
-    p.fine.push('한도 결정: ' + bind);
+    p.fine.push('상품 한도 ' + man(cap) + (capLabel ? ' (' + capLabel + ')' : ' (일반)'));
+    p.fine.push(ltvNote(s, ltv, d));
     p.fine.push('가산 0.2%p = 규제지역 / 우대 0.1%p = 아낌e 전자약정');
     if (term >= 40) p.notes.push((term === 50 ? '50년' : '40년') + ' 만기는 연령 조건(만 ' + (term === 50 ? '34' : '39') + '세 이하, 신혼 ' + (term === 50 ? '39' : '49') + '세 이하)이 있습니다.');
-    return finish(p, limit, rateNet, term);
+    return finish(p, s, L, rateNet, term, d.amount);
   }
 
   function calcNewborn(s) {
-    var p = { key: 'newborn', name: '신생아 특례', org: '주택도시기금 · 2년 내 출산·입양', price: s.price, why: [], fine: [], notes: [] };
+    var p = { key: 'newborn', name: '신생아 특례', org: '주택도시기금 · 2년 내 출산·입양', price: s.price, why: [], fine: [], notes: [], status: 'ok' };
     var cap = 40000;
-    var ok = true;
-    if (s.type !== 'newborn') { ok = false; p.why.push('대출 접수일 기준 2년 내 출산·입양 가구만 대상입니다'); }
-    if (s.price <= 0) { ok = false; p.why.push('매매가를 입력하세요'); }
-    if (s.income > (s.dual ? 20000 : 13000)) {
-      ok = false;
-      p.why.push('부부합산 소득 ' + man(s.income) + '이 기준 ' + man(s.dual ? 20000 : 13000) + '을 넘습니다');
-    }
-    if (s.dual && s.main > 0 && s.main > 13000) { ok = false; p.why.push('맞벌이는 부부 각 1인 소득이 1억 3,000만 원 이하여야 합니다'); }
-    if (s.price > 90000) { ok = false; p.why.push('주택가격 ' + man(s.price) + '이 기준 9억 원을 넘습니다'); }
-    if (s.net > 51100) { ok = false; p.why.push('순자산 ' + man(s.net) + '이 기준 5억 1,100만 원을 넘습니다'); }
-    if (!areaOk(s)) { ok = false; p.why.push('전용면적이 대상 기준(85㎡ 이하, 비수도권 읍·면 100㎡)을 넘습니다'); }
+    var bad = [];
+    if (s.price <= 0) bad.push('매매가를 입력하세요');
+    if (s.income > (s.dual ? 20000 : 13000)) bad.push('부부합산 소득 ' + man(s.income) + '이 기준 ' + man(s.dual ? 20000 : 13000) + '을 넘습니다');
+    if (s.dual && s.main > 0 && s.main > 13000) bad.push('맞벌이는 부부 각 1인 소득이 1억 3,000만 원 이하여야 합니다');
+    if (s.price > 90000) bad.push('주택가격 ' + man(s.price) + '이 기준 9억 원을 넘습니다');
+    if (s.net > 51100) bad.push('순자산 ' + man(s.net) + '이 기준 5억 1,100만 원을 넘습니다');
+    if (!areaOk(s)) bad.push('전용면적이 대상 기준(85㎡ 이하, 비수도권 읍·면 100㎡)을 넘습니다');
 
     var term = Math.min(s.term, 30);
     if (s.term > 30) p.notes.push('신생아 특례는 10·15·20·30년만 취급해 30년 기준으로 계산했습니다.');
     var base = bracket(NEWBORN, s.income).r[TERM_IDX[term]];
-    if (s.region === 'local') base -= 0.2;
+    if (isLocal(s.region)) base -= 0.2;
     var rateNet = Math.max(base, 1.2);
 
-    var ltv = (s.first && s.region === 'local') ? 80 : 70;
-    var ltvAmt = s.price * ltv / 100 - s.deduct;
-    var dtiAmt = pv(s.income * 0.6 / 12, rateNet, term);
-    var parts = [[cap, '상품 한도'], [ltvAmt, 'LTV'], [dtiAmt, 'DTI 60%'], [s.price, '매매가']];
-    var lim = Infinity, bind = '';
-    for (var i = 0; i < parts.length; i++) { if (parts[i][0] < lim) { lim = parts[i][0]; bind = parts[i][1]; } }
-    var limit = Math.max(0, Math.floor(lim / 10) * 10);
-    if (limit <= 0) { ok = false; p.why.push('LTV·DTI를 적용하면 대출 가능 금액이 남지 않습니다'); }
+    var ltv = (s.first && isLocal(s.region) && !s.regulated) ? 80 : 70;
+    var d = deductFor(s, 'newborn');
+    var L = limitOf(s, cap, ltv, d.amount);
+    if (L.limit <= 0) bad.push('LTV를 적용하면 대출 가능 금액이 남지 않습니다');
 
-    p.ok = ok; p.rate = base; p.rateNet = rateNet; p.dis = 0; p.term = term;
-    p.rateNote = s.region === 'local' ? '지방 −0.2%p 반영' : '';
-    p.ltv = ltv; p.cap = cap; p.ltvAmt = Math.max(0, ltvAmt); p.dtiAmt = dtiAmt; p.deduct = s.deduct; p.bind = bind;
-    p.criteria = '대상 기준: 소득 1억 3,000만 원(맞벌이 2억) 이하 · 집값 9억 원 이하 · 순자산 5억 1,100만 원 이하';
+    p.why = bad;
+    p.status = bad.length ? 'no' : (s.newborn ? 'ok' : 'check');
+    p.checkNote = '신생아 특례는 대출 접수일 기준 2년 내 출산·입양한 자녀가 있어야 합니다. 위 ‘최근 2년 내 출산·입양한 자녀가 있습니다’를 체크하면 자격이 확정됩니다.';
+    p.rate = base; p.term = term; p.dis = 0;
+    p.rateNote = isLocal(s.region) ? '지방 −0.2%p 반영' : '';
+    p.criteria = '대상 기준: 소득 1억 3,000만 원(맞벌이 2억) 이하 · 집값 9억 원 이하 · 순자산 5억 1,100만 원 이하 · 2년 내 출산·입양';
     p.fine.push('상품 한도 ' + man(cap) + ' (2025.6.27 이전 계약은 5억 원)');
-    p.fine.push('LTV ' + ltv + '% × ' + man(s.price) + ' = ' + man(Math.max(0, ltvAmt)) + (s.deduct > 0 ? ' (방공제 ' + man(s.deduct) + ' 차감)' : ''));
-    p.fine.push('DTI 60% 역산 ' + man(dtiAmt));
-    p.fine.push('한도 결정: ' + bind);
+    p.fine.push(ltvNote(s, ltv, d));
     p.fine.push('우대 최대 0.5%p(추가 출산·청약저축·전자계약), 최종 금리 하한 연 1.2%');
     p.after = s.income <= 8500 ? base + 0.55 : 4.86;
     p.afterLabel = s.income <= 8500 ? '특례 종료 후 +0.55%p' : '특례 종료 후 시중금리(2026.12 공시)';
-    return finish(p, limit, rateNet, term);
+    return finish(p, s, L, rateNet, term, d.amount);
   }
 
   function badgeHtml(p) {
-    return p.ok ? '<span class="pl-badge ok">가능</span>' : '<span class="pl-badge no">불가</span>';
+    if (p.status === 'ok') return '<span class="pl-badge ok">가능</span>';
+    if (p.status === 'check') return '<span class="pl-badge check">확인 필요</span>';
+    return '<span class="pl-badge no">불가</span>';
+  }
+
+  function rowsHtml(p) {
+    var h = '<div class="pl-rows">';
+    h += '<div class="pl-row"><span>적용 금리</span><b>연 ' + p.rateNet.toFixed(2) + '%' + (p.rateNote ? '<small>' + p.rateNote + '</small>' : '') + '</b></div>';
+    h += '<div class="pl-row"><span>월 상환액</span><b>' + Math.round(p.month).toLocaleString('ko-KR') + '원<small>' + p.term + '년 원리금균등</small></b></div>';
+    h += '<div class="pl-row"><span>총 이자</span><b>' + wonEok(p.interest) + '<small>총 상환 ' + wonEok(p.total) + '</small></b></div>';
+    h += '<div class="pl-row"><span>자기자금</span><b>' + man(p.own) + '<small>매매가 − 대출</small></b></div>';
+    h += '</div>';
+    return h;
   }
 
   function cardHtml(p) {
     var h = '<div class="pl-head"><div><h3>' + p.name + '</h3><small>' + p.org + '</small></div>' + badgeHtml(p) + '</div>';
-    if (!p.ok) {
-      h += '<div class="pl-figure"><span>자격 판정</span><strong>대출 불가</strong></div>';
+    if (p.status === 'no') {
+      h += '<div class="pl-figure"><span>자격 판정</span><strong class="no">대출 불가</strong></div>';
       h += '<ul class="pl-why">' + p.why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>';
       h += '<div class="pl-rows"><div class="pl-row"><span>기본금리 참고</span><b>연 ' + p.rate.toFixed(2) + '%</b></div></div>';
       if (p.criteria) { h += '<ul class="pl-fine"><li>' + p.criteria + '</li></ul>'; }
       return h;
-    } else {
-      h += '<div class="pl-figure"><span>예상 최대 한도</span><strong>' + man(p.limit) + '</strong></div>';
-      h += '<div class="pl-rows">';
-      h += '<div class="pl-row"><span>적용 금리</span><b>연 ' + p.rateNet.toFixed(2) + '%' + (p.rateNote ? '<small>' + p.rateNote + '</small>' : '') + '</b></div>';
-      h += '<div class="pl-row"><span>월 상환액</span><b>' + Math.round(p.month).toLocaleString('ko-KR') + '원<small>' + p.term + '년 원리금균등</small></b></div>';
-      h += '<div class="pl-row"><span>총 이자</span><b>' + wonEok(p.interest) + '<small>총 상환 ' + wonEok(p.total) + '</small></b></div>';
-      h += '<div class="pl-row"><span>자기자금</span><b>' + man(p.own) + '<small>매매가 − 대출</small></b></div>';
-      h += '</div>';
     }
+    if (p.status === 'check') {
+      h += '<div class="pl-figure"><span>신생아 자녀 체크 시 예상 한도</span><strong>' + man(p.limit) + '</strong></div>';
+      h += p.calc;
+      h += rowsHtml(p);
+      h += '<ul class="pl-fine"><li class="warnline">' + p.checkNote + '</li>' + p.fine.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>';
+      return h;
+    }
+    h += '<div class="pl-figure"><span>예상 최대 한도</span><strong>' + man(p.limit) + '</strong></div>';
+    h += p.calc;
+    h += rowsHtml(p);
     h += '<ul class="pl-fine">' + p.fine.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>';
-    if (p.ok && p.notes.length) {
+    if (p.notes.length) {
       h += '<ul class="pl-fine">' + p.notes.map(function (n) { return '<li>※ ' + n + '</li>'; }).join('') + '</ul>';
     }
     return h;
@@ -654,8 +719,19 @@
 
   function calc() {
     var s = state();
-    if (s.type === 'first') { $('firstTime').checked = true; $('firstTime').disabled = true; }
-    else { $('firstTime').disabled = false; }
+
+    /* 신생아 체크 → 자녀 수는 최소 1자녀 */
+    if (s.newborn) {
+      var zero = document.querySelector('input[name="childCount"][value="0"]');
+      var one = document.querySelector('input[name="childCount"][value="1"]');
+      if (zero && zero.checked && one) one.checked = true;
+    }
+
+    var d1 = deductFor(s, 'didimdol'), d2 = deductFor(s, 'newborn');
+    var note = d1.amount === d2.amount
+      ? '방공제 ' + man(d1.amount) + (d1.amount > 0 ? ' 자동 적용' : ' — ' + d1.why)
+      : '방공제 자동: 디딤돌·보금자리론 ' + man(d1.amount) + ' · 신생아 특례 ' + man(d2.amount) + (d2.amount === 0 ? ' (' + d2.why + ')' : '');
+    $('deductNote').textContent = note;
 
     $('netHint').textContent = s.net > 51100
       ? '기준(5억 1,100만 원) 초과 — 디딤돌·신생아 특례 불가'
@@ -666,39 +742,49 @@
     var list = [a, b, c];
     var best = null;
     for (var i = 0; i < list.length; i++) {
-      if (list[i].ok && (!best || list[i].month < best.month)) best = list[i];
+      if (list[i].status === 'ok' && (!best || list[i].month < best.month)) best = list[i];
     }
     var ids = { didimdol: 'card-didimdol', bogeumjari: 'card-bogeumjari', newborn: 'card-newborn' };
     var body = '';
     for (var j = 0; j < list.length; j++) {
       var p = list[j], el = $(ids[p.key]);
-      el.className = 'pl-card' + (p.ok ? (best === p ? ' best' : '') : ' off');
+      var cls = 'pl-card';
+      if (p.status === 'ok' && best === p) cls += ' best';
+      else if (p.status === 'check') cls += ' need';
+      else if (p.status === 'no') cls += ' off';
+      el.className = cls;
       el.innerHTML = cardHtml(p);
-      body += '<tr' + (p.ok && best === p ? ' class="hi"' : '') + '><td>' + p.name + (p.ok && best === p ? ' <span class="pl-tag">최저</span>' : '') + '</td>'
-        + '<td>' + (p.ok ? '가능' : '불가') + '</td>'
-        + '<td>' + (p.ok ? man(p.limit) : '—') + '</td>'
-        + '<td>' + (p.ok ? '연 ' + p.rateNet.toFixed(2) + '%' : '—') + '</td>'
-        + '<td>' + (p.ok ? Math.round(p.month).toLocaleString('ko-KR') + '원' : '—') + '</td>'
-        + '<td>' + (p.ok ? wonEok(p.interest) : '—') + '</td>'
-        + '<td>' + (p.ok ? man(p.own) : '—') + '</td></tr>';
+      var badge = p.status === 'ok' ? '가능' : (p.status === 'check' ? '확인 필요' : '불가');
+      body += '<tr' + (p.status === 'ok' && best === p ? ' class="hi"' : '') + '><td>' + p.name + (p.status === 'ok' && best === p ? ' <span class="pl-tag">최저</span>' : '') + '</td>'
+        + '<td>' + badge + '</td>'
+        + '<td>' + man(p.limit) + '</td>'
+        + '<td>' + (p.status === 'no' ? '—' : '연 ' + p.rateNet.toFixed(2) + '%') + '</td>'
+        + '<td>' + (p.status === 'no' ? '—' : Math.round(p.month).toLocaleString('ko-KR') + '원') + '</td>'
+        + '<td>' + (p.status === 'no' ? '—' : wonEok(p.interest)) + '</td>'
+        + '<td>' + (p.status === 'no' ? '—' : man(p.own)) + '</td></tr>';
     }
     $('plTable').innerHTML = body;
 
-    var regionText = s.region === 'local' ? '지방' : (s.region === 'metro' ? '수도권' : '규제지역');
-    $('plHint').textContent = TYPE_NAME[s.type] + ' · ' + man(s.income) + ' · 매매가 ' + man(s.price) + ' · ' + s.term + '년 · ' + regionText;
+    var kidsText = s.newborn ? '신생아 자녀' : kidsName(s.kids);
+    $('plHint').textContent = TYPE_NAME[s.type] + ' · ' + kidsText + ' · ' + (s.kind === 'apt' ? '아파트' : '비아파트') + ' · ' + man(s.income) + ' · 매매가 ' + man(s.price) + ' · ' + s.term + '년 · ' + REGION_NAME[s.region];
 
     var sum = '';
     if (best) {
       sum = '<h3>이 조건에서 가장 유리한 상품</h3><p><strong>' + best.name + '</strong> — 한도 ' + man(best.limit) + ', 금리 연 ' + best.rateNet.toFixed(2) + '%, 월 ' + Math.round(best.month).toLocaleString('ko-KR') + '원(' + best.term + '년 원리금균등)입니다.';
-      var others = list.filter(function (x) { return x.ok && x !== best; });
+      var others = list.filter(function (x) { return x.status === 'ok' && x !== best; });
       if (others.length) {
         sum += ' 같은 조건에서 ' + others.map(function (x) { return x.name + josa(x.name) + ' 월 ' + Math.round(x.month).toLocaleString('ko-KR') + '원'; }).join(', ') + '입니다.';
       }
       sum += '</p>';
-      if (c.ok) {
+      if (c.status === 'check') {
+        sum += '<p><strong>최근 2년 내 출산·입양한 자녀가 있다면</strong> 신생아 특례도 대상이 됩니다. 한도 ' + man(c.limit) + ', 금리 연 ' + c.rateNet.toFixed(2) + '%로, 위 ‘신생아 자녀’를 체크하면 자격이 확정됩니다.</p>';
+      }
+      if (c.status === 'ok') {
         var later = pay(c.limit * 10000, c.after, c.term);
         sum += '<p>신생아 특례는 특례 기간 5년이 지나면 금리가 연 ' + c.after.toFixed(2) + '%로 바뀌어 월 상환액이 약 ' + Math.round(later).toLocaleString('ko-KR') + '원이 됩니다. 오래 갚을수록 이 차이가 커집니다.</p>';
       }
+    } else if (c && c.status === 'check') {
+      sum = '<h3>신생아 자녀 여부만 확인하면 됩니다</h3><p>지금 조건에서는 디딤돌·보금자리론이 자격 미달입니다. 최근 2년 내 출산·입양한 자녀가 있다면 신생아 특례가 가능합니다 — 한도 ' + man(c.limit) + ', 금리 연 ' + c.rateNet.toFixed(2) + '%입니다. 위 ‘신생아 자녀’를 체크하면 자격이 확정됩니다.</p>';
     } else {
       sum = '<h3>세 상품 모두 자격 미달</h3><p>표시된 사유를 확인하세요. 소득이 기준을 넘는다면 은행 주택담보대출과 비교해 보시고, 집값이 기준을 넘는다면 규제지역·주택 종류에 따른 예외를 은행에서 확인하세요.</p>';
     }
@@ -707,7 +793,7 @@
     $('plNote').textContent = '매매가에서 대출 한도를 뺀 금액이 자기자금입니다. 취득세·중개보수·이사비는 따로 준비해야 하며, 실제 한도는 은행 심사와 HUG 자산심사로 확정됩니다.';
   }
 
-  var fields = document.querySelectorAll('#houseType, #income, #netWorth, #price, #term, #area, #region, #deduct, #mainIncome, #firstTime, #eup, input[name="earner"]');
+  var fields = document.querySelectorAll('#houseType, #income, #netWorth, #price, #term, #area, #region, #houseKind, #regulated, #newbornChild, #eup, #mainIncome, input[name="earner"], input[name="childCount"]');
   for (var i = 0; i < fields.length; i++) {
     fields[i].addEventListener('input', calc);
     fields[i].addEventListener('change', calc);
