@@ -211,7 +211,7 @@
             <span class="field-label" id="workLabel">시공 방식</span>
             <div class="segmented" role="tablist" aria-labelledby="workLabel">
               <button type="button" role="tab" data-work="normal" aria-selected="true">업체 시공</button>
-              <button type="button" role="tab" data-work="prepasted" aria-selected="false">풀바른 벽지</button>
+              <button type="button" role="tab" data-work="prepasted" aria-selected="false">풀바른</button>
               <button type="button" role="tab" data-work="self" aria-selected="false">셀프 시공</button>
             </div>
             <span class="field-sub" id="workHint">업체 시공은 도배사 품값(최소 일당 25만원)과 기존 벽지 철거까지 포함한 견적입니다. 풀바른 벽지는 풀이 미리 발라져 롤 단가가 높고 품값이 낮습니다.</span>
@@ -594,6 +594,9 @@
     var r = estimate(key, a, state.work);
 
     $('resTotal').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
+    $('resTitle').textContent = state.work === 'self' ? '도배 예상 비용 (셀프 · 자재비만)'
+      : state.work === 'prepasted' ? '도배 예상 비용 (풀바른 벽지 업체 시공)'
+      : '도배 예상 비용 (자재 + 품값 + 철거)';
     $('resSubTotal').textContent = state.work === 'self'
       ? '자재 ' + Math.round(r.material).toLocaleString('ko-KR') + '원 · 셀프 시공(인건비 제외)'
       : '자재 ' + Math.round(r.material).toLocaleString('ko-KR')
