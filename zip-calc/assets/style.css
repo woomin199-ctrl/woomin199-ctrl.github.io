@@ -532,6 +532,7 @@ details.qa[open] summary { border-bottom: 1px solid var(--border); margin-bottom
 /* 반응형 */
 @media (max-width: 980px) {
   .calc-shell { grid-template-columns: 1fr; }
+  .pl-grid { grid-template-columns: 1fr; }
   .result { position: static; }
   .footer-inner { grid-template-columns: 1fr; gap: 26px; }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

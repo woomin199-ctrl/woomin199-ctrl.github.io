@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261214f">
+<link rel="stylesheet" href="assets/style.css?v=20261214g">
 <script>try{var t=localStorage.getItem('zip-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -642,7 +642,7 @@
       h += '<div class="pl-row"><span>적용 금리</span><b>연 ' + p.rateNet.toFixed(2) + '%' + (p.rateNote ? '<small>' + p.rateNote + '</small>' : '') + '</b></div>';
       h += '<div class="pl-row"><span>월 상환액</span><b>' + Math.round(p.month).toLocaleString('ko-KR') + '원<small>' + p.term + '년 원리금균등</small></b></div>';
       h += '<div class="pl-row"><span>총 이자</span><b>' + wonEok(p.interest) + '<small>총 상환 ' + wonEok(p.total) + '</small></b></div>';
-      h += '<div class="pl-row"><span>매매가 대비 자기자금</span><b>' + man(p.own) + '</b></div>';
+      h += '<div class="pl-row"><span>자기자금</span><b>' + man(p.own) + '<small>매매가 − 대출</small></b></div>';
       h += '</div>';
     }
     h += '<ul class="pl-fine">' + p.fine.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>';
@@ -763,6 +763,6 @@
     <p>모든 계산 결과는 참고용 추정치이며, 실제 세액·수수료는 관할 기관·계약 조건에 따라 달라집니다.</p>
   </div>
 </footer>
-<script src="assets/app.js?v=20261214f" defer></script>
+<script src="assets/app.js?v=20261214g" defer></script>
 </body>
 </html>
