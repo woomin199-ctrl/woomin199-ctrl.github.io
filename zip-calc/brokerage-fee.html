@@ -374,7 +374,7 @@
       var dep = man($('deposit').value), mo = man($('monthly').value);
       amount = dep + mo * 100;
       formula = mo > 0
-        ? '거래금액 = 보증금 ' + won(dep) + ' + 월세 ' + won(mo) + '×100'
+        ? '거래금액 = 보증금 ' + won(dep) + ' + 월세 ' + won(mo) + '×100입니다.'
         : '월세가 없어 보증금 ' + won(dep) + '이 거래금액입니다.';
       if (mo > 0 && amount < 50000000) {
         amount = dep + mo * 70;

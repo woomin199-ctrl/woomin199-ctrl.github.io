@@ -378,7 +378,8 @@
 
     $('outMain').innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
     var eff = price > 0 ? (total / price * 100) : 0;
-    $('outCap').textContent = '실효세율 ' + (Math.round(eff * 100) / 100) + '% · 취득세율 ' + (Math.round(rate * 10000) / 100) + '%';
+    var ratePct = Math.round(rate * 10000) / 10000;
+    $('outCap').textContent = '실효세율 ' + (Math.round(eff * 100) / 100) + '% · 취득세율 ' + ratePct + '%';
     $('chipType').textContent = heavy ? (count + '주택 ' + heavy + '% 중과') : (first ? '생애최초 · 1주택 세율' : (count === 1 ? '1주택 표준세율' : '2주택 일반세율'));
     $('chipArea').textContent = over85 ? '85㎡ 초과 (농특세)' : '85㎡ 이하';
     if ($('closeDate').value) {
@@ -390,7 +391,7 @@
     }
 
     $('bPrice').textContent = won(price);
-    $('bRate').textContent = (Math.round(rate * 10000) / 100) + '%' + (heavy ? ' (중과)' : '');
+    $('bRate').textContent = ratePct + '%' + (heavy ? ' (중과)' : '');
     $('bAcq').textContent = won(acq);
     $('rowCut').hidden = !(first && cut > 0);
     $('bCut').textContent = '-' + won(cut);

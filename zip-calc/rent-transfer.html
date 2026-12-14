@@ -412,7 +412,7 @@
       var monthlyC = cmpAmount * rr / 100 / 12;
       var yearC = cmpAmount * rr / 100;
       var diff = yearC - cmpAmount * bank / 100;
-      out += '<tr' + (Math.abs(rr - (base + 2)) < 0.001 ? ' class="hi"' : '') + '><td>' + rr + '%' + (Math.abs(rr - (base + 2)) < 0.001 ? ' (법정 상한)' : '') + '</td><td>' + won(monthlyC) + '</td><td>' + won(yearC) + '</td><td>' + (diff >= 0 ? '+' : '−') + won(Math.abs(diff)) + '</td></tr>';
+      out += '<tr' + (Math.abs(rr - (base + 2)) < 0.001 ? ' class="hi"' : '') + '><td>' + rr + '%' + (Math.abs(rr - (base + 2)) < 0.001 ? ' (법정 상한)' : '') + '</td><td>' + won(monthlyC) + '</td><td>' + won(yearC) + '</td><td>' + (diff > 0 ? '+' : (diff < 0 ? '−' : '')) + won(Math.abs(diff)) + '</td></tr>';
     }
     $('cmpBody').innerHTML = out;
   }
