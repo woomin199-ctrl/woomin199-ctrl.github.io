@@ -522,6 +522,7 @@
 
     p.ok = ok; p.rate = base; p.rateNet = rateNet; p.dis = dis; p.term = term;
     p.ltv = ltv; p.cap = cap; p.ltvAmt = Math.max(0, ltvAmt); p.dtiAmt = dtiAmt; p.deduct = s.deduct; p.bind = bind;
+    p.criteria = '대상 기준: 소득 ' + man(incCap) + ' 이하 · 집값 ' + man(priceCap) + ' 이하 · 순자산 5억 1,100만 원 이하';
     p.fine.push('상품 한도 ' + man(cap));
     p.fine.push('LTV ' + ltv + '% × ' + man(s.price) + ' = ' + man(Math.max(0, ltvAmt)) + (s.deduct > 0 ? ' (방공제 ' + man(s.deduct) + ' 차감)' : ''));
     p.fine.push('DTI 60% 역산 ' + man(dtiAmt) + (special ? ' (신청인 소득 기준)' : ''));
@@ -567,6 +568,7 @@
 
     p.ok = ok; p.rate = base; p.rateNet = rateNet; p.dis = dis; p.term = term;
     p.ltv = ltv; p.cap = cap; p.ltvAmt = Math.max(0, ltvAmt); p.dtiAmt = dtiAmt; p.deduct = s.deduct; p.bind = bind;
+    p.criteria = '대상 기준: 소득 ' + man(incCap) + ' 이하 · 집값 6억 원 이하 (순자산 기준 없음)';
     p.fine.push('상품 한도 ' + man(cap) + (cap === 42000 ? ' (생애최초)' : (cap === 40000 ? ' (다자녀)' : '')));
     p.fine.push('LTV ' + ltv + '% × ' + man(s.price) + ' = ' + man(Math.max(0, ltvAmt)) + (s.deduct > 0 ? ' (방공제 ' + man(s.deduct) + ' 차감)' : ''));
     p.fine.push('DTI 60% 역산 ' + man(dtiAmt));
@@ -608,6 +610,7 @@
 
     p.ok = ok; p.rate = base; p.rateNet = rateNet; p.dis = 0; p.term = term;
     p.ltv = ltv; p.cap = cap; p.ltvAmt = Math.max(0, ltvAmt); p.dtiAmt = dtiAmt; p.deduct = s.deduct; p.bind = bind;
+    p.criteria = '대상 기준: 소득 1억 3,000만 원(맞벌이 2억) 이하 · 집값 9억 원 이하 · 순자산 5억 1,100만 원 이하';
     p.fine.push('상품 한도 ' + man(cap) + ' (2025.6.27 이전 계약은 5억 원)');
     p.fine.push('LTV ' + ltv + '% × ' + man(s.price) + ' = ' + man(Math.max(0, ltvAmt)) + (s.deduct > 0 ? ' (방공제 ' + man(s.deduct) + ' 차감)' : ''));
     p.fine.push('DTI 60% 역산 ' + man(dtiAmt));
@@ -628,6 +631,7 @@
       h += '<div class="pl-figure"><span>자격 판정</span><strong>대출 불가</strong></div>';
       h += '<ul class="pl-why">' + p.why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>';
       h += '<div class="pl-rows"><div class="pl-row"><span>기본금리 참고</span><b>연 ' + p.rate.toFixed(2) + '%</b></div></div>';
+      if (p.criteria) { h += '<ul class="pl-fine"><li>' + p.criteria + '</li></ul>'; }
       return h;
     } else {
       h += '<div class="pl-figure"><span>예상 최대 한도</span><strong>' + man(p.limit) + '</strong></div>';
