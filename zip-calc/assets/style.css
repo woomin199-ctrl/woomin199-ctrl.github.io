@@ -495,6 +495,14 @@ details.qa[open] summary { border-bottom: 1px solid var(--border); margin-bottom
 .pl-fine li { margin: 0; }
 .pl-tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-ink); }
 
+/* 정책대출 조건 비교표 — 4열 고정 배치 */
+.cmp-table { table-layout: fixed; min-width: 560px; }
+.cmp-table th, .cmp-table td { white-space: normal; text-align: left; vertical-align: top; line-height: 1.62; word-break: keep-all; }
+.cmp-table th:first-child, .cmp-table td:first-child { width: 15%; }
+.cmp-table td:first-child { font-weight: 800; color: var(--text); }
+.cmp-table thead th { text-align: left; }
+.cmp-table tbody td { font-weight: 600; }
+
 /* 면책 */
 .disclaimer {
   margin-top: 20px; padding: 14px 16px; border-radius: var(--radius-xs);
