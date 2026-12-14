@@ -331,6 +331,12 @@
       $('rate').value = (Math.round(v * 100) / 100).toFixed(2);
     }
     var r = rateVal(), b = Number($('baseRate').value) || 0;
+    if (mode() === 'c') {
+      $('chipRate').textContent = '증액 상한 5%';
+      $('chipBase').textContent = '기준금리 ' + b + '%';
+      $('chipLegal').textContent = '계약갱신청구권 행사 시';
+      return;
+    }
     $('chipRate').textContent = (r > b + 2 + 0.0001 ? '법정 상한 초과' : '적용 전환율 ' + (Math.round(r * 100) / 100) + '%');
     $('chipBase').textContent = '기준금리 ' + b + '%';
     $('chipLegal').textContent = r > b + 2 + 0.0001 ? '상한 ' + (b + 2) + '% 초과' : '법정 상한 이내';
