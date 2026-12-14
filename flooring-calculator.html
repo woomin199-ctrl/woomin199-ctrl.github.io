@@ -56,7 +56,7 @@
     { "@type": "Question", "name": "공급면적과 전용면적 중 무엇으로 계산해야 하나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "도배와 장판은 실제로 시공하는 전용면적 기준입니다. 공급면적은 계단·복도 같은 주거공용면적이 포함돼 보통 전용면적의 1.3배쯤 되므로, 공급면적으로 계산하면 자재를 30% 이상 과다 주문하게 됩니다." } },
     { "@type": "Question", "name": "장판과 강마루 중 어떤 게 나을까요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "물을 자주 쓰는 주방·욕실 인접 공간과 빠른 시공이 필요하면 장판이 낫고, 바닥 질감과 수명(15년 이상)을 중시하고 걸레질을 자주 한다면 강마루가 낫습니다. 비용은 24평 기준 장판 약 180만원, 강마루 약 350~400만원 수준으로 강마루가 두 배 정도입니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "물을 자주 쓰는 주방·욕실 인접 공간과 빠른 시공이 필요하면 장판이 낫고, 바닥 질감과 수명(15년 이상)을 중시하고 걸레질을 자주 한다면 강마루가 낫습니다. 비용은 24평 기준 장판 2.2T 약 150만원, 강마루 약 320만원 수준으로 강마루가 두 배 정도입니다." } },
     { "@type": "Question", "name": "벽지 1롤은 몇 평인가요?",
       "acceptedAnswer": { "@type": "Answer", "text": "소폭 벽지는 폭 106cm에 합지 12.5m, 실크 15.5m라 이론 면적이 합지 13.3㎡, 실크 16.4㎡입니다. 무늬 맞춤과 모서리 로스 때문에 실제 시공 가능 면적은 합지 약 11.5㎡(3.5평), 실크 약 14.5㎡(4.4평)로 보는 것이 안전합니다." } }
   ]
@@ -167,10 +167,20 @@
           <div class="field">
             <label for="floorType">바닥재</label>
             <select id="floorType">
-              <option value="jangpan" selected>장판 — 1.8m 폭 롤, 시공 하루</option>
-              <option value="gangmaru">강마루 — 1박스 1.8㎡, 시공 2~3일</option>
+              <option value="jangpan22" selected>장판 2.2T — 아파트 기본, 평당 5~7만원</option>
+              <option value="jangpan18">장판 1.8T — 가성비·임대용, 평당 4~5만원</option>
+              <option value="jangpan32">장판 3.2T — 고급·상가, 평당 7~9만원</option>
+              <option value="gangmaru">강마루 — 자재+시공 평당 11~15만원</option>
               <option value="none">바닥 안 함 — 도배만 계산</option>
             </select>
+            <span class="field-sub">장판 단가는 자재+시공(본드 포함) 기준입니다. 두께가 올라갈수록 자재비가 오르고, 시공비는 2.2T 이상이면 비슷합니다.</span>
+          </div>
+
+          <div class="field">
+            <label class="check" for="baseboardCheck">
+              <input type="checkbox" id="baseboardCheck">
+              <span><b>걸레받이 교체 포함</b> <span class="small">(바닥재 시공 시, 평당 6,000원)</span></span>
+            </label>
           </div>
 
           <div class="note-box">
@@ -204,6 +214,7 @@
                 <tr><td>바닥 자재</td><td id="rowFloorMat">-</td></tr>
                 <tr><td>바닥 시공비 (품값)</td><td id="rowFloorLabor">-</td></tr>
                 <tr><td>철거·바탕 보수</td><td id="rowRemoval">-</td></tr>
+                <tr><td>걸레받이 교체</td><td id="rowBaseboard">-</td></tr>
               </tbody>
             </table>
 
@@ -212,7 +223,7 @@
               <tbody>
                 <tr><td>합지 도배</td><td id="cmpJipji">-</td></tr>
                 <tr><td>실크 도배</td><td id="cmpSilk">-</td></tr>
-                <tr><td>장판</td><td id="cmpJangpan">-</td></tr>
+                <tr><td>장판 2.2T</td><td id="cmpJangpan">-</td></tr>
                 <tr><td>강마루</td><td id="cmpGangmaru">-</td></tr>
               </tbody>
             </table>
@@ -307,7 +318,8 @@
               <thead><tr><th>항목</th><th>장판</th><th>강마루</th></tr></thead>
               <tbody>
                 <tr><td>판매 단위</td><td>폭 1.8m 롤, 길이 m 단위</td><td>1박스 1.6~2.2㎡</td></tr>
-                <tr><td>24평 예상 비용</td><td>약 160~200만원</td><td>약 330~400만원</td></tr>
+                <tr><td>두께·종류</td><td>1.8T · 2.2T · 3.2T</td><td>8~10mm 판재</td></tr>
+                <tr><td>24평 예상 비용</td><td>2.2T 약 150~170만원</td><td>약 300~340만원</td></tr>
                 <tr><td>시공 기간</td><td>하루</td><td>2~3일 (양생 포함)</td></tr>
                 <tr><td>수명</td><td>7~10년</td><td>15~20년</td></tr>
                 <tr><td>물·습기</td><td>강함</td><td>약함 (물 걸레질 주의)</td></tr>
@@ -315,6 +327,13 @@
               </tbody>
             </table>
           </div>
+          <p>
+            장판은 두께로 단가가 갈립니다. 1.8T는 임대·가성비용으로 평당 4~5만원, 2.2T는 아파트 기본으로
+            평당 5~7만원, 3.2T는 상가·고급 마감으로 평당 7~9만원 선입니다(자재+시공, 철거 별도).
+            두께가 올라가면 자재비가 오르고, 시공비(본드 포함)는 2.2T 이상이면 거의 같습니다.
+            강마루는 자재+시공을 합쳐 평당 11~15만원이 일반적이고, 철거·걸레받이·문컷팅은 별도인 경우가 많습니다.
+            계산기에서 걸레받이 교체를 체크하면 평당 6,000원을 더해 줍니다.
+          </p>
           <p>
             강마루는 두께가 8~10mm라 기존 바닥보다 높아집니다. 그래서 <strong>현관문·방문 밑단을 깎는 작업</strong>이
             필요하고, 이 비용이 견적에 빠지면 나중에 추가됩니다. 문 5~6개 기준 10~20만원 정도입니다.
@@ -468,9 +487,12 @@
     silk:  { name: '실크', eff: 14.5, price: 48000, laborPerPyeong: 42000 }
   };
   var FLOOR = {
-    jangpan:  { name: '장판', width: 1.8, pricePerM: 18000, laborPerPyeong: 40000 },
-    gangmaru: { name: '강마루', boxArea: 1.8, boxPrice: 55000, laborPerPyeong: 45000 }
+    jangpan18: { name: '장판 1.8T', width: 1.8, pricePerM: 10800, laborPerPyeong: 25000 },
+    jangpan22: { name: '장판 2.2T', width: 1.8, pricePerM: 14400, laborPerPyeong: 30000 },
+    jangpan32: { name: '장판 3.2T', width: 1.8, pricePerM: 21600, laborPerPyeong: 30000 },
+    gangmaru:  { name: '강마루', boxArea: 1.8, boxPrice: 40000, laborPerPyeong: 50000 }
   };
+  var BASEBOARD_PER_PYEONG = 6000;
 
   var state = { basis: 'exclusive' };
 
@@ -493,7 +515,7 @@
   function floorCost(type, floorM2, exclusivePyeong) {
     var f = FLOOR[type];
     var material, labor, raw;
-    if (type === 'jangpan') {
+    if (type.indexOf('jangpan') === 0) {
       var meters = Math.max(1, Math.ceil(floorM2 * 1.05 / f.width));
       material = meters * f.pricePerM;
       raw = Math.round(exclusivePyeong * f.laborPerPyeong);
@@ -527,7 +549,8 @@
     var material = (wall ? wall.material : 0) + (floor ? floor.material : 0);
     var labor = (wall ? wall.labor : 0) + (floor ? floor.labor : 0);
     var removal = (wall ? wall.removal : 0) + (floor ? floor.removal : 0);
-    var total = material + labor + removal;
+    var baseboard = (floor && $('baseboardCheck').checked) ? Math.round(exclusivePyeong * BASEBOARD_PER_PYEONG) : 0;
+    var total = material + labor + removal + baseboard;
 
     $('resTitle').textContent = (wall && floor) ? '도배 + 바닥 예상 비용'
       : wall ? '도배 예상 비용'
@@ -536,7 +559,8 @@
 
     $('resTotal').innerHTML = Math.round(total).toLocaleString('ko-KR') + '<small>원</small>';
     $('resSubTotal').textContent = '자재 ' + Math.round(material).toLocaleString('ko-KR') + '원 + 시공 '
-      + Math.round(labor).toLocaleString('ko-KR') + '원 + 철거 ' + Math.round(removal).toLocaleString('ko-KR') + '원';
+      + Math.round(labor).toLocaleString('ko-KR') + '원 + 철거 ' + Math.round(removal).toLocaleString('ko-KR') + '원'
+      + (baseboard ? ' + 걸레받이 ' + Math.round(baseboard).toLocaleString('ko-KR') + '원' : '');
     $('resExcl').textContent = exclusivePyeong.toFixed(1) + '평 (' + floorM2.toFixed(1) + '㎡)';
     $('resWallM2').textContent = withCeiling
       ? wallM2.toFixed(0) + '㎡ (천장 포함)'
@@ -553,8 +577,8 @@
     }
 
     if (floor) {
-      if (floorSel === 'jangpan') {
-        $('resFloorQty').textContent = '장판 ' + floor.meters + 'm (1.8m 폭)';
+      if (floorSel.indexOf('jangpan') === 0) {
+        $('resFloorQty').textContent = FLOOR[floorSel].name + ' ' + floor.meters + 'm (1.8m 폭)';
       } else {
         $('resFloorQty').textContent = '강마루 ' + floor.boxes + '박스';
       }
@@ -566,13 +590,14 @@
       $('rowFloorLabor').textContent = '—';
     }
     $('rowRemoval').textContent = removal ? won(removal) : '—';
+    $('rowBaseboard').textContent = baseboard ? won(baseboard) : '—';
     $('resMaterial').textContent = won(material);
-    $('resLaborTotal').textContent = won(labor + removal);
+    $('resLaborTotal').textContent = won(labor + removal + baseboard);
 
     // 같은 면적에서의 조합별 비교
     var jipji = wallpaperCost('jipji', wallM2, exclusivePyeong);
     var silk = wallpaperCost('silk', wallM2, exclusivePyeong);
-    var jang = floorCost('jangpan', floorM2, exclusivePyeong);
+    var jang = floorCost('jangpan22', floorM2, exclusivePyeong);
     var gang = floorCost('gangmaru', floorM2, exclusivePyeong);
     $('cmpJipji').textContent = won(jipji.total) + ' · ' + jipji.rolls + '롤';
     $('cmpSilk').textContent = won(silk.total) + ' · ' + silk.rolls + '롤';
@@ -581,7 +606,7 @@
 
     $('cmpJipji').style.fontWeight = (wallSel === 'jipji') ? '800' : '650';
     $('cmpSilk').style.fontWeight = (wallSel === 'silk') ? '800' : '650';
-    $('cmpJangpan').style.fontWeight = (floorSel === 'jangpan') ? '800' : '650';
+    $('cmpJangpan').style.fontWeight = (floorSel.indexOf('jangpan') === 0) ? '800' : '650';
     $('cmpGangmaru').style.fontWeight = (floorSel === 'gangmaru') ? '800' : '650';
 
     $('m2Hint').textContent = '㎡로 환산하면 ' + (pyeongIn * PYEONG_M2).toFixed(1) + '㎡'
@@ -591,7 +616,7 @@
       + (withCeiling ? ' + 천장' : '') + ' · 로스 포함 기준';
   }
 
-  ['pyeong', 'wallType', 'floorType', 'ceilCheck'].forEach(function (id) {
+  ['pyeong', 'wallType', 'floorType', 'ceilCheck', 'baseboardCheck'].forEach(function (id) {
     var el = $(id);
     el.addEventListener('input', calc);
     el.addEventListener('change', calc);

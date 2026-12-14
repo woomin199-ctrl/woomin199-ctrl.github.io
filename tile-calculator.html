@@ -41,7 +41,7 @@
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "inLanguage": "ko-KR",
-  "description": "욕실 평수, 타일 규격, 자재 등급, 로스율을 입력하면 필요 타일 박스 수량과 부자재, 예상 자재비·시공비를 계산합니다.",
+  "description": "욕실 평수, 타일 규격, 자재 등급, 로스율을 입력하면 필요 타일 박스 수량과 부자재, 자재비·타일 시공비·철거·방수까지 범위별로 계산합니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "isPartOf": { "@type": "WebSite", "name": "인테리어 계산소", "url": "https://woomin199-ctrl.github.io/" }
 }
@@ -56,7 +56,7 @@
     { "@type": "Question", "name": "로스율은 10%와 15% 중 무엇을 골라야 하나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "300각 규격으로 코너가 4개인 일반 욕실이면 10%면 충분합니다. 600×600 대형 타일이거나 배관·문턱 등 잘라 내는 부분이 많고, 타일을 대각선(헤링본·사선)으로 깔면 15~20%를 잡습니다." } },
     { "@type": "Question", "name": "타일 자재비에 시공비는 포함되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "계산기에서 '순수 자재비 합계'는 타일 박스와 부자재만 더한 금액입니다. 아래 '예상 총액'은 여기에 평당 시공 인건비를 더한 값이며, 철거·폐기물 처리·방수 공사는 포함되지 않습니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "계산기에서 '자재만'을 고르면 타일 박스와 부자재만 나옵니다. '타일 시공 포함'은 여기에 타일 기공 품값(평당 45만원, 욕실 한 칸 최소 60만원)을 더하고, '철거·방수까지'는 기존 타일 철거·폐기물(최소 25만원)과 액체방수 2회(최소 20만원)를 더합니다. 도기·수전·샤워부스·양중비는 어느 범위에도 포함되지 않습니다." } },
     { "@type": "Question", "name": "같은 타일을 나중에 추가로 살 수 있나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "타일은 생산 로트(색 번호)가 바뀌면 미세하게 색이 다릅니다. 시공 후 파손에 대비해 1~2박스를 남겨 두는 것이 좋고, 여유분은 로스율 안에 포함해 주문하는 편이 안전합니다." } }
   ]
@@ -99,8 +99,8 @@
     </nav>
     <h1>욕실·타일 자재비 계산기</h1>
     <p class="lead">
-      평수와 타일 규격만 넣으면 필요 박스 수량과 부자재, 예상 자재비가 바로 나옵니다.
-      벽과 바닥을 따로 계산하고, 파손·절단 여유분(로스율)까지 반영합니다.
+      평수와 타일 규격만 넣으면 필요 박스 수량과 부자재, 예상 비용이 바로 나옵니다.
+      <strong>자재만 / 타일 시공 포함 / 철거·방수까지 포함</strong>을 골라 볼 수 있고, 파손·절단 여유분(로스율)도 반영합니다.
     </p>
   </div>
 
@@ -180,18 +180,28 @@
             </select>
             <span class="field-sub">타일은 자르고 남은 조각을 다른 곳에 쓰기 어려워 면적보다 여유 있게 주문합니다.</span>
           </div>
+
+          <div class="field">
+            <span class="field-label" id="scopeLabel">어디까지 계산할까요</span>
+            <div class="segmented" role="tablist" aria-labelledby="scopeLabel">
+              <button type="button" role="tab" data-scope="material" aria-selected="false">자재만</button>
+              <button type="button" role="tab" data-scope="tile" aria-selected="true">타일 시공 포함</button>
+              <button type="button" role="tab" data-scope="full" aria-selected="false">철거·방수까지</button>
+            </div>
+            <span class="field-sub" id="scopeHint">타일 시공 포함: 자재·부자재 + 타일 기공 품값(평당 45만원, 최소 60만원)입니다. 철거·방수까지 고르면 기존 타일 철거·폐기물과 액체방수 2회를 더합니다.</span>
+          </div>
         </section>
 
         <div class="note-box mt-16">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
-          <p>벽 면적은 바닥 면적에서 역산한 둘레(정사각형 가정)로 계산하고, 문·환기창 자리 <b>1.8㎡</b>를 빼고 있습니다. 실제 치수와 다르면 수량이 조금 달라질 수 있습니다.</p>
+          <p>벽 면적은 바닥 면적에서 역산한 둘레(정사각형 가정)로 계산하고, 문·환기창 자리 <b>1.8㎡</b>를 빼고 있습니다. 실제 치수와 다르면 수량이 조금 달라질 수 있습니다. <b>도기(변기·세면기)·수전·샤워부스·환풍기, 양중비·주차비, 업체 이윤과 부가세는 어느 범위에도 포함되지 않습니다.</b></p>
         </div>
       </div>
 
       <div class="result-col">
         <section class="result-card" aria-labelledby="resultTitle" aria-live="polite">
           <div class="result-top">
-            <p class="label" id="resultTitle">예상 자재비 + 기본 시공비</p>
+            <p class="label" id="resultTitle">예상 타일 시공비</p>
             <p class="amount" id="resTotal">0<small>원</small></p>
             <p class="sub" id="resTotalSub">자재비 0원 + 인건비 0원</p>
           </div>
@@ -199,14 +209,16 @@
             <div class="kv"><span class="k">총 시공 면적 (벽+바닥)</span><span class="v" id="resArea">0㎡</span></div>
             <div class="kv"><span class="k">로스 포함 주문 면적</span><span class="v" id="resAreaLoss">0㎡</span></div>
             <div class="kv"><span class="k">필요 타일 박스</span><span class="v" id="resBox">0박스</span></div>
-            <div class="kv"><span class="k">부자재 (압착시멘트·줄눈·에폭시)</span><span class="v" id="resSub">0세트</span></div>
-            <div class="kv strong"><span class="k">순수 자재비 합계</span><span class="v" id="resMaterialCost">0원</span></div>
+            <div class="kv"><span class="k">부자재 (압착시멘트·줄눈·에폭시)</span><span class="v" id="resSub">0원</span></div>
+            <div class="kv strong"><span class="k">자재비 합계</span><span class="v" id="resMaterialCost">0원</span></div>
 
             <table class="mini-table" aria-label="계산 내역">
               <tbody>
                 <tr><td>타일</td><td id="rowTile">-</td></tr>
                 <tr><td>부자재</td><td id="rowSub">-</td></tr>
-                <tr><td>시공 인건비</td><td id="rowLabor">-</td></tr>
+                <tr><td>타일 시공비 (품값)</td><td id="rowLabor">-</td></tr>
+                <tr><td>철거·폐기물</td><td id="rowRemoval">-</td></tr>
+                <tr><td>방수 (액체 2회)</td><td id="rowWaterproof">-</td></tr>
               </tbody>
             </table>
           </div>
@@ -293,8 +305,8 @@
 
           <h2 id="materials">부자재는 무엇이고 왜 따로 계산하나</h2>
           <p>
-            타일만 사면 벽에 붙지 않습니다. 계산기의 부자재 세트는 5㎡당 1세트(약 15,000원) 기준으로 잡았고,
-            실제로는 아래 항목이 들어갑니다.
+            타일만 사면 벽에 붙지 않습니다. 계산기의 부자재는 <strong>타일 면적 ㎡당 4,000원</strong>
+            (1.5평 욕실 22.8㎡면 약 9만원)으로 잡았고, 실제로는 아래 항목이 들어갑니다.
           </p>
           <ul>
             <li><strong>압착시멘트 또는 타일본드</strong> — 타일을 벽에 붙이는 접착재. 5㎡당 1포(20kg) 정도 소요됩니다.</li>
@@ -305,6 +317,29 @@
           <p>
             견적서에 "부자재 별도"라고 적혀 있다면 위 항목이 얼마인지 확인하세요.
             자재비의 10~15% 수준이면 일반적이지만, 30%를 넘으면 항목을 따져 볼 필요가 있습니다.
+          </p>
+
+          <h2 id="scope">자재만·시공 포함·철거·방수, 어디까지 넣을까</h2>
+          <p>
+            “욕실 1칸 견적 150만원”과 “250만원”이 같은 욕실에서 나오는 이유는 대부분 <strong>범위</strong>가 다르기 때문입니다.
+            이 계산기의 세 가지 범위는 이렇게 나뉩니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>범위별 포함 항목 (2025~2026년 시중 시세)</caption>
+              <thead><tr><th>범위</th><th>포함하는 것</th><th>1.5평 기준 금액</th></tr></thead>
+              <tbody>
+                <tr><td>자재만</td><td>타일 박스 + 부자재(압착시멘트·줄눈·에폭시·실리콘)</td><td class="num">53만원 선</td></tr>
+                <tr><td>타일 시공 포함</td><td>자재 + 타일 기공 품값(평당 45만원, 최소 60만원)</td><td class="num">121만원 선</td></tr>
+                <tr><td>철거·방수까지</td><td>+ 기존 타일 철거·폐기물(최소 25만원) + 액체방수 2회(최소 20만원)</td><td class="num">166만원 선</td></tr>
+                <tr><td>여기에 별도</td><td>도기(반기·세면기)·수전·샤워부스·환풍기, 양중비·주차비, 업체 이윤·부가세</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            1.5평 욕실을 도기까지 포함해 통으로 맡기면 보통 250만~500만원이 됩니다.
+            타일 기공은 일당 35만~40만원에 부기공을 더해 45만~55만원을 부르는 경우가 많고,
+            욕실 한 칸은 반나절로 끝나도 하루를 비우므로 <strong>최소 60만원</strong> 아래로는 잘 내려가지 않습니다.
           </p>
 
           <h2 id="process">욕실 타일 공사는 며칠 걸릴까</h2>
@@ -318,8 +353,8 @@
 
           <h2 id="checklist">견적서에서 확인할 항목</h2>
           <ul class="checklist">
-            <li><b>철거비와 폐기물 처리비</b>가 포함되어 있는지 (보통 20~40만원)</li>
-            <li><b>방수 공사</b>가 별도인지, 액체방수 몇 회인지</li>
+            <li><b>철거비와 폐기물 처리비</b>가 포함되어 있는지 (욕실 한 칸 25만~40만원)</li>
+            <li><b>방수 공사</b>가 별도인지, 액체방수 몇 회인지 (보통 20만~35만원, 2~3회)</li>
             <li><b>부자재</b>가 자재비에 포함인지 별도인지</li>
             <li><b>양중비</b>(엘리베이터 없이 계단 운반)와 <b>주차비</b>가 붙는지</li>
             <li>타일 <b>로스율</b>과 여유분을 누가 부담하는지 (남은 타일 소유권)</li>
@@ -331,9 +366,10 @@
             <details class="qa">
               <summary>계산된 금액이 실제 견적과 2배 차이 납니다.</summary>
               <div class="a"><p>
-                계산기의 인건비는 평당 40만원(최소 50만원) 기준의 <strong>타일 시공만</strong> 반영한 값입니다.
-                실제 견적에는 철거, 방수, 폐기물 처리, 양중, 줄눈 마감이 더해지고, 여기에 업체 마진이 붙습니다.
-                욕실 하나 전체 공사비는 보통 250~500만원 선이며, 자재 등급과 철거 범위에 따라 크게 달라집니다.
+                계산기의 '철거·방수까지'는 타일 공사 범위만 계산한 값입니다. 이 값에 도기(변기·세면기)·수전·
+                샤워부스·환풍기, 양중비·주차비, 업체 이윤과 부가세가 더해지면 욕실 한 칸 전체 공사비는
+                보통 250만~500만원이 됩니다. 계산기가 166만원인데 견적이 300만원이라면 비싼 게 아니라
+                범위가 다른 것이니, 견적서에서 도기와 양중, 부가세가 들어 있는지 확인하세요.
               </p></div>
             </details>
             <details class="qa">
@@ -364,8 +400,9 @@
 
           <hr>
           <p class="small">
-            이 계산기의 단가는 2025~2026년 수도권 기준 일반 시공의 대략적인 범위입니다.
-            자재 등급·지역·현장 여건에 따라 달라지므로 계약 전 업체의 서면 견적을 기준으로 판단하세요.
+            이 계산기의 단가는 2025~2026년 시중 현장 견적(수도권·경상권) 기준 일반 시공의 대략적인 범위입니다.
+            타일 시공비는 기공 품값(일당 35만~40만원 + 부기공)을 평당으로 환산한 값이고, 철거·방수는 별도 항목으로 더했습니다.
+            자재 등급·지역·현장 여건(도기 해체 여부, 양중 조건)에 따라 달라지므로 계약 전 업체의 서면 견적을 기준으로 판단하세요.
           </p>
 
         </article>
@@ -377,6 +414,7 @@
             <li><a href="#loss-rate">로스율 10% vs 15%</a></li>
             <li><a href="#tile-size">타일 규격 비교</a></li>
             <li><a href="#materials">부자재 항목</a></li>
+            <li><a href="#scope">자재만·시공·철거 범위</a></li>
             <li><a href="#process">공사 기간</a></li>
             <li><a href="#checklist">견적서 체크리스트</a></li>
             <li><a href="#faq">자주 묻는 질문</a></li>
@@ -447,10 +485,18 @@
   };
 
   var TILE = {
-    '300':  { area: 1.44, name: '300×600각' },
-    '600':  { area: 1.44, name: '600×600각' },
-    '300s': { area: 0.99, name: '300×300각' }
+    '300':  { area: 1.44, name: '300×600각', std: 24000, lux: 43000 },
+    '600':  { area: 1.44, name: '600×600각', std: 32000, lux: 60000 },
+    '300s': { area: 0.99, name: '300×300각', std: 15000, lux: 26000 }
   };
+
+  var SUPPLY_PER_M2 = 4000;        // 압착시멘트·줄눈·에폭시·실리콘
+  var LABOR_PER_PYEONG = 450000;   // 타일 기공 품값 (일당 40만 + 부기공 여유)
+  var LABOR_MIN = 600000;          // 욕실 한 칸 최소 시공비
+  var REMOVAL_MIN = 250000, REMOVAL_PER_PYEONG = 150000;   // 철거·폐기물
+  var WATERPROOF_MIN = 200000, WATERPROOF_PER_PYEONG = 120000; // 액체방수 2회
+
+  var state = { scope: 'tile' };
 
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
@@ -463,6 +509,7 @@
     var tileKey = els.tileSize.value;
     var grade = els.grade.value;
     var lossRate = num(els.loss.value, 10) / 100;
+    var scope = state.scope;
 
     // 바닥 면적 (1평 = 3.3058㎡)
     var floorM2 = pyeong * PYEONG_M2;
@@ -478,34 +525,46 @@
 
     var boxArea = TILE[tileKey].area;
     var boxCount = Math.max(1, Math.ceil(orderM2 / boxArea));
-    var subCount = Math.max(1, Math.ceil(orderM2 / 5));
 
-    var boxPrice = (grade === 'luxury' || tileKey === '600') ? 52000 : 28000;
-    var subPrice = 15000;
-
+    var boxPrice = grade === 'luxury' ? TILE[tileKey].lux : TILE[tileKey].std;
     var tileCost = boxCount * boxPrice;
-    var subCost = subCount * subPrice;
+    var subCost = Math.round(orderM2 * SUPPLY_PER_M2);
     var materialCost = tileCost + subCost;
-    var laborCost = Math.max(500000, Math.round(pyeong * 400000));
-    var totalCost = materialCost + laborCost;
+
+    var labor = scope === 'material' ? 0 : Math.max(LABOR_MIN, Math.round(pyeong * LABOR_PER_PYEONG));
+    var removal = scope === 'full' ? Math.max(REMOVAL_MIN, Math.round(pyeong * REMOVAL_PER_PYEONG)) : 0;
+    var waterproof = scope === 'full' ? Math.max(WATERPROOF_MIN, Math.round(pyeong * WATERPROOF_PER_PYEONG)) : 0;
+    var totalCost = materialCost + labor + removal + waterproof;
 
     $('resArea').textContent = totalM2.toFixed(1) + '㎡ (' + (totalM2 / PYEONG_M2).toFixed(1) + '평)';
     $('resAreaLoss').textContent = orderM2.toFixed(1) + '㎡ (' + Math.round(lossRate * 100) + '% 포함)';
     $('resBox').textContent = boxCount + '박스';
-    $('resSub').textContent = '약 ' + subCount + '세트';
+    $('resSub').textContent = won(subCost);
     $('resMaterialCost').textContent = won(materialCost);
+
+    $('resultTitle').textContent = scope === 'material' ? '예상 타일 자재비 (타일·부자재)'
+      : scope === 'tile' ? '예상 타일 시공비 (자재+시공)'
+      : '예상 욕실 타일 공사비 (철거·방수 포함)';
 
     var totalText = Math.round(totalCost).toLocaleString('ko-KR');
     $('resTotal').innerHTML = totalText + '<small>원</small>';
-    $('resTotalSub').textContent = '자재비 ' + Math.round(materialCost).toLocaleString('ko-KR')
-      + '원 + 인건비 ' + Math.round(laborCost).toLocaleString('ko-KR') + '원';
+    $('resTotalSub').textContent = scope === 'material'
+      ? '자재 ' + Math.round(materialCost).toLocaleString('ko-KR') + '원 · 시공·철거 제외'
+      : '자재 ' + Math.round(materialCost).toLocaleString('ko-KR')
+        + '원 + 시공 ' + Math.round(labor).toLocaleString('ko-KR') + '원'
+        + (scope === 'full' ? ' + 철거 ' + Math.round(removal).toLocaleString('ko-KR')
+          + '원 + 방수 ' + Math.round(waterproof).toLocaleString('ko-KR') + '원' : '');
 
     $('rowTile').textContent = boxCount + '박스 × ' + boxPrice.toLocaleString('ko-KR') + '원 = ' + won(tileCost);
-    $('rowSub').textContent = subCount + '세트 × ' + subPrice.toLocaleString('ko-KR') + '원 = ' + won(subCost);
-    $('rowLabor').textContent = '평당 40만원 · 최소 50만원 = ' + won(laborCost);
+    $('rowSub').textContent = orderM2.toFixed(1) + '㎡ × 4,000원 = ' + won(subCost);
+    $('rowLabor').textContent = scope === 'material' ? '— (자재만)'
+      : '평당 45만원 · 최소 60만원 = ' + won(labor);
+    $('rowRemoval').textContent = scope === 'full' ? '최소 25만원 · 평당 15만원 = ' + won(removal) : '— (미포함)';
+    $('rowWaterproof').textContent = scope === 'full' ? '최소 20만원 · 평당 12만원 = ' + won(waterproof) : '— (미포함)';
 
     $('resBasis').textContent = TILE[tileKey].name + ' · '
-      + (grade === 'luxury' ? '고급형' : '실속형') + ' · 로스 ' + Math.round(lossRate * 100) + '% · 천장 ' + height + 'm 기준';
+      + (grade === 'luxury' ? '고급형' : '실속형') + ' · 로스 ' + Math.round(lossRate * 100) + '% · 천장 ' + height + 'm · '
+      + (scope === 'material' ? '자재만' : scope === 'tile' ? '타일 시공 포함' : '철거·방수 포함');
   }
 
   Object.keys(els).forEach(function (k) {
@@ -519,6 +578,21 @@
       els.pyeong.value = chip.getAttribute('data-pyeong');
       chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
       chip.setAttribute('aria-pressed', 'true');
+      calculate();
+    });
+  });
+
+  var scopeBtns = document.querySelectorAll('[data-scope]');
+  scopeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.scope = btn.getAttribute('data-scope');
+      scopeBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      btn.setAttribute('aria-selected', 'true');
+      $('scopeHint').textContent = state.scope === 'material'
+        ? '타일과 부자재만 계산합니다. 시공비·철거·방수는 빠지고, 직접 시공하거나 자재만 구매할 때 쓰는 금액입니다.'
+        : state.scope === 'full'
+          ? '자재·부자재 + 타일 기공 품값(평당 45만원, 최소 60만원) + 기존 타일 철거·폐기물 + 액체방수 2회까지 포함합니다.'
+          : '자재·부자재 + 타일 기공 품값(평당 45만원, 최소 60만원)입니다. 철거·방수는 빠져 있습니다.';
       calculate();
     });
   });
