@@ -621,7 +621,7 @@
     return K > 0 ? c / K : 0;
   }
   function sched(P, n, p, method) {
-    var out = { first: 0, last: 0, interest: 0, total: 0, at61: 0, inc: 0, inc2: 0 };
+    var out = { first: 0, last: 0, interest: 0, total: 0, at61: 0, inc: 0, inc2: 0, pay: [] };
     if (P <= 0 || n <= 0) return out;
     var bal = P, interest = 0, m, r, prev = -1, int = 0, payM = 0, pmt = 0, prin = P / n;
     var a = 0, d = 0, from = 1, rate1 = rateAt(p, 1);
