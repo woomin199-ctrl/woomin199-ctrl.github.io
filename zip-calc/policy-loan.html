@@ -484,9 +484,9 @@
     grad: '<b>체증식</b> — 첫 달을 이자 수준에서 시작해 매월 같은 금액씩 늘립니다. 첫 달 부담이 가장 적은 대신 <b>총이자가 가장 많습니다</b>. 선택 조건: 디딤돌은 만 40세 미만 근로소득자·만기 고정금리, 보금자리론은 만 39세 이하(50년 만기 불가), 신생아 특례는 신청 연령 제한이 없는 상품이라 40세 이상 가능 여부를 수탁은행에 확인하세요.'
   };
   var CHESUNG_COND = {
-    didimdol: '체증식은 접수일 기준 만 40세 미만 근로소득자가 만기 고정금리를 고를 때만 선택할 수 있습니다.',
-    bogeumjari: '체증식은 만 39세 이하 채무자만 선택할 수 있고, 50년 만기에는 쓸 수 없습니다(최장 40년).',
-    newborn: '체증식은 디딤돌과 같은 기준(만 40세 미만 근로소득자)으로 공시되어 있습니다. 신생아 특례는 신청 연령 제한이 없는 상품이라, 40세 이상도 선택할 수 있는지는 수탁은행에 확인하세요.'
+    didimdol: '접수일 기준 만 40세 미만 근로소득자가 만기 고정금리를 고를 때만 선택할 수 있습니다.',
+    bogeumjari: '만 39세 이하 채무자만 선택할 수 있고, 50년 만기에는 쓸 수 없습니다(최장 40년).',
+    newborn: '디딤돌과 같은 기준(만 40세 미만 근로소득자)으로 공시되어 있습니다. 신생아 특례는 신청 연령 제한이 없는 상품이라, 40세 이상도 선택할 수 있는지는 수탁은행에 확인하세요.'
   };
 
   function man(n) {
@@ -665,7 +665,7 @@
     var m = methodNow(), sc = p.sched[m];
     var s = Math.round(sc.first).toLocaleString('ko-KR') + '원';
     if (m === 'equal') {
-      s += '<small>' + p.term + '년 원리금균등 · 매월 동일' + (sc.at61 ? ' / 5년 후 ' + Math.round(sc.at61).toLocaleString('ko-KR') + '원' : '') + '</small>';
+      s += '<small>' + p.term + '년 원리금균등 · 매월 동일' + ((p.rates.length > 1 && sc.at61) ? ' / 5년 후 ' + Math.round(sc.at61).toLocaleString('ko-KR') + '원' : '') + '</small>';
     } else if (m === 'principal') {
       s += '<small>첫 달(가장 많음) → 마지막 달 ' + Math.round(sc.last).toLocaleString('ko-KR') + '원</small>';
     } else {
