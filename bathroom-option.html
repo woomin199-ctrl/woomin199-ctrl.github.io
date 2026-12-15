@@ -567,18 +567,22 @@
     $('resBasis').textContent = '1.5평 × ' + count + '칸 · ' + tile.label + ' · ' + fix.label + ' · '
       + mode.label + ' · 부가세 별도';
 
-    // 현장 주의사항
+    // 현장 주의사항 — 고른 옵션의 주의가 먼저 보이게 한다
     var warns = [];
+    if (els.optJolly.checked) warns.push('졸리컷은 45도 절단면의 유약이 얇아 모서리 파손이 잦습니다. 시공 후 모서리 보호재를 붙이고 연마재로 닦지 마세요.');
+    if (els.optRecessed.checked) warns.push('매립 수전은 타일 붙이기 전 배관 깊이·각도 실측이 필수입니다. 경량벽에는 시공할 수 없습니다.');
+    if (els.optJandai.checked) warns.push('젠다이는 방수 턱과 배수 위치를 먼저 잡아야 물이 고이지 않습니다. 타일 마감 순서도 젠다이부터입니다.');
+    if (els.optPartition.checked) warns.push('조적 파티션은 벽체 하중과 바닥 방수 턱을 함께 봐야 합니다. 배수 구배가 막히지 않게 위치를 정하세요.');
+    if (els.optPipe.checked) warns.push('배관 교체는 단수 시간이 필요합니다. 관리사무소 공지와 작업 시간을 미리 맞추세요.');
+    if (els.optLight.checked) warns.push('힘펠급 환풍기는 덕트 구경이 맞아야 풍량이 나옵니다. 기존 덕트가 좁으면 역류가 생깁니다.');
+    if (els.optDome.checked) warns.push('돔·우물천장은 층고와 조명 위치, 환풍기 덕트가 서로 간섭하지 않는지 확인해야 합니다.');
     if (state.mode === 'overlay') {
       warns.push('덧방은 기존 타일 들뜸을 확인해야 합니다. 벽 두께가 1~1.5cm 두꺼워져 수전·문틀·샤워부스가 어긋날 수 있고, 기존 방수층을 확인할 수 없어 누수 위험이 남습니다.');
     } else {
       warns.push('방수 양생은 24시간 이상 필요합니다. 양생을 줄이면 아래층 누수로 이어지고, 그 보수 비용은 욕실 공사비를 넘습니다.');
     }
-    if (els.optJolly.checked) warns.push('졸리컷은 45도 절단면의 유약이 얇아 모서리 파손이 잦습니다. 시공 후 모서리 보호재를 붙이고 연마재로 닦지 마세요.');
-    if (els.optRecessed.checked) warns.push('매립 수전은 타일 붙이기 전 배관 깊이·각도 실측이 필수입니다. 경량벽에는 시공할 수 없습니다.');
-    if (els.optPipe.checked) warns.push('배관 교체는 단수 시간이 필요합니다. 관리사무소 공지와 작업 시간을 미리 맞추세요.');
-    if (els.optLight.checked) warns.push('힘펠급 환풍기는 덕트 구경이 맞아야 풍량이 나옵니다. 기존 덕트가 좁으면 역류가 생깁니다.');
-    $('warnText').textContent = warns[0] + (warns.length > 1 ? ' 외 ' + (warns.length - 1) + '건은 아래 가이드에서 확인하세요.' : '');
+    $('warnText').textContent = warns.slice(0, 2).join(' ')
+      + (warns.length > 2 ? ' 외 ' + (warns.length - 2) + '건은 아래 가이드에서 확인하세요.' : '');
     $('warnText').title = warns.join(' / ');
   }
 
