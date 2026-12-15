@@ -44,6 +44,25 @@
     }
     var y = document.getElementById('year');
     if (y) y.textContent = new Date().getFullYear();
+
+    // 헤더 그룹 메뉴: 하나를 열면 다른 것은 닫고, 바깥을 누르거나 ESC를 누르면 닫는다.
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.nav-group'));
+    function closeAll(except) {
+      groups.forEach(function (g) { if (g !== except) g.removeAttribute('open'); });
+    }
+    groups.forEach(function (g) {
+      g.addEventListener('toggle', function () { if (g.open) closeAll(g); });
+    });
+    document.addEventListener('click', function (e) {
+      groups.forEach(function (g) {
+        if (g.open && !g.contains(e.target)) g.removeAttribute('open');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') closeAll(null);
+    });
+    // 메뉴 안의 링크로 이동한 뒤 브라우저 뒤로가기로 돌아왔을 때 열린 채 남지 않게 한다.
+    window.addEventListener('pageshow', function () { closeAll(null); });
   });
 
   var mq = window.matchMedia('(prefers-color-scheme: dark)');

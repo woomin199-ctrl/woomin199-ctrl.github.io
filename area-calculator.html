@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261214c">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
 <script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -79,16 +79,29 @@
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
       </span>
-      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 견적 · 공정</small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="tile-calculator.html">타일 자재비</a>
-      <a href="flooring-calculator.html">도배·장판</a>
-      <a href="wallpaper-calculator.html">벽지 소요량</a>
-      <a href="paint-calculator.html">페인트</a>
-      <a href="area-calculator.html" aria-current="page">평수 변환</a>
+      <details class="nav-group">
+        <summary>자재 계산기</summary>
+        <div class="menu">
+          <a href="tile-calculator.html">욕실·타일 자재비</a>
+          <a href="flooring-calculator.html">도배·장판·강마루</a>
+          <a href="wallpaper-calculator.html">벽지 소요량</a>
+          <a href="paint-calculator.html">페인트 소요량</a>
+          <a href="area-calculator.html" aria-current="page">평수 ↔ ㎡ 변환</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>견적·공정</summary>
+        <div class="menu">
+          <a href="estimate-checker.html">총견적 판독기</a>
+          <a href="bathroom-option.html">욕실 옵션 계산기</a>
+          <a href="schedule-planner.html">공사 일정표</a>
+          <a href="checklist.html">공정별 체크리스트</a>
+        </div>
+      </details>
       <a href="loan-calculator.html">대출·수수료</a>
-      <a href="checklist.html">체크리스트</a>
       <a href="tips.html">가이드</a>
       <a href="about.html">소개</a>
     </nav>
@@ -493,27 +506,34 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
         </span>
-        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 평수 · 대출</small></span>
+        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 견적 · 공정</small></span>
       </a>
       <p>인테리어 자재비와 평수, 대출·중개보수를 계산하는 무료 도구 모음입니다. 모든 기능은 로그인 없이 사용할 수 있습니다.</p>
     </div>
     <div class="footer-cols">
       <div>
-        <h4>계산기</h4>
+        <h4>자재 계산기</h4>
         <ul>
           <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
           <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
-          <li><a href="wallpaper-calculator.html">벽지 소요량·품값</a></li>
+          <li><a href="wallpaper-calculator.html">벽지 소요량</a></li>
           <li><a href="paint-calculator.html">페인트 도장 면적</a></li>
           <li><a href="area-calculator.html">평수 ↔ ㎡ 변환</a></li>
-          <li><a href="loan-calculator.html">대출 이자</a></li>
-          <li><a href="loan-calculator.html#fee">중개수수료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>견적·공정</h4>
+        <ul>
+          <li><a href="estimate-checker.html">총견적 판독기</a></li>
+          <li><a href="bathroom-option.html">욕실 옵션 계산기</a></li>
+          <li><a href="schedule-planner.html">공사 일정표</a></li>
+          <li><a href="checklist.html">공정별 체크리스트</a></li>
+          <li><a href="loan-calculator.html">대출·중개수수료</a></li>
         </ul>
       </div>
       <div>
         <h4>사이트</h4>
         <ul>
-          <li><a href="checklist.html">공정별 체크리스트</a></li>
           <li><a href="tips.html">인테리어 가이드</a></li>
           <li><a href="about.html">사이트 소개</a></li>
           <li><a href="privacy.html">개인정보처리방침</a></li>
@@ -533,7 +553,7 @@
   </div>
 </footer>
 
-<script src="assets/common.js?v=20261214c" defer></script>
+<script src="assets/common.js?v=20261215a" defer></script>
 <script>
 (function () {
   var M2_PER_PYEONG = 400 / 121; // 3.3057851239669...

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>총견적 판독기 — 올수리·부분수리 견적이 적정한지 바로 확인 | 인테리어 계산소</title>
+<meta name="description" content="평수와 공사 항목만 넣으면 공정별 예상 시세와 총 견적 범위가 나옵니다. 받은 견적서 금액을 넣으면 적정·주의(추가금 위험)·고가(과다 청구)를 판독하고, 양중비·폐기물·전기 증설 같은 숨은 비용까지 짚어 드립니다.">
+<meta name="keywords" content="인테리어 견적 판독, 올수리 견적, 부분수리 견적, 24평 인테리어 비용, 평당 인테리어 단가, 인테리어 추가금, 견적 비교, 인테리어 숨은 비용">
+<meta name="author" content="인테리어 계산소">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/estimate-checker.html">
+<meta name="theme-color" content="#0e7c6b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인테리어 계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="총견적 판독기 — 올수리·부분수리 견적 적정선 확인">
+<meta property="og:description" content="평수와 공사 항목으로 공정별 예상 시세와 총 견적 범위를 계산하고, 받은 견적서가 적정·저가(추가금 위험)·고가인지 판독합니다.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/estimate-checker.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인테리어 계산소 — 총견적 판독기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="총견적 판독기 — 올수리·부분수리 견적 적정선 확인">
+<meta name="twitter:description" content="평수와 공사 항목으로 예상 견적 범위를 뽑고, 받은 견적서가 적정한지 판독합니다.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "올수리·부분수리 총견적 판독기",
+  "url": "https://woomin199-ctrl.github.io/estimate-checker.html",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "평수·건물 연식·공사 항목을 입력하면 공정별 예상 시세와 총 견적 범위를 계산하고, 받은 견적서 금액을 적정·저가(추가금 위험)·고가로 판독합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "인테리어 계산소", "url": "https://woomin199-ctrl.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "24평 아파트 올수리 견적 3,500만원은 적정한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 말 기준 24평 구축 올수리(철거·도배·강마루·욕실 1칸·주방·샷시 전체·전기·필름)는 부가세 별도 3,100만~3,900만원 선입니다. 3,500만원이면 중급 사양의 정상 범위 안입니다. 다만 이 금액에 확장·욕실 2칸·수입 타일이 들어 있으면 오히려 낮은 견적이므로, 항목별 범위를 견적서와 대조해야 합니다." } },
+    { "@type": "Question", "name": "평당 70만원 견적은 싼 견적인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "올수리의 평당 단가만 보면 낮아 보이지만, 평당 금액에는 철거·폐기물·양중·보양·전기 증설·부가세가 들어 있는지가 빠져 있는 경우가 많습니다. 이 항목들이 빠진 견적은 공사 중 총액의 20~40%를 추가금으로 요구하는 전형적인 구조이므로, 평당 단가보다 포함 범위를 먼저 확인하세요." } },
+    { "@type": "Question", "name": "철거비와 폐기물 처리비는 원래 별도인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "업체마다 다르지만 정상적인 견적에는 철거·폐기물 반출·양중이 항목으로 들어 있습니다. 24평 기준 250만~350만원 수준입니다. 견적서에 이 항목이 없거나 '별도'로만 적혀 있으면 공사 시작 후 청구될 가능성이 큽니다." } },
+    { "@type": "Question", "name": "부가세 포함 견적과 별도 견적은 어떻게 비교하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "부가세 별도 견적에 10%를 더한 금액과 부가세 포함 견적을 비교해야 합니다. 3,000만원(별도)은 3,300만원(포함)과 같습니다. 이 계산기에서 견적서 기준을 '부가세 포함' 또는 '별도'로 선택하면 같은 기준으로 판독합니다." } },
+    { "@type": "Question", "name": "확장 공사비는 왜 이렇게 비싼가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "발코니 확장 1개소는 2026년 말 기준 600만~850만원입니다. 샷시 교체, 단열재 보강, 바닥·천장 마감, 난방 배관 이설, 전기 배선, 관리사무소 행위허가까지 한 번에 들어가기 때문입니다. 구조 검토가 필요한 경우 비용이 더 늘어납니다." } }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4158374258741071"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="인테리어 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 견적 · 공정</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <details class="nav-group">
+        <summary>자재 계산기</summary>
+        <div class="menu">
+          <a href="tile-calculator.html">욕실·타일 자재비</a>
+          <a href="flooring-calculator.html">도배·장판·강마루</a>
+          <a href="wallpaper-calculator.html">벽지 소요량</a>
+          <a href="paint-calculator.html">페인트 소요량</a>
+          <a href="area-calculator.html">평수 ↔ ㎡ 변환</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>견적·공정</summary>
+        <div class="menu">
+          <a href="estimate-checker.html" aria-current="page">총견적 판독기</a>
+          <a href="bathroom-option.html">욕실 옵션 계산기</a>
+          <a href="schedule-planner.html">공사 일정표</a>
+          <a href="checklist.html">공정별 체크리스트</a>
+        </div>
+      </details>
+      <a href="loan-calculator.html">대출·수수료</a>
+      <a href="tips.html">가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span aria-hidden="true">/</span><span>총견적 판독기</span>
+    </nav>
+    <h1>올수리·부분수리 총견적 판독기</h1>
+    <p class="lead">
+      평수와 공사 항목만 넣으면 <strong>공정별 예상 시세와 총 견적 범위</strong>가 나옵니다.
+      업체에서 받은 견적서 금액을 넣으면 <strong>적정 / 주의(추가금 위험) / 고가(과다 청구 의심)</strong>를 판독하고,
+      빠지기 쉬운 숨은 비용까지 짚어 드립니다.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+
+      <div class="calc-col">
+        <section class="panel" aria-labelledby="s1">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <h2 id="s1">우리 집 조건</h2>
+            <span class="hint">1평 = 3.3058㎡</span>
+          </div>
+
+          <div class="field">
+            <label for="pyeong">공급면적 (평)</label>
+            <div class="input-group">
+              <input type="number" id="pyeong" value="24" step="1" min="15" max="60" inputmode="numeric">
+              <span class="unit">평</span>
+            </div>
+            <div class="chips" role="group" aria-label="평수 빠른 선택">
+              <button class="chip" type="button" data-pyeong="18">18평</button>
+              <button class="chip" type="button" data-pyeong="24" aria-pressed="true">24평</button>
+              <button class="chip" type="button" data-pyeong="30">30평</button>
+              <button class="chip" type="button" data-pyeong="34">34평</button>
+              <button class="chip" type="button" data-pyeong="42">42평</button>
+            </div>
+            <span class="field-sub">도면의 공급면적을 기준으로 넣으세요. 전용면적으로 계산하면 실제 시공 면적보다 약 25~30% 작게 나옵니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="age">건물 연식·상태</label>
+            <select id="age">
+              <option value="old" selected>구축 — 15년 이상 (배관·전기 노후 가능)</option>
+              <option value="mid">준신축 — 5~14년</option>
+              <option value="new">신축 — 5년 이내</option>
+            </select>
+            <span class="field-sub">구축은 배관·배선 보수 여유분이 붙어 공사비가 6% 정도 높게 잡힙니다.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="s2">
+          <div class="panel-head">
+            <span class="step">2</span>
+            <h2 id="s2">공사 항목</h2>
+            <span class="hint">받은 견적서와 같게</span>
+          </div>
+
+          <div class="check-grid">
+            <label class="check"><input type="checkbox" id="chkDemo" checked>
+              <span><b>전체 철거·폐기물</b><br>기존 마감재 철거, 마대·폐기물 반출, 양중</span></label>
+            <label class="check"><input type="checkbox" id="chkWallFloor" checked>
+              <span><b>도배·바닥재</b><br>실크벽지(기존 철거 포함) + 강마루 시공</span></label>
+            <label class="check"><input type="checkbox" id="chkKitchen" checked>
+              <span><b>주방 싱크대</b><br>3m 기준, 상부장·인조대리석 상판·수전 포함</span></label>
+            <label class="check"><input type="checkbox" id="chkFilm" checked>
+              <span><b>필름·중문·도장</b><br>문 5짝 필름 + 중문 1개 + 몰딩 부분 도장</span></label>
+            <label class="check"><input type="checkbox" id="chkElec" checked>
+              <span><b>전기·조명</b><br>콘센트·스위치 증설, 분전반 정리, 조명 교체</span></label>
+            <label class="check"><input type="checkbox" id="chkExpand">
+              <span><b>확장·단열</b><br>발코니 1개소 확장(샷시·단열·마감 포함)</span></label>
+          </div>
+
+          <div class="field mt-16">
+            <label for="bath">욕실 공사</label>
+            <select id="bath">
+              <option value="0">욕실 없음 (도배·바닥만)</option>
+              <option value="1" selected>욕실 1칸 — 올철거·방수·타일·도기 기본</option>
+              <option value="2">욕실 2칸 — 1칸 옵션 기준 × 2</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="window">샷시(창호) 공사</label>
+            <select id="window">
+              <option value="none">샷시 없음</option>
+              <option value="part">부분 — 베란다 1곳, 방 1곳</option>
+              <option value="all" selected>전체 교체 — 평당 30만원 기준</option>
+            </select>
+          </div>
+
+          <div class="note-box mt-16">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
+            <p>모든 금액은 <b>철거·폐기물·양중·보양·부자재·현장 인건비·공과잡비를 포함한 현장 기준</b>입니다. 온라인에 흔한 '자재비만' 또는 '미끼 단가'가 아닙니다. 단가에는 2026년 말 시세 대비 <b>10~15% 여유분</b>을 얹어, 조금 넉넉하게 잡았습니다.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="s3">
+          <div class="panel-head">
+            <span class="step">3</span>
+            <h2 id="s3">받은 견적서 (선택)</h2>
+          </div>
+
+          <div class="field">
+            <label for="quote">업체에서 받은 총액</label>
+            <div class="input-group">
+              <input type="number" id="quote" step="10" min="0" max="100000" inputmode="numeric" placeholder="예: 3500">
+              <span class="unit">만원</span>
+            </div>
+            <span class="field-sub">비워 두면 예상 시세만 보여 드립니다. 금액을 넣으면 적정·주의·고가를 판독합니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="vat">견적서 금액 기준</label>
+            <select id="vat">
+              <option value="excl" selected>부가세 별도 (세금계산서 별도)</option>
+              <option value="incl">부가세 포함 (총액에 VAT 포함)</option>
+            </select>
+            <span class="field-sub">부가세 별도 견적은 10%를 더한 금액으로 바꿔 비교합니다.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col">
+        <section class="result-card" aria-labelledby="resultTitle" aria-live="polite">
+          <div class="result-top">
+            <p class="label" id="resultTitle">예상 적정 견적 (부가세 별도)</p>
+            <p class="amount" id="resTotal">0<small>만원</small></p>
+            <p class="sub" id="resTotalSub">적정 범위 0만 ~ 0만원</p>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span class="k">공급면적</span><span class="v" id="resArea">0평</span></div>
+            <div class="kv"><span class="k">건물 상태 계수</span><span class="v" id="resAge">—</span></div>
+            <div class="kv"><span class="k">선택 항목</span><span class="v" id="resCount">0개</span></div>
+            <div class="kv"><span class="k">공정 합계</span><span class="v" id="resSubtotal">0원</span></div>
+            <div class="kv"><span class="k">현장 관리·공과잡비 (6%)</span><span class="v" id="resMgmt">0원</span></div>
+            <div class="kv"><span class="k">부가세 포함 총액</span><span class="v" id="resVat">0원</span></div>
+
+            <div id="verdictWrap" hidden>
+              <div id="verdictBox"></div>
+              <div class="scale">
+                <div class="scale-track">
+                  <span class="scale-band" id="scaleBand" style="left:0;width:0"></span>
+                  <span class="scale-mark" id="scaleMark" style="left:0"></span>
+                </div>
+                <div class="scale-labels">
+                  <span id="scaleMin">0</span>
+                  <span id="scaleMax">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="hiddenBox"></div>
+
+            <table class="mini-table" aria-label="공정별 예상 금액">
+              <tbody id="breakdown">
+                <tr><td>계산 중</td><td>-</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-note">
+            <p id="resBasis">2026년 말 기준 · 부가세 별도 · 참고용 추정치</p>
+          </div>
+        </section>
+
+        <div class="note-box warn mt-16">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4.5 21 20H3z"/><path d="M12 10v4.5M12 17.2v.6"/></svg></span>
+          <p>이 판독은 <b>금액의 적정선</b>만 봅니다. 자재 등급·브랜드·현장 여건(엘리베이터 유무, 주차, 층수)은 견적서에서 직접 확인해야 합니다.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section guide">
+    <div class="wrap">
+      <div class="guide-grid">
+        <article class="prose">
+
+          <h2 id="why">평당 얼마라는 견적은 왜 비교가 안 될까</h2>
+          <p>
+            "24평 올수리 평당 80만원"과 "평당 130만원"은 같은 24평이라도 <strong>포함된 범위</strong>가 다릅니다.
+            견적서에서 실제로 큰 차이를 만드는 항목은 자재 단가가 아니라 이런 것들입니다.
+          </p>
+          <ul>
+            <li><strong>철거·폐기물·양중</strong> — 24평 기준 250만~350만원. 이게 빠진 견적은 공사 중 반드시 청구됩니다.</li>
+            <li><strong>전기 증설</strong> — 콘센트·조명 위치를 바꾸면 배선 공사가 붙습니다. 250만~380만원.</li>
+            <li><strong>부가세</strong> — 별도 견적은 총액의 10%가 더 붙습니다.</li>
+            <li><strong>부자재·보양·마감재</strong> — 실리콘, 걸레받이, 문턱, 바닥 보양. 항목으로 적히지 않으면 나중에 붙습니다.</li>
+          </ul>
+          <p>
+            그래서 이 계산기는 <strong>평당 단가 하나로 계산하지 않습니다.</strong> 공사를 항목으로 쪼개고, 각 항목에 철거·폐기물·인건비·
+            공과잡비를 포함한 단가를 넣었습니다.
+          </p>
+
+          <h2 id="price-table">2026년 말 기준 공정별 단가표</h2>
+          <p>아래 단가는 수도권·경상권 중급 사양 현장 기준이고, 부가세 별도입니다. 계산기에는 이 값에 여유분을 얹어 적용했습니다.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>공정별 시세 (2026년 말, 부가세 별도)</caption>
+              <thead><tr><th>공정</th><th>기준</th><th class="num">단가</th><th class="num">24평 기준</th></tr></thead>
+              <tbody>
+                <tr><td>전체 철거·폐기물</td><td>평당 (최소 180만원)</td><td class="num">13만원</td><td class="num">312만원</td></tr>
+                <tr><td>도배 (실크·철거 포함)</td><td>평당 (최소 150만원)</td><td class="num">13.5만원</td><td class="num">324만원</td></tr>
+                <tr><td>바닥재 (강마루)</td><td>평당 (최소 150만원)</td><td class="num">15만원</td><td class="num">360만원</td></tr>
+                <tr><td>욕실 1칸</td><td>올철거·방수·타일·도기 기본</td><td class="num">350만원</td><td class="num">350만원</td></tr>
+                <tr><td>주방 싱크대</td><td>3m, 상부장·상판·수전 포함</td><td class="num">480만원</td><td class="num">480만원</td></tr>
+                <tr><td>샷시 전체</td><td>평당 (최소 500만원)</td><td class="num">30만원</td><td class="num">720만원</td></tr>
+                <tr><td>샷시 부분</td><td>베란다 1곳 + 방 1곳</td><td class="num">340만원</td><td class="num">340만원</td></tr>
+                <tr><td>필름·중문·도장</td><td>문 5짝 + 중문 + 몰딩</td><td class="num">270만원</td><td class="num">270만원</td></tr>
+                <tr><td>전기·조명</td><td>콘센트·스위치·분전반·조명</td><td class="num">300만원</td><td class="num">300만원</td></tr>
+                <tr><td>확장·단열 1개소</td><td>샷시·단열·마감 포함</td><td class="num">700만원</td><td class="num">700만원</td></tr>
+                <tr><td>현장 관리·공과잡비</td><td>공정 합계의 6%</td><td class="num">6%</td><td class="num">187만원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">구축(15년 이상)은 배관·배선 보수 여유분으로 6%가 더 붙고, 신축(5년 이내)은 5%가 빠집니다.</p>
+
+          <h2 id="total-table">평수별 총액 감각</h2>
+          <p>계산기와 같은 기준으로 뽑은 금액대입니다. 부가세 별도, 구축(15년 이상) 기준입니다.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>평수·규모별 예상 총액 (2026년 말, 부가세 별도)</caption>
+              <thead><tr><th>평수</th><th class="num">도배·바닥 부분수리</th><th class="num">욕실 포함 중간수리</th><th class="num">올수리 (샷시·주방 포함)</th></tr></thead>
+              <tbody>
+                <tr><td>18평</td><td class="num">580만원</td><td class="num">1,240만원</td><td class="num">3,030만원</td></tr>
+                <tr><td>24평</td><td class="num">760만원</td><td class="num">1,510만원</td><td class="num">3,500만원</td></tr>
+                <tr><td>30평</td><td class="num">960만원</td><td class="num">1,790만원</td><td class="num">3,990만원</td></tr>
+                <tr><td>40평</td><td class="num">1,280만원</td><td class="num">2,260만원</td><td class="num">4,790만원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            여기에 <strong>확장 1개소(700만원)</strong>, <strong>욕실 2칸(+350만원)</strong>, 수입 타일·원목마루 같은 등급 상향이 더해지면
+            올수리는 5,000만원을 넘어갑니다. 반대로 이 금액대보다 30% 이상 낮은 견적은 아래 항목이 빠졌을 가능성이 큽니다.
+          </p>
+
+          <h2 id="verdict">적정·주의·고가, 무엇을 기준으로 판독하나</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>판독 구간</caption>
+              <thead><tr><th>판독</th><th>기준</th><th>뜻</th></tr></thead>
+              <tbody>
+                <tr><td><strong>적정</strong></td><td>예상 범위 안</td><td>중급 사양 기준 정상 금액. 포함 범위만 대조하면 됩니다.</td></tr>
+                <tr><td><strong>주의 (낮음)</strong></td><td>범위 하한의 85%~100%</td><td>자재 등급을 낮췄거나 항목이 빠졌을 수 있습니다.</td></tr>
+                <tr><td><strong>주의 (저가)</strong></td><td>범위 하한의 85% 미만</td><td>철거·폐기물·양중이 빠진 전형적인 미끼 견적. 추가금 위험이 큽니다.</td></tr>
+                <tr><td><strong>고가 (높음)</strong></td><td>범위 상한의 100~115%</td><td>등급 상향이나 추가 공정이 있을 수 있습니다.</td></tr>
+                <tr><td><strong>고가 (과다)</strong></td><td>범위 상한의 115% 초과</td><td>같은 범위라면 과다 청구를 의심하세요.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            범위는 항목별 단가의 <strong>-8% ~ +12%</strong>로 잡습니다. 지역·층수·엘리베이터 유무·주차 조건에 따라 실제 단가가 흔들리기 때문입니다.
+            판독 결과는 "이 금액이면 이상하다"를 알려 주는 신호이고, 최종 판단은 항목별 견적서 대조로 해야 합니다.
+          </p>
+
+          <h2 id="hidden">빠지기 쉬운 숨은 비용</h2>
+          <ul class="checklist">
+            <li><b>양중비</b> — 엘리베이터를 못 쓰거나 보양이 필요하면 층당·자재당 붙습니다. 샷시·타일·싱크대에서 40만~80만원.</li>
+            <li><b>폐기물 처리비</b> — 마대·스티로폼·타일 조각. 24평 기준 30만~60만원. 철거비에 포함인지 따로인지 확인하세요.</li>
+            <li><b>보양비</b> — 엘리베이터·복도·문 보양. 10만~30만원, 관리사무소 요구 사항인 경우가 많습니다.</li>
+            <li><b>전기 증설</b> — 콘센트 추가만 해도 1구당 3만~5만원, 분전반 교체는 80만~200만원.</li>
+            <li><b>노후 배관 교체</b> — 20년 넘은 구축은 급수·배수관 교체가 필요할 수 있습니다. 60만~150만원.</li>
+            <li><b>곰팡이·누수 보수</b> — 철거 후에야 보입니다. 50만~200만원. 계약서에 "노출 하자 별도 협의" 문구가 있는지 확인하세요.</li>
+            <li><b>가스 배관 이설</b> — 싱크대 위치를 바꾸면 필수. 30만~80만원.</li>
+            <li><b>부가세</b> — 별도 견적은 총액의 10%. 3,500만원 견적이면 350만원입니다.</li>
+          </ul>
+
+          <h2 id="check">견적서에서 반드시 확인할 7가지</h2>
+          <ol>
+            <li><strong>철거·폐기물·양중이 항목으로</strong> 적혀 있는지 (묶음 처리라고만 적힌 경우 범위를 물어보세요)</li>
+            <li><strong>부가세 포함 여부</strong> — 총액 옆에 "VAT 별도"가 있는지</li>
+            <li><strong>자재 등급·브랜드</strong> — 타일 규격·등급, 벽지 품번, 마루 브랜드, 도기 모델명</li>
+            <li><strong>전기·설비 공사 범위</strong> — 콘센트 개수, 조명 개수, 분전반 교체 여부</li>
+            <li><strong>방수 횟수와 양생 기간</strong> — 액체방수 2회 이상, 양생 24시간</li>
+            <li><strong>추가금 조건</strong> — "노출 하자" 발생 시 정산 방법, 단가표를 미리 받아 두세요</li>
+            <li><strong>공사 기간과 지체상금</strong> — 하루당 얼마인지 적혀 있어야 일정이 지켜집니다</li>
+          </ol>
+          <p>
+            계약서 문구는 <a href="checklist.html">공정별 하자 예방 체크리스트</a>에 예시로 정리해 두었습니다.
+            공사 순서와 기간은 <a href="schedule-planner.html">공사 일정표 생성기</a>에서 날짜로 뽑아 볼 수 있습니다.
+          </p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq">
+            <details class="qa">
+              <summary>계산 결과보다 견적이 500만원 비쌉니다. 바가지인가요?</summary>
+              <div class="a"><p>
+                항목을 같은 조합으로 넣었는지 먼저 확인하세요. 확장 1개소(700만원), 욕실 1칸 추가(350만원),
+                샷시 전체 교체(24평 720만원)가 견적에만 들어 있으면 계산기와 차이가 크게 납니다.
+                조합이 같다면 자재 등급(수입 타일·원목마루·수입 도기)과 층수·양중 조건을 확인해 보세요.
+                등급이 같고 조합도 같은데 15% 이상 높다면 다른 업체 견적과 비교하는 것이 좋습니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>싼 견적을 받았는데 계약해도 될까요?</summary>
+              <div class="a"><p>
+                총액이 낮은 것 자체가 문제는 아닙니다. 문제는 <strong>무엇이 빠졌는지 모른 채 계약하는 것</strong>입니다.
+                철거·폐기물·양중·전기 증설·부가세가 견적서에 있는지 확인하고, 없으면 "이 항목은 포함인가요,
+                나중에 별도인가요"를 서면으로 답받으세요. 그 답이 없으면 공사 중 총액의 20~40%가 추가되는 경우가 흔합니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>부분수리만 할 때도 철거비가 붙나요?</summary>
+              <div class="a"><p>
+                붙습니다. 도배는 기존 벽지를 뜯어내는 철거가, 마루는 기존 바닥재 해체와 폐기물 반출이 필요합니다.
+                이 계산기의 도배·바닥재 단가에는 기존 마감재 철거가 포함되어 있고,
+                '전체 철거·폐기물' 항목은 욕실·주방까지 포함한 <strong>전체 철거</strong>일 때만 체크하시면 됩니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>평수를 전용면적으로 넣으면 어떻게 되나요?</summary>
+              <div class="a"><p>
+                실제 시공 면적보다 작게 나옵니다. 24평(공급) 아파트의 전용면적은 보통 18평 안팎이라,
+                전용면적으로 넣으면 견적이 25~30% 낮게 계산됩니다.
+                <a href="area-calculator.html">평수 계산기</a>에서 ㎡를 평으로 바꿔 공급면적 기준으로 넣으세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>이 금액에 가구·가전도 포함되나요?</summary>
+              <div class="a"><p>
+                포함되지 않습니다. 붙박이장·신발장 같은 목공 가구, 에어컨·냉장고 같은 가전, 커튼·블라인드는
+                별도입니다. 붙박이장은 1m당 50만~90만원, 시스템에어컨은 1대당 250만~400만원으로 따로 잡으세요.
+              </p></div>
+            </details>
+          </div>
+
+          <hr>
+          <p class="small">
+            이 계산기의 단가는 2026년 말 수도권·경상권 중급 사양 현장 견적을 기준으로, 철거·폐기물·양중·보양·부자재·인건비·
+            공과잡비를 포함해 잡았습니다. 실제 시세보다 10~15% 넉넉하게 설정했기 때문에, 계산 결과가 조금 높게 나오는 것이 정상입니다.
+            최종 금액은 업체의 서면 견적과 현장 실측을 기준으로 판단하세요.
+          </p>
+
+        </article>
+
+        <aside class="toc" aria-label="목차">
+          <h3>이 페이지 목차</h3>
+          <ol>
+            <li><a href="#why">평당 견적이 비교 안 되는 이유</a></li>
+            <li><a href="#price-table">공정별 단가표</a></li>
+            <li><a href="#total-table">평수별 총액 감각</a></li>
+            <li><a href="#verdict">판독 기준</a></li>
+            <li><a href="#hidden">숨은 비용 8가지</a></li>
+            <li><a href="#check">견적서 확인 7항목</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 견적 · 공정</small></span>
+      </a>
+      <p>인테리어 자재비와 평수, 견적 판독과 공사 일정까지 계산하는 무료 도구 모음입니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>자재 계산기</h4>
+        <ul>
+          <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
+          <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
+          <li><a href="wallpaper-calculator.html">벽지 소요량</a></li>
+          <li><a href="paint-calculator.html">페인트 도장 면적</a></li>
+          <li><a href="area-calculator.html">평수 ↔ ㎡ 변환</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>견적·공정</h4>
+        <ul>
+          <li><a href="estimate-checker.html">총견적 판독기</a></li>
+          <li><a href="bathroom-option.html">욕실 옵션 계산기</a></li>
+          <li><a href="schedule-planner.html">공사 일정표</a></li>
+          <li><a href="checklist.html">공정별 체크리스트</a></li>
+          <li><a href="loan-calculator.html">대출·중개수수료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="tips.html">인테리어 가이드</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li><a href="mailto:woomin199@gmail.com">woomin199@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 인테리어 계산소. 모든 계산 결과는 참고용 추정치입니다.</p>
+    <p>표시된 금액은 실제 견적·계약 조건과 다를 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js?v=20261215a" defer></script>
+<script>
+(function () {
+  var PYEONG_M2 = 3.3058;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    pyeong: $('pyeong'), age: $('age'), bath: $('bath'), window: $('window'),
+    vat: $('vat'), quote: $('quote'),
+    chkDemo: $('chkDemo'), chkWallFloor: $('chkWallFloor'), chkKitchen: $('chkKitchen'),
+    chkFilm: $('chkFilm'), chkElec: $('chkElec'), chkExpand: $('chkExpand')
+  };
+
+  // 2026년 말 수도권·경상권 중급 사양 기준 (철거·폐기물·양중·부자재·인건비 포함, 여유분 반영)
+  var AGE = {
+    old: { label: '구축 15년 이상', factor: 1.06 },
+    mid: { label: '준신축 5~14년', factor: 1.00 },
+    new: { label: '신축 5년 이내', factor: 0.95 }
+  };
+  var RATE = { demo: 130000, wall: 135000, floor: 150000, windowAll: 300000 };
+  var FIX = {
+    demoMin: 1800000, wallMin: 1500000, floorMin: 1500000, windowAllMin: 5000000,
+    bath: 3500000, kitchen: 4800000, windowPart: 3400000,
+    film: 2700000, elec: 3000000, expand: 7000000
+  };
+  var MGMT_RATE = 0.06;   // 현장 관리·공과잡비
+  var LOW_MUL = 0.92, HIGH_MUL = 1.12;
+
+  var HIDDEN = [
+    { key: 'always', text: '부가세 10% — 견적서에 "VAT 별도"라면 총액이 10% 늘어납니다.', amount: '총액의 10%' },
+    { key: 'always', text: '보양비 — 엘리베이터·복도·문 보양. 관리사무소가 요구하는 경우가 많습니다.', amount: '10만~30만원' },
+    { key: 'demo', text: '폐기물 처리비 — 마대·스티로폼·타일 조각 반출. 철거비 포함인지 확인하세요.', amount: '30만~60만원' },
+    { key: 'demo', text: '양중비 — 엘리베이터 사용 불가·자재 대형일 때 층별로 붙습니다.', amount: '40만~80만원' },
+    { key: 'old', text: '노후 배관 교체 — 20년 넘은 구축은 급수·배수관 교체가 필요할 수 있습니다.', amount: '60만~150만원' },
+    { key: 'old', text: '분전반·배선 교체 — 전기 용량이 부족하면 증설 공사가 붙습니다.', amount: '80만~200만원' },
+    { key: 'old', text: '곰팡이·누수 보수 — 철거 후에야 보입니다. 계약서에 정산 조건을 넣으세요.', amount: '50만~200만원' },
+    { key: 'bath', text: '욕실 배관·방수 보강 — 배관 위치를 바꾸면 추가됩니다.', amount: '40만~90만원' },
+    { key: 'window', text: '창틀 주변 방수·도장 — 샷시 교체 후 실리콘·도장 마감이 붙습니다.', amount: '20만~40만원' },
+    { key: 'window', text: '샷시 자재 양중 — 대형 유리·프레임은 인력 운반이 필요합니다.', amount: '40만~80만원' },
+    { key: 'kitchen', text: '가스 배관 이설 — 싱크대 위치를 바꾸면 필수입니다.', amount: '30만~80만원' },
+    { key: 'kitchen', text: '상판 연장·후드 덕트 — 3m가 넘으면 자재비가 늘어납니다.', amount: '20만~50만원' },
+    { key: 'expand', text: '행위허가·구조 검토 — 발코니 확장은 관리사무소 허가와 구조 검토가 필요합니다.', amount: '30만~80만원' },
+    { key: 'elec', text: '전기 증설 — 콘센트 1구당 3만~5만원, 조명 위치 변경 시 배선 추가.', amount: '구당 3만~5만원' },
+    { key: 'film', text: '문 초과분 — 5짝 기준이므로 문이 더 많으면 1짝당 추가됩니다.', amount: '1짝 20만~25만원' }
+  ];
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function man(n) { return Math.round(n / 10000).toLocaleString('ko-KR'); }
+  function round10(n) { return Math.round(n / 100000) * 100000; }
+
+  function buildItems() {
+    var p = Math.min(60, Math.max(15, num(els.pyeong.value, 24)));
+    var f = AGE[els.age.value].factor;
+    var bath = parseInt(els.bath.value, 10) || 0;
+    var win = els.window.value;
+    var raw = [];
+
+    if (els.chkDemo.checked) {
+      raw.push({ key: 'demo', label: '전체 철거·폐기물', amount: Math.max(FIX.demoMin, p * RATE.demo) });
+    }
+    if (els.chkWallFloor.checked) {
+      raw.push({ key: 'wall', label: '도배 (실크·철거 포함)', amount: Math.max(FIX.wallMin, p * RATE.wall) });
+      raw.push({ key: 'floor', label: '바닥재 (강마루)', amount: Math.max(FIX.floorMin, p * RATE.floor) });
+    }
+    if (bath > 0) {
+      raw.push({ key: 'bath', label: '욕실 ' + bath + '칸 (올철거·방수·타일)', amount: bath * FIX.bath });
+    }
+    if (els.chkKitchen.checked) {
+      raw.push({ key: 'kitchen', label: '주방 싱크대 (3m 기준)', amount: FIX.kitchen });
+    }
+    if (win === 'all') {
+      raw.push({ key: 'window', label: '샷시 전체 교체', amount: Math.max(FIX.windowAllMin, p * RATE.windowAll) });
+    } else if (win === 'part') {
+      raw.push({ key: 'window', label: '샷시 부분 (베란다+방 1곳)', amount: FIX.windowPart });
+    }
+    if (els.chkFilm.checked) {
+      raw.push({ key: 'film', label: '필름·중문·도장', amount: FIX.film });
+    }
+    if (els.chkElec.checked) {
+      raw.push({ key: 'elec', label: '전기·조명', amount: FIX.elec });
+    }
+    if (els.chkExpand.checked) {
+      raw.push({ key: 'expand', label: '확장·단열 1개소', amount: FIX.expand });
+    }
+
+    var items = raw.map(function (it) {
+      var mid = round10(it.amount * f);
+      return {
+        key: it.key, label: it.label, mid: mid,
+        low: round10(mid * LOW_MUL), high: round10(mid * HIGH_MUL)
+      };
+    });
+    return { pyeong: p, factor: f, bath: bath, win: win, items: items };
+  }
+
+  function sum(items, field) {
+    return items.reduce(function (a, it) { return a + it[field]; }, 0);
+  }
+
+  function judge(qa, low, high) {
+    var mid = (low + high) / 2;
+    var ratio = mid > 0 ? qa / mid : 0;
+    if (qa < low * 0.85) return { kind: 'low', ratio: ratio, base: low };
+    if (qa < low) return { kind: 'slightLow', ratio: ratio, base: low };
+    if (qa <= high) return { kind: 'ok', ratio: ratio, base: mid };
+    if (qa <= high * 1.15) return { kind: 'slightHigh', ratio: ratio, base: high };
+    return { kind: 'high', ratio: ratio, base: high };
+  }
+
+  function verdictHtml(res, qa, lowCmp, highCmp) {
+    var j = judge(qa, lowCmp, highCmp);
+    var pct = Math.round((j.ratio - 1) * 100);
+    var pctText = (pct > 0 ? '+' : '') + pct + '%';
+    var gap = Math.abs(qa - j.base);
+    var html = '';
+
+    if (j.kind === 'ok') {
+      html += '<div class="verdict ok"><span class="badge">적정</span><div>';
+      html += '<h4>예상 범위 안입니다 <span class="diff">(중간값 대비 ' + pctText + ')</span></h4>';
+      html += '<p>중급 사양 기준으로 정상 금액대입니다. 이제 <b>무엇이 포함됐는지</b>만 대조하면 됩니다 — 철거·폐기물·양중·부가세가 항목으로 적혀 있는지 확인하세요.</p>';
+      html += '</div></div>';
+    } else if (j.kind === 'slightLow') {
+      html += '<div class="verdict warn"><span class="badge">주의 · 약간 낮음</span><div>';
+      html += '<h4>예상 하한보다 ' + man(gap) + '만원 낮습니다 <span class="diff">(' + pctText + ')</span></h4>';
+      html += '<p>자재 등급을 낮췄거나(합지벽지·장판·국산 기본 도기) 항목이 빠졌을 수 있습니다. 견적서에 <b>철거·폐기물·양중·부가세</b>가 있는지 확인하세요.</p>';
+      html += '</div></div>';
+    } else if (j.kind === 'low') {
+      html += '<div class="verdict warn"><span class="badge">주의 · 저가</span><div>';
+      html += '<h4>예상 하한보다 ' + man(gap) + '만원 낮습니다 <span class="diff">(' + pctText + ')</span></h4>';
+      html += '<p>이 금액대로라면 <b>철거·폐기물·양중·전기 증설</b> 같은 필수 항목이 빠졌을 가능성이 큽니다. 계약 후 총액의 20~40%를 추가금으로 요구하는 전형적인 구조입니다. 아래 누락 점검 항목을 견적서와 하나씩 대조하세요.</p>';
+      html += '</div></div>';
+    } else if (j.kind === 'slightHigh') {
+      html += '<div class="verdict high"><span class="badge">주의 · 약간 높음</span><div>';
+      html += '<h4>예상 상한보다 ' + man(gap) + '만원 높습니다 <span class="diff">(' + pctText + ')</span></h4>';
+      html += '<p>수입 타일·원목마루·수입 도기 같은 등급 상향이나, 계산기에 넣지 않은 공정(확장·욕실 추가·붙박이장)이 포함됐을 수 있습니다. 항목별 단가를 확인해 보세요.</p>';
+      html += '</div></div>';
+    } else {
+      html += '<div class="verdict high"><span class="badge">고가 · 과다 의심</span><div>';
+      html += '<h4>예상 상한보다 ' + man(gap) + '만원 높습니다 <span class="diff">(' + pctText + ')</span></h4>';
+      html += '<p>같은 범위·같은 등급이라면 과다 청구를 의심할 수 있습니다. 항목별로 쪼갠 견적을 다시 요청하고, 다른 업체 견적과 비교하세요. 등급 상향이 포함돼 있다면 어떤 자재인지 서면으로 확인하세요.</p>';
+      html += '</div></div>';
+    }
+
+    return html;
+  }
+
+  // 이 구성에서 빠지기 쉬운 비용 (견적 금액을 넣지 않아도 보여 준다)
+  function hiddenHtml(res) {
+    var keys = { always: true };
+    if (els.chkDemo.checked) keys.demo = true;
+    if (els.age.value === 'old') keys.old = true;
+    if (res.bath > 0) keys.bath = true;
+    if (res.win !== 'none') keys.window = true;
+    if (els.chkKitchen.checked) keys.kitchen = true;
+    if (els.chkExpand.checked) keys.expand = true;
+    if (els.chkElec.checked) keys.elec = true;
+    if (els.chkFilm.checked) keys.film = true;
+
+    var picked = HIDDEN.filter(function (h) { return keys[h.key]; });
+    var html = '<div class="verdict"><div style="width:100%">';
+    html += '<h4 style="margin-bottom:6px">이 구성에서 빠지기 쉬운 비용</h4>';
+    html += '<ul class="checklist" style="gap:6px">';
+    picked.slice(0, 6).forEach(function (h) {
+      html += '<li style="padding:8px 12px 8px 36px"><b>' + h.amount + '</b> — ' + h.text + '</li>';
+    });
+    html += '</ul></div></div>';
+    return html;
+  }
+
+  function calculate() {
+    var res = buildItems();
+    var items = res.items;
+
+    var subMid = sum(items, 'mid');
+    var mgmtMid = round10(subMid * MGMT_RATE);
+    var totalMid = subMid + mgmtMid;
+
+    var subLow = sum(items, 'low');
+    var lowTotal = subLow + round10(subLow * MGMT_RATE);
+    var subHigh = sum(items, 'high');
+    var highTotal = subHigh + round10(subHigh * MGMT_RATE);
+
+    $('resArea').textContent = res.pyeong + '평 (' + (res.pyeong * PYEONG_M2).toFixed(1) + '㎡)';
+    $('resAge').textContent = AGE[els.age.value].label + ' ×' + res.factor.toFixed(2);
+    $('resCount').textContent = items.length + '개';
+    $('resSubtotal').textContent = won(subMid);
+    $('resMgmt').textContent = won(mgmtMid);
+    $('resVat').textContent = won(totalMid * 1.1);
+
+    if (items.length === 0) {
+      $('resTotal').innerHTML = '0<small>만원</small>';
+      $('resTotalSub').textContent = '공사 항목을 하나 이상 선택하세요';
+      $('breakdown').innerHTML = '<tr><td>선택된 항목 없음</td><td>—</td></tr>';
+      $('verdictWrap').hidden = true;
+      $('hiddenBox').innerHTML = '';
+      $('resBasis').textContent = '2026년 말 기준 · 부가세 별도 · 참고용 추정치';
+      return;
+    }
+
+    $('resTotal').innerHTML = man(totalMid) + '<small>만원</small>';
+    $('resTotalSub').textContent = '적정 범위 ' + man(lowTotal) + '만 ~ ' + man(highTotal) + '만원 (부가세 별도)';
+
+    var rows = '';
+    items.forEach(function (it) {
+      rows += '<tr><td>' + it.label + '</td><td>' + man(it.low) + '~' + man(it.high) + '만</td></tr>';
+    });
+    rows += '<tr><td>현장 관리·공과잡비 6%</td><td>' + man(mgmtMid) + '만</td></tr>';
+    rows += '<tr><td><b>부가세 별도 합계</b></td><td><b>' + man(totalMid) + '만</b></td></tr>';
+    $('breakdown').innerHTML = rows;
+
+    $('resBasis').textContent = res.pyeong + '평 · ' + AGE[els.age.value].label + ' · ' + items.length + '개 항목 · 2026년 말 기준(여유분 포함) · 부가세 별도';
+    $('hiddenBox').innerHTML = hiddenHtml(res);
+
+    // 견적서 판독
+    var q = num(els.quote.value, 0) * 10000;
+    if (!els.quote.value || q <= 0) {
+      $('verdictWrap').hidden = true;
+      return;
+    }
+    var incl = els.vat.value === 'incl';
+    var lowCmp = incl ? lowTotal * 1.1 : lowTotal;
+    var highCmp = incl ? highTotal * 1.1 : highTotal;
+    var qa = q;   // 이미 사용자가 말한 기준 그대로
+
+    $('verdictWrap').hidden = false;
+    $('verdictBox').innerHTML = verdictHtml(res, qa, lowCmp, highCmp);
+
+    // 눈금: 0.6×low ~ 1.4×high 구간에 범위 밴드와 견적 위치 표시
+    var dMin = lowCmp * 0.6, dMax = highCmp * 1.4, span = dMax - dMin;
+    var bandL = ((lowCmp - dMin) / span) * 100;
+    var bandW = ((highCmp - lowCmp) / span) * 100;
+    var mk = Math.min(100, Math.max(0, ((qa - dMin) / span) * 100));
+    var band = $('scaleBand'), mark = $('scaleMark');
+    band.style.left = bandL.toFixed(2) + '%';
+    band.style.width = bandW.toFixed(2) + '%';
+    mark.style.left = mk.toFixed(2) + '%';
+    mark.className = 'scale-mark' + (qa < lowCmp ? ' neg' : qa > highCmp ? ' pos' : '');
+    $('scaleMin').textContent = man(dMin) + '만';
+    $('scaleMax').textContent = man(dMax) + '만';
+    $('scaleMin').title = '예상 범위 ' + man(lowCmp) + '만 ~ ' + man(highCmp) + '만원';
+  }
+
+  Object.keys(els).forEach(function (k) {
+    if (!els[k]) return;
+    els[k].addEventListener('input', calculate);
+    els[k].addEventListener('change', calculate);
+  });
+
+  var chips = document.querySelectorAll('.chip[data-pyeong]');
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener('click', function () {
+      els.pyeong.value = chip.getAttribute('data-pyeong');
+      Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      calculate();
+    });
+  });
+
+  calculate();
+})();
+</script>
+</body>
+</html>
