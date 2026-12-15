@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<link rel="stylesheet" href="assets/style.css?v=20261215b">
 <script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -334,14 +334,14 @@
               <summary>계산된 기간보다 업체가 짧게 말합니다. 괜찮은가요?</summary>
               <div class="a"><p>
                 업체가 말하는 기간은 보통 <strong>실제 작업일</strong>만 셉니다. 방수 양생, 도배 건조, 자재 입고 대기,
-                주말·공휴일이 빠져 있는 경우가 많습니다. 같은 24평 올수리도 작업일 25일, 달력으로는 6주가 됩니다.
+                주말·공휴일이 빠져 있는 경우가 많습니다. 같은 24평 올수리도 작업일 28일, 달력으로는 5주가 됩니다.
                 계약서에는 <strong>날짜</strong>로 적으세요.
               </p></div>
             </details>
             <details class="qa">
               <summary>토요일 작업을 넣으면 얼마나 빨라지나요?</summary>
               <div class="a"><p>
-                전체 기간의 약 15~20%가 줄어듭니다. 24평 올수리 기준 달력 6주가 5주 안팎이 됩니다.
+                전체 기간의 약 20%가 줄어듭니다. 24평 올수리 기준 토·일 휴무면 달력 44일(약 6주)이, 토요일 작업을 넣으면 35일(5주)이 됩니다.
                 다만 아파트는 토요일 오후 소음 작업이 제한되고, 일부 공정(도배·마루)은 토요일 오전에 몰립니다.
               </p></div>
             </details>
@@ -442,7 +442,7 @@
   </div>
 </footer>
 
-<script src="assets/common.js?v=20261215a" defer></script>
+<script src="assets/common.js?v=20261215b" defer></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -625,6 +625,8 @@
     var rows = res.rows;
     if (rows.length === 0) return;
     var start = rows[0].start, end = rows[rows.length - 1].end;
+    // 준공일은 이사 전날 마지막 공정이 끝난 날 (이사는 공사가 아니다)
+    var build = rows.length > 1 ? rows[rows.length - 2].end : end;
     var cal = Math.round((end - start) / 86400000) + 1;
     var weeks = Math.round((cal / 7) * 10) / 10;
     var permitDate = addDays(start, -PERMIT_LEAD);
@@ -633,7 +635,7 @@
     $('resRange').textContent = fmt(start) + ' ~ ' + fmt(end);
     $('resPermit').textContent = fmt(permitDate);
     $('resStart').textContent = fmt(start);
-    $('resEnd').textContent = fmt(end);
+    $('resEnd').textContent = fmt(build);
     $('resMove').textContent = fmt(end);
     $('resDays').textContent = res.work + '일' + (res.rest ? ' (+대기 ' + res.rest + '일)' : '');
     $('resCal').textContent = cal + '일';
@@ -654,7 +656,7 @@
       lis += '<li' + (r.rest ? ' class="rest"' : '') + '>'
         + '<span class="when">' + when + '</span>'
         + '<span class="days">' + label + '</span>'
-        + '<span class="what">' + (r.rest ? '대기 · ' : (idx + 1) + '. ') + r.name
+        + '<span class="what">' + (idx + 1) + '. ' + r.name
         + (r.note ? '<em>' + r.note + '</em>' : '') + '</span></li>';
     });
     $('schedList').innerHTML = lis;
@@ -675,7 +677,7 @@
 
     lastResult = {
       pyeong: built.pyeong, scale: scaleName(), sat: sat,
-      permit: permitDate, start: start, end: end, work: res.work, rest: res.rest,
+      permit: permitDate, start: start, end: end, build: build, work: res.work, rest: res.rest,
       cal: cal, weeks: weeks, rows: rows
     };
   }
@@ -696,7 +698,7 @@
     var r = lastResult;
     var out = [];
     out.push('인테리어 공사 일정표 — ' + r.pyeong + '평 ' + r.scale);
-    out.push('착공 ' + fmt(r.start) + ' ~ 준공 ' + fmt(r.end) + ' · 작업일 ' + r.work + '일'
+    out.push('착공 ' + fmt(r.start) + ' ~ 준공 ' + fmt(r.build) + ' · 이사 ' + fmt(r.end) + ' · 작업일 ' + r.work + '일'
       + (r.rest ? ' + 대기 ' + r.rest + '일' : '') + ' · 달력 ' + r.cal + '일(약 ' + r.weeks + '주)');
     out.push('※ ' + (r.sat ? '토요일 작업, 일요일·공휴일 휴무' : '토·일·공휴일 휴무') + ' 기준');
     out.push('');

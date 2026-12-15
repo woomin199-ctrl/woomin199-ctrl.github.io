@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<link rel="stylesheet" href="assets/style.css?v=20261215b">
 <script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -516,7 +516,7 @@
   </div>
 </footer>
 
-<script src="assets/common.js?v=20261215a" defer></script>
+<script src="assets/common.js?v=20261215b" defer></script>
 <script>
 (function () {
   var PYEONG_M2 = 3.3058;
@@ -545,7 +545,7 @@
   var LOW_MUL = 0.92, HIGH_MUL = 1.12;
 
   var HIDDEN = [
-    { key: 'always', text: '부가세 10% — 견적서에 "VAT 별도"라면 총액이 10% 늘어납니다.', amount: '총액의 10%' },
+    { key: 'always', text: '견적서에 "VAT 별도"라면 총액이 10% 늘어납니다.', amount: '부가세 10%' },
     { key: 'always', text: '보양비 — 엘리베이터·복도·문 보양. 관리사무소가 요구하는 경우가 많습니다.', amount: '10만~30만원' },
     { key: 'demo', text: '폐기물 처리비 — 마대·스티로폼·타일 조각 반출. 철거비 포함인지 확인하세요.', amount: '30만~60만원' },
     { key: 'demo', text: '양중비 — 엘리베이터 사용 불가·자재 대형일 때 층별로 붙습니다.', amount: '40만~80만원' },
@@ -678,9 +678,9 @@
     var picked = HIDDEN.filter(function (h) { return keys[h.key]; });
     var html = '<div class="verdict"><div style="width:100%">';
     html += '<h4 style="margin-bottom:6px">이 구성에서 빠지기 쉬운 비용</h4>';
-    html += '<ul class="checklist" style="gap:6px">';
+    html += '<ul class="hidden-cost">';
     picked.slice(0, 6).forEach(function (h) {
-      html += '<li style="padding:8px 12px 8px 36px"><b>' + h.amount + '</b> — ' + h.text + '</li>';
+      html += '<li><b>' + h.amount + '</b> — ' + h.text + '</li>';
     });
     html += '</ul></div></div>';
     return html;

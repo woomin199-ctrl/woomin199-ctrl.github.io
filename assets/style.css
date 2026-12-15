@@ -632,6 +632,18 @@ details.qa .a p + p { margin-top: 8px; }
 .verdict.high .badge { background: var(--danger); color: #fff; }
 .verdict .diff { font-variant-numeric: tabular-nums; font-weight: 750; color: var(--text); }
 
+.hidden-cost { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hidden-cost li {
+  position: relative; padding: 8px 12px 8px 25px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-2);
+}
+.hidden-cost li::before {
+  content: "–"; position: absolute; left: 11px; top: 7px;
+  color: var(--brand-strong); font-weight: 800;
+}
+.hidden-cost b { color: var(--text); font-weight: 750; }
+
 /* 예상 범위 눈금 */
 .scale { margin: 14px 0 4px; }
 .scale-track {
