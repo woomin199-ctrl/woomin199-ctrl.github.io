@@ -58,7 +58,11 @@
     { "@type": "Question", "name": "타일 자재비에 시공비는 포함되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "계산기에서 '자재만'을 고르면 타일 박스와 부자재만 나옵니다. '타일 시공 포함'은 여기에 타일 기공 품값(평당 45만원, 욕실 한 칸 최소 60만원)을 더하고, '철거·방수까지'는 기존 타일 철거·폐기물(최소 25만원)과 액체방수 2회(최소 20만원)를 더합니다. 도기·수전·샤워부스·양중비는 어느 범위에도 포함되지 않습니다." } },
     { "@type": "Question", "name": "같은 타일을 나중에 추가로 살 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "타일은 생산 로트(색 번호)가 바뀌면 미세하게 색이 다릅니다. 시공 후 파손에 대비해 1~2박스를 남겨 두는 것이 좋고, 여유분은 로스율 안에 포함해 주문하는 편이 안전합니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "타일은 생산 로트(색 번호)가 바뀌면 미세하게 색이 다릅니다. 시공 후 파손에 대비해 1~2박스를 남겨 두는 것이 좋고, 여유분은 로스율 안에 포함해 주문하는 편이 안전합니다." } },
+    { "@type": "Question", "name": "타일 계산기 금액과 욕실 옵션 계산기 금액이 다른데 어느 쪽이 맞나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "둘 다 범위가 다른 값입니다. 이 계산기는 타일 공사만 계산해 1.5평 기준 타일 시공 포함 121만원, 철거·방수까지 166만원이고, 욕실 옵션 계산기의 올철거 1칸 기본 553만원은 도기·수전 85만원, 천장·마감, 전기·조명, 보양·양중, 철거·폐기물 120만원, 액체방수 3회+양생 72만원, 타일 시공 최소 100만원, 공과잡비 5%까지 모두 넣은 욕실 전체 공사비(부가세 별도)입니다." } },
+    { "@type": "Question", "name": "욕실 타일 공사 중 추가금이 붙는 대표적인 경우는?",
+      "acceptedAnswer": { "@type": "Answer", "text": "도기·수전·샤워부스·환풍기처럼 계산 범위 밖 항목이 나중에 더해지는 경우, 부자재·폐기물·양중비·주차비를 별도 청구하는 경우, 방수가 1회이거나 양생 24시간을 생략한 경우, 에폭시 줄눈·방지 실리콘을 추가로 부르는 경우, 철거 후 벽체·배관 보수를 사후 청구하는 경우가 흔합니다. 견적서에 항목을 나눠 적어 달라고 요청하세요." } }
   ]
 }
 </script>
@@ -92,6 +96,7 @@
         <div class="menu">
           <a href="estimate-checker.html">총견적 판독기</a>
           <a href="bathroom-option.html">욕실 옵션 계산기</a>
+          <a href="window-calculator.html">샷시·창호 교체</a>
           <a href="schedule-planner.html">공사 일정표</a>
           <a href="checklist.html">공정별 체크리스트</a>
         </div>
@@ -374,6 +379,111 @@
             <li><b>줄눈·코너 마감</b> 방식과 <b>A/S 기간</b>(보통 1년)</li>
           </ul>
 
+          <h2 id="examples">평수·규격별 계산 예시 (2026년 시세 기준)</h2>
+          <p>
+            계산기 기본값인 <strong>바닥+벽 전체, 300×600각 실속형, 로스 10%, 천장 2.2m</strong> 기준으로 평수별 결과를 정리했습니다.
+            욕실이 넓어질수록 타일 면적과 함께 기공 품값(평당 45만원)도 비례해 올라갑니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>욕실 평수별 타일 공사비 예시 (300×600각 실속형 · 로스 10% · 바닥+벽)</caption>
+              <thead><tr><th>욕실 평수</th><th class="num">시공 면적</th><th class="num">필요 박스</th><th class="num">자재만</th><th class="num">타일 시공 포함</th><th class="num">철거·방수 포함</th></tr></thead>
+              <tbody>
+                <tr><td>1.2평 (원룸)</td><td class="num">19.7㎡</td><td class="num">16박스</td><td class="num">470,654원</td><td class="num">1,070,654원</td><td class="num">1,520,654원</td></tr>
+                <tr><td>1.5평 (표준)</td><td class="num">22.8㎡</td><td class="num">18박스</td><td class="num">532,121원</td><td class="num">1,207,121원</td><td class="num">1,657,121원</td></tr>
+                <tr><td>2.0평 (큰 욕실)</td><td class="num">27.4㎡</td><td class="num">21박스</td><td class="num">624,732원</td><td class="num">1,524,732원</td><td class="num">2,064,732원</td></tr>
+                <tr><td>3.0평 (화장실+샤워)</td><td class="num">35.8㎡</td><td class="num">28박스</td><td class="num">829,653원</td><td class="num">2,179,653원</td><td class="num">2,989,653원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            타일 시공 포함 = 자재·부자재 + 타일 기공 품값(평당 45만원, 최소 60만원) / 철거·방수 포함 = 여기에 기존 타일 철거·폐기물(최소 25만원, 평당 15만원)과 액체방수 2회(최소 20만원, 평당 12만원)를 더한 값입니다.
+            도기(변기·세면기)·수전·샤워부스·환풍기, 양중비·주차비, 업체 이윤·부가세는 빠져 있습니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>1.5평 욕실, 타일 규격·등급별 비교 (로스 10%, 바닥+벽)</caption>
+              <thead><tr><th>규격·등급</th><th class="num">필요 박스</th><th class="num">자재비</th><th class="num">타일 시공 포함</th><th class="num">철거·방수 포함</th></tr></thead>
+              <tbody>
+                <tr><td>300×600 실속형</td><td class="num">18박스</td><td class="num">532,121원</td><td class="num">1,207,121원</td><td class="num">1,657,121원</td></tr>
+                <tr><td>300×600 고급형(수입 포세린)</td><td class="num">18박스</td><td class="num">874,121원</td><td class="num">1,549,121원</td><td class="num">1,999,121원</td></tr>
+                <tr><td>600×600 실속형</td><td class="num">18박스</td><td class="num">676,121원</td><td class="num">1,351,121원</td><td class="num">1,801,121원</td></tr>
+                <tr><td>600×600 고급형</td><td class="num">18박스</td><td class="num">1,180,121원</td><td class="num">1,855,121원</td><td class="num">2,305,121원</td></tr>
+                <tr><td>300×300 실속형(바닥 중심)</td><td class="num">26박스</td><td class="num">490,121원</td><td class="num">1,165,121원</td><td class="num">1,615,121원</td></tr>
+                <tr><td>300×300 고급형</td><td class="num">26박스</td><td class="num">776,121원</td><td class="num">1,451,121원</td><td class="num">1,901,121원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            600×600은 같은 박스 수라도 한 장이 크고 무거워 절단·파손 손실이 큽니다. 위 표는 로스 10% 기준이므로, 600각은 계산기에서 로스율을 15%로 올리는 편이 안전합니다(같은 1.5평에서 19박스).
+          </p>
+
+          <h2 id="extra-cost">견적서에서 추가금이 붙는 함정</h2>
+          <p>
+            욕실 타일 견적이 계약 후 올라가는 경우는 대부분 <strong>범위 밖 항목이 나중에 붙기 때문</strong>입니다. 견적서를 받으면 아래 항목이 포함인지 별도인지 먼저 확인하세요.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>타일 견적서 추가금 점검표</caption>
+              <thead><tr><th>항목</th><th>흔한 누락·분쟁</th><th>확인할 질문</th></tr></thead>
+              <tbody>
+                <tr><td><strong>도기·수전·샤워부스</strong></td><td>타일 견적에는 빠져 있는데 “올수리”처럼 묶어 안내</td><td>변기·세면기·수전·샤워부스 모델과 금액이 별도인가?</td></tr>
+                <tr><td><strong>부자재</strong></td><td>압착시멘트·줄눈·에폭시·실리콘을 별도 청구</td><td>부자재가 자재비에 포함인가, 별도면 얼마인가? (자재비의 10~15%면 일반적)</td></tr>
+                <tr><td><strong>철거·폐기물·양중</strong></td><td>폐기물 반출·계단 양중·주차비가 사후 청구</td><td>엘리베이터 보양, 폐기물 반출, 양중·주차 조건까지 포함인가?</td></tr>
+                <tr><td><strong>방수 횟수·양생</strong></td><td>“방수 포함”이지만 1회 도포이거나 양생 24시간 생략</td><td>액체방수 몇 회인지, 양생 시간은 며칠인가?</td></tr>
+                <tr><td><strong>줄눈·에폭시·실리콘</strong></td><td>기본 시멘트 줄눈만 포함, 에폭시는 추가</td><td>줄눈재 종류(에폭시 여부)와 곰팡이 방지 실리콘 마감 포함 여부는?</td></tr>
+                <tr><td><strong>철거 후 보수</strong></td><td>방수층 손상·배관 부식·벽체 파손 보수가 추가</td><td>철거 후 발견된 하자 보수의 단가 기준이 정해져 있는가?</td></tr>
+                <tr><td><strong>액세서리</strong></td><td>수건걸이·거울·선반·샤워기 거치대가 별도</td><td>액세서리와 타공 위치는 공사 전에 정했는가?</td></tr>
+                <tr><td><strong>부가세</strong></td><td>견적 총액이 부가세 별도</td><td>총액이 부가세 포함인가?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            타일 시공 후 파손에 대비해 <strong>1~2박스</strong>는 남겨 두세요. 같은 로트가 단종되면 나중에 같은 색을 구할 수 없습니다.
+            남은 타일을 업체가 가져갈지 고객이 보관할지도 미리 정하세요.
+          </p>
+
+          <h2 id="scope-note">타일 시공비와 ‘욕실 1칸 553만원’ 기준이 다른 이유</h2>
+          <p>
+            이 계산기의 ‘타일 시공 포함’은 <strong>타일 자재·부자재 + 타일 기공 품값(평당 45만원, 최소 60만원)</strong>만 계산한 값이라
+            1.5평 기준 121만원, ‘철거·방수까지’를 골라도 166만원입니다. 타일 공사만 따로 맡길 때의 범위입니다.
+          </p>
+          <p>
+            욕실 전체를 통으로 맡길 때 이야기하는 <strong>‘올철거 1칸 기본 553만원대’</strong>는 여기에
+            도기·수전(85만원), 천장·마감(36만원), 전기·조명·부자재(29만원), 보양·양중·소액 폐기물(20만원), 철거·폐기물(120만원),
+            액체방수 3회+양생(72만원), 타일 시공(최소 100만원), 공과잡비(5%)까지 모두 넣은 <strong>욕실 1칸 전체 공사비(부가세 별도)</strong>입니다.
+            두 숫자는 범위가 다르므로, 전체 견적은 <a href="bathroom-option.html">욕실 옵션 계산기</a>에서, 타일 자재 수량·자재비는 이 계산기에서 확인하세요.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>같은 1.5평 욕실, 계산 범위에 따른 금액 비교 (부가세 별도)</caption>
+              <thead><tr><th>범위</th><th class="num">금액</th><th>포함 항목</th></tr></thead>
+              <tbody>
+                <tr><td>타일 자재만</td><td class="num">53만원</td><td>타일 18박스 + 부자재</td></tr>
+                <tr><td>타일 시공 포함</td><td class="num">121만원</td><td>+ 타일 기공 품값(최소 60만원)</td></tr>
+                <tr><td>철거·방수까지</td><td class="num">166만원</td><td>+ 타일 철거·폐기물(25만원) + 액체방수 2회(20만원)</td></tr>
+                <tr><td>욕실 1칸 올철거 기본</td><td class="num">553만원</td><td>+ 도기·수전·천장·전기·보양·철거·방수 3회·타일 시공·공과잡비 (욕실 옵션 계산기 기준)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="site-check">타일 시공 당일 현장 체크리스트</h2>
+          <ul class="checklist">
+            <li><b>배수 구배</b> — 바닥 타일이 문 쪽으로 기울지 않고 배수구 쪽으로 물이 흐르는지 물을 뿌려 확인합니다.</li>
+            <li><b>줄눈 폭과 정렬</b> — 줄눈이 일정한지, 벽·바닥 줄눈이 지그재그로 어긋나지 않았는지 봅니다.</li>
+            <li><b>모서리 마감</b> — 졸리컷(면취)이나 코너 마감재가 깨진 곳은 없는지, 날카로운 모서리는 없는지 확인합니다.</li>
+            <li><b>수전·배관 홀 위치</b> — 수전 캡·배수구·환풍기 위치가 타일 가운데에 제대로 정렬됐는지 봅니다.</li>
+            <li><b>문틀·몰딩</b> — 욕실 문 여닫음에 걸리지 않는지, 문틀 마감이 벽 타일과 맞물리는지 확인합니다.</li>
+            <li><b>실리콘 마감</b> — 벽·바닥 경계와 모서리 실리콘이 곰팡이 방지용인지, 두께가 일정한지 봅니다.</li>
+            <li><b>줄눈 경화 전 물 사용 금지</b> — 줄눈·실리콘 마감 후 24시간은 물을 쓰지 않습니다.</li>
+            <li><b>여분 타일 보관</b> — 남은 1~2박스와 깨진 타일을 확인하고, 예비 타일과 보증서(하자보수 기간)를 받습니다.</li>
+          </ul>
+          <p>
+            욕실 공사 일정은 <a href="schedule-planner.html">공사 일정표 생성기</a>에서, 공정별 하자 점검은 <a href="checklist.html">공정별 체크리스트</a>에서,
+            전체 욕실 견적은 <a href="bathroom-option.html">욕실 옵션 계산기</a>에서 확인할 수 있습니다.
+          </p>
+
           <h2 id="faq">자주 묻는 질문</h2>
           <div class="faq">
             <details class="qa">
@@ -409,11 +519,36 @@
                 아파트 도면의 '욕실' 표기 면적도 참고할 수 있지만, 실제 타일 면적은 벽 두께와 마감재 때문에 조금 작습니다.
               </p></div>
             </details>
+            <details class="qa">
+              <summary>타일 계산기 금액과 욕실 옵션 계산기 금액이 다른데 어느 쪽이 맞나요?</summary>
+              <div class="a"><p>
+                둘 다 범위가 다른 값입니다. 이 계산기는 <strong>타일 공사만</strong> 계산해 1.5평 기준 ‘타일 시공 포함’ 121만원,
+                ‘철거·방수까지’ 166만원이고, <a href="bathroom-option.html">욕실 옵션 계산기</a>의 <strong>올철거 1칸 기본 553만원</strong>은
+                도기·수전(85만원), 천장·마감, 전기·조명, 보양·양중, 철거·폐기물(120만원), 액체방수 3회+양생(72만원), 타일 시공(최소 100만원),
+                공과잡비(5%)까지 모두 넣은 <strong>욕실 전체 공사비(부가세 별도)</strong>입니다. 타일 물량·자재비는 이 계산기,
+                욕실 1칸 전체 견적은 욕실 옵션 계산기를 쓰세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>욕실 타일 공사 중 추가금이 붙는 대표적인 경우는?</summary>
+              <div class="a"><p>
+                도기·수전·샤워부스·환풍기처럼 계산 범위 밖 항목이 나중에 더해지는 경우, 부자재·폐기물·양중비·주차비를 별도로 청구하는 경우,
+                “방수 포함”이 1회 도포이거나 양생 24시간을 생략한 경우, 에폭시 줄눈·곰팡이 방지 실리콘을 추가로 부르는 경우,
+                철거 후 벽체·배관 보수가 사후 청구되는 경우가 흔합니다. 견적서에 항목을 나눠 적어 달라고 하고,
+                포함 여부를 확인한 뒤 계약하세요.
+              </p></div>
+            </details>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="bathroom-option.html">욕실 옵션 계산기 — 1칸 전체 견적</a>
+            <a class="btn btn-ghost" href="estimate-checker.html">총견적 판독기</a>
+            <a class="btn btn-ghost" href="area-calculator.html">평수 ↔ ㎡ 변환</a>
           </div>
 
           <hr>
           <p class="small">
-            이 계산기의 단가는 2025~2026년 시중 현장 견적(수도권·경상권) 기준 일반 시공의 대략적인 범위입니다.
+            이 계산기의 단가는 2025~2026년 시중 현장 견적(수도권·경상권) 기준 일반 시공의 대략적인 범위입니다. (타일 기공 품값 평당 45만원·최소 60만원은 타일 공사만 맡길 때의 기준이며, 욕실 1칸 올철거 전체 기준은 욕실 옵션 계산기의 553만원대를 참고하세요.)
             타일 시공비는 기공 품값(일당 35만~40만원 + 부기공)을 평당으로 환산한 값이고, 철거·방수는 별도 항목으로 더했습니다.
             자재 등급·지역·현장 여건(도기 해체 여부, 양중 조건)에 따라 달라지므로 계약 전 업체의 서면 견적을 기준으로 판단하세요.
           </p>
@@ -430,6 +565,10 @@
             <li><a href="#scope">자재만·시공·철거 범위</a></li>
             <li><a href="#process">공사 기간</a></li>
             <li><a href="#checklist">견적서 체크리스트</a></li>
+            <li><a href="#examples">평수·규격별 계산 예시</a></li>
+            <li><a href="#extra-cost">추가금 함정</a></li>
+            <li><a href="#scope-note">타일비와 욕실 전체 기준</a></li>
+            <li><a href="#site-check">시공 당일 체크</a></li>
             <li><a href="#faq">자주 묻는 질문</a></li>
           </ol>
         </aside>
@@ -466,6 +605,7 @@
         <ul>
           <li><a href="estimate-checker.html">총견적 판독기</a></li>
           <li><a href="bathroom-option.html">욕실 옵션 계산기</a></li>
+          <li><a href="window-calculator.html">샷시·창호 교체</a></li>
           <li><a href="schedule-planner.html">공사 일정표</a></li>
           <li><a href="checklist.html">공정별 체크리스트</a></li>
           <li><a href="loan-calculator.html">대출·중개수수료</a></li>

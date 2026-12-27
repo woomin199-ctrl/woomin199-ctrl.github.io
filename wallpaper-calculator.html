@@ -61,7 +61,11 @@
     { "@type": "Question", "name": "도배 인건비(품값)는 보통 평당 얼마인가요?",
       "acceptedAnswer": { "@type": "Answer", "text": "2025~2026년 기준 도배사 일당은 25만~30만원이고, 품값만 보면 합지 도배는 전용면적 평당 2만5천원, 실크는 평당 4만~4만5천원 선입니다. 여기에 기존 벽지 철거·바탕면 보수가 평당 5천원 붙고, 방 하나 같은 작은 공간은 최소 출장비 25만원이 적용됩니다. 전용 27평 실크 전체 도배는 자재·부자재까지 250만~290만원입니다." } },
     { "@type": "Question", "name": "27평 아파트 실크 도배는 얼마 정도인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "전용 27평(공급 34평형 안팎) 기준으로 실크벽지 업체 시공은 2025~2026년 시세로 250만~300만원 선입니다. 벽지 자재 약 106만원, 풀·초배지·부직포 약 29만원, 도배사 품값 약 113만원, 기존 벽지 철거·바탕면 보수 약 14만원으로 나뉩니다. 같은 면적 합지는 160만~180만원 선입니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "전용 27평(공급 34평형 안팎) 기준으로 실크벽지 업체 시공은 2025~2026년 시세로 250만~300만원 선입니다. 벽지 자재 약 106만원, 풀·초배지·부직포 약 29만원, 도배사 품값 약 113만원, 기존 벽지 철거·바탕면 보수 약 14만원으로 나뉩니다. 같은 면적 합지는 160만~180만원 선입니다." } },
+    { "@type": "Question", "name": "벽지 자재를 직접 사고 시공만 맡기면 얼마나 아끼나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용 24평 합지 소폭 기준으로 자재+부자재가 78만 1,885원, 품값이 60만원, 철거가 12만원입니다. 자재를 직접 사면 자재비에서 10~20%를 아낄 수 있지만 부족분 추가 주문과 파손 책임이 고객에게 오고 시공사가 자기 자재에 붙이는 A/S를 거절할 수 있습니다. 직접 살 때는 1~2롤을 더 넉넉히 주문하고 시공 전에 수량과 로트를 검수하세요." } },
+    { "@type": "Question", "name": "공급 34평 아파트(전용 27평) 도배 비용은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용 27평 기준으로 천장까지 포함하면 합지 소폭 27롤 168만 9,621원, 실크 소폭 22롤 261만 621원입니다(자재+부자재+품값+철거, 업체 이윤·부가세 별도). 업체 이윤과 부가세까지 더하면 실크 도배는 300만원 안팎이 흔합니다. 매물에 공급 34평만 적혀 있으면 전용면적 25~27평으로 보고 계산하세요." } }
   ]
 }
 </script>
@@ -95,6 +99,7 @@
         <div class="menu">
           <a href="estimate-checker.html">총견적 판독기</a>
           <a href="bathroom-option.html">욕실 옵션 계산기</a>
+          <a href="window-calculator.html">샷시·창호 교체</a>
           <a href="schedule-planner.html">공사 일정표</a>
           <a href="checklist.html">공정별 체크리스트</a>
         </div>
@@ -417,6 +422,99 @@
             <strong>"무늬 맞춤 로스 포함"</strong>이라고 견적에 명시하고, 롤 수가 8% 로스로 계산됐는지 확인하세요.
           </p>
 
+          <h2 id="examples">전용면적별 벽지 롤 수·예상 금액</h2>
+          <p>
+            계산기에 <strong>천장까지 도배 체크, 천장고 2.3m, 업체 시공(일반 도배)</strong>을 넣은 결과입니다.
+            벽 계수 2.2와 무늬 로스 8%로 계산했고, 금액에는 자재·부자재 + 품값(최소 일당 25만원) + 기존 벽지 철거(평당 5천원)가 들어 있습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>전용면적별 벽지 롤 수와 예상 금액 (천장 포함 · 업체 시공 · 철거 포함)</caption>
+              <thead><tr><th>전용면적</th><th class="num">도배 면적</th><th class="num">합지 소폭</th><th class="num">합지 광폭</th><th class="num">실크 소폭</th><th class="num">실크 광폭</th></tr></thead>
+              <tbody>
+                <tr><td>18평 (59㎡)</td><td class="num">190.4㎡</td><td class="num">18롤 · 1,126,414원</td><td class="num">9롤 · 1,099,414원</td><td class="num">15롤 · 1,756,414원</td><td class="num">7롤 · 1,735,414원</td></tr>
+                <tr><td>24평 (79㎡)</td><td class="num">253.9㎡</td><td class="num">24롤 · 1,501,885원</td><td class="num">12롤 · 1,465,885원</td><td class="num">19롤 · 2,293,885원</td><td class="num">10롤 · 2,383,885원</td></tr>
+                <tr><td><strong>27평 (89㎡)</strong> <span class="small">공급 34평형</span></td><td class="num">285.6㎡</td><td class="num">27롤 · 1,689,621원</td><td class="num">14롤 · 1,671,621원</td><td class="num">22롤 · 2,610,621원</td><td class="num">11롤 · 2,655,621원</td></tr>
+                <tr><td>30평 (99㎡)</td><td class="num">317.4㎡</td><td class="num">30롤 · 1,877,357원</td><td class="num">15롤 · 1,832,357원</td><td class="num">24롤 · 2,879,357원</td><td class="num">12롤 · 2,927,357원</td></tr>
+                <tr><td>34평 (112㎡)</td><td class="num">359.7㎡</td><td class="num">34롤 · 2,127,671원</td><td class="num">17롤 · 2,076,671원</td><td class="num">27롤 · 3,253,671원</td><td class="num">13롤 · 3,254,671원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            금액은 시공 원가에 가까워 업체 견적에는 보통 이윤·부가세가 10~20% 더해집니다. 천장을 빼면 24평 기준 면적이 253.9㎡에서 174.5㎡로 줄어 합지 소폭은 17롤(1,268,546원)이 됩니다.
+            ‘공급면적 34평’ 매물은 전용면적이 25~27평 안팎이므로, 계산기에는 전용면적을 넣어야 합니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>같은 전용 24평, 시공 방식별 금액 (합지 소폭 · 천장 포함)</caption>
+              <thead><tr><th>시공 방식</th><th class="num">롤 수</th><th class="num">자재+부자재</th><th class="num">품값</th><th class="num">철거</th><th class="num">합계</th></tr></thead>
+              <tbody>
+                <tr><td>업체 시공 (일반 도배)</td><td class="num">24롤</td><td class="num">781,885원</td><td class="num">600,000원</td><td class="num">120,000원</td><td class="num"><strong>1,501,885원</strong></td></tr>
+                <tr><td>업체 시공 (풀바른 벽지)</td><td class="num">24롤</td><td class="num">973,885원</td><td class="num">480,000원</td><td class="num">120,000원</td><td class="num"><strong>1,573,885원</strong></td></tr>
+                <tr><td>셀프 시공 (자재만)</td><td class="num">24롤</td><td class="num">781,885원</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>781,885원</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="pattern">무늬 벽지 로스와 여유 롤</h2>
+          <p>
+            이 계산기는 무늬 맞춤·모서리 로스를 <strong>8%</strong>로 고정해 계산합니다. 무늬가 크거나 가로 줄무늬가 있으면 무늬 반복 폭 때문에 버리는 부분이 늘어나 롤을 더 잡아야 합니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>무늬 유형별 권장 로스와 24평 추가 롤</caption>
+              <thead><tr><th>무늬 유형</th><th class="num">권장 로스</th><th class="num">24평 실크 소폭</th><th class="num">24평 합지 소폭</th></tr></thead>
+              <tbody>
+                <tr><td>무지·작은 무늬</td><td class="num">8% (기본)</td><td class="num">19롤</td><td class="num">24롤</td></tr>
+                <tr><td>중간 무늬 (반복 30~50cm)</td><td class="num">10~12%</td><td class="num">20롤 (+1롤)</td><td class="num">25롤 (+1롤)</td></tr>
+                <tr><td>큰 무늬·가로 줄무늬 (반복 60cm 이상)</td><td class="num">13~15%</td><td class="num">21롤 (+2롤)</td><td class="num">26롤 (+2롤)</td></tr>
+                <tr><td>사선·헤링본 패턴</td><td class="num">15~20%</td><td class="num">22롤 (+3롤)</td><td class="num">27롤 (+3롤)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            무늬가 큰 벽지는 24평 기준 실크 1~2롤(약 5만~10만원), 합지 1~2롤(2만~4만원)이 더 듭니다. 견적서에 <strong>“무늬 맞춤 로스 포함”</strong>이라고 적혀 있는지,
+            롤 수가 몇 % 로스로 계산됐는지 확인하세요. 남은 벽지는 1롤 정도 보관하면 나중에 같은 무늬로 부분 보수를 할 수 있습니다.
+          </p>
+
+          <h2 id="extra">견적서에서 추가금이 붙는 함정</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>도배 견적서 추가금 점검표</caption>
+              <thead><tr><th>항목</th><th>흔한 누락·분쟁</th><th>확인할 질문</th></tr></thead>
+              <tbody>
+                <tr><td><strong>천장 도배</strong></td><td>“24평 도배”에 천장이 빠져 롤이 7~8롤 적음</td><td>천장 면적과 롤 수가 견적서에 따로 적혀 있는가?</td></tr>
+                <tr><td><strong>초배지·부직포</strong></td><td>철거 후 벽면이 거칠면 초배지·퍼티가 추가</td><td>초배지·퍼티·바탕면 보수가 품값에 포함인가?</td></tr>
+                <tr><td><strong>걸레받이·몰딩</strong></td><td>도배면과 단차가 생기면 교체 필요. 자재·시공 별도</td><td>걸레받이·몰딩 교체 범위와 단가는?</td></tr>
+                <tr><td><strong>아트월·포인트 벽</strong></td><td>거실 한 면만 다른 고급 벽지로 바꾸면 자재가 별도</td><td>포인트 벽 벽지가 견적에 들어 있는가?</td></tr>
+                <tr><td><strong>곰팡이·결로 보수</strong></td><td>외벽·욕실 인접 벽은 도배만 하면 3개월 안에 재발</td><td>방습 처리·항균 처리나 원인 보수까지 포함인가?</td></tr>
+                <tr><td><strong>가구 이동·보양</strong></td><td>가구는 보통 고객이 빼야 하고, 바닥 보양도 별도</td><td>가구 이동과 바닥·가전 보양은 누가 하는가?</td></tr>
+                <tr><td><strong>폐기물 처리</strong></td><td>뜯어낸 기존 벽지는 종량제 봉투로 버려야 함</td><td>철거 후 폐기물 반출이 포함인가?</td></tr>
+                <tr><td><strong>부가세</strong></td><td>견적 총액이 부가세 별도</td><td>총액이 부가세 포함인가?</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="after">도배 시공 후 확인 체크리스트</h2>
+          <p>
+            도배 하자는 시공 직후보다 <strong>풀이 마르는 1~2주 사이</strong>에 드러납니다. 준공 당일과 2주 뒤에 한 번씩 확인하세요.
+          </p>
+          <ul class="checklist">
+            <li><b>이음매</b> — 벽과 벽이 만나는 모서리와 벽지 이음매가 벌어지거나 하얗게 뜨지 않았는지 봅니다.</li>
+            <li><b>들뜸·기포</b> — 천장과 벽 상단, 문틀 주변을 손으로 눌러 들뜬 곳이 있는지 확인합니다.</li>
+            <li><b>콘센트·스위치 절단면</b> — 커버를 다시 끼운 뒤 벽지 절단면이 들뜨지 않았는지 봅니다.</li>
+            <li><b>문틀·몰딩 경계</b> — 벽지 끝이 깔끔하게 잘렸는지, 몰딩에 풀 자국이 남지 않았는지 확인합니다.</li>
+            <li><b>무늬 맞춤</b> — 큰 무늬 벽지의 이음매에서 무늬가 어긋난 곳은 없는지 봅니다.</li>
+            <li><b>냄새·습기</b> — 시공 후 2~3일은 환기를 충분히 하고, 벽에 결로가 생기지 않는지 봅니다.</li>
+            <li><b>남은 벽지</b> — 여분 1롤과 보증서(하자보수 기간)를 받아 보관합니다. 보통 1년 안의 들뜸·벌어짐은 무상 보수 대상입니다.</li>
+          </ul>
+          <p>
+            같은 도배 물량을 <a href="flooring-calculator.html">도배·장판·강마루 평수 계산기</a>에서 장판·강마루와 함께 계산할 수 있고,
+            벽지를 걷어내고 도장으로 바꿀 생각이라면 <a href="paint-calculator.html">페인트 소요량 계산기</a>를,
+            전체 공사비 적정성은 <a href="estimate-checker.html">총견적 판독기</a>에서 확인하세요.
+          </p>
+
           <h2 id="faq">자주 묻는 질문</h2>
           <div class="faq">
             <details class="qa">
@@ -452,6 +550,23 @@
                 일부 시공은 출장비가 붙어 평당 단가가 전체 시공보다 20~30% 높습니다.
               </p></div>
             </details>
+            <details class="qa">
+              <summary>벽지 자재를 직접 사고 시공만 맡기면 얼마나 아끼나요?</summary>
+              <div class="a"><p>
+                전용 24평 합지 소폭 기준으로 자재+부자재가 78만 1,885원, 품값이 60만원, 철거가 12만원입니다.
+                자재를 직접 사면 자재비에서 10~20%를 아낄 수 있지만, 부족분 추가 주문과 파손 책임이 고객에게 오고
+                시공사가 자기 자재에 붙이는 A/S를 거절할 수 있습니다. 직접 살 때는 1~2롤을 더 넉넉히 주문하고,
+                시공 전에 수량·로트를 검수하세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>공급 34평 아파트(전용 27평) 도배 비용은 얼마인가요?</summary>
+              <div class="a"><p>
+                전용 27평 기준으로 천장까지 포함하면 합지 소폭 27롤 168만 9,621원, 실크 소폭 22롤 261만 621원입니다
+                (자재+부자재+품값+철거, 업체 이윤·부가세 별도). 시공사 손이 덜 가는 실크 도배는 업체 이윤·부가세까지 더하면
+                300만원 안팎이 흔합니다. 매물에 ‘공급 34평’만 적혀 있으면 전용면적 25~27평으로 보고 계산하세요.
+              </p></div>
+            </details>
           </div>
 
           <hr>
@@ -477,6 +592,10 @@
             <li><a href="#labor">인건비(품) 기준</a></li>
             <li><a href="#before">시공 전 체크리스트</a></li>
             <li><a href="#defect">하자 예방</a></li>
+            <li><a href="#examples">전용면적별 롤 수·금액</a></li>
+            <li><a href="#pattern">무늬 로스와 여유 롤</a></li>
+            <li><a href="#extra">추가금 함정</a></li>
+            <li><a href="#after">시공 후 확인 체크</a></li>
             <li><a href="#faq">자주 묻는 질문</a></li>
           </ol>
         </aside>
@@ -513,6 +632,7 @@
         <ul>
           <li><a href="estimate-checker.html">총견적 판독기</a></li>
           <li><a href="bathroom-option.html">욕실 옵션 계산기</a></li>
+          <li><a href="window-calculator.html">샷시·창호 교체</a></li>
           <li><a href="schedule-planner.html">공사 일정표</a></li>
           <li><a href="checklist.html">공정별 체크리스트</a></li>
           <li><a href="loan-calculator.html">대출·중개수수료</a></li>

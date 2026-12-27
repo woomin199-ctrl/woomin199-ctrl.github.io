@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아파트 샷시·창호 교체 비용 계산기 — 평수별·브랜드별 예상 견적 | 인테리어 계산소</title>
+<meta name="description" content="전용면적과 창 종류(단창·이중창·시스템창호), 유리 사양(22·24·26mm 로이유리), 브랜드(KCC·LX하우시스·현대L&amp;C·중소), 확장 여부, 층수를 넣으면 2026년 시세에 약 10% 여유를 더한 샷시·창호 교체 예상 견적과 항목별 내역, 브랜드별 비교를 바로 계산합니다.">
+<meta name="keywords" content="샷시 교체 비용 계산기, 아파트 창호 교체 비용, 샷시 가격, 이중창 가격, 로이유리 24mm, KCC 샷시, LX하우시스 창호, 시스템창호 가격, 그린리모델링 이자지원">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://woomin199-ctrl.github.io/window-calculator.html">
+<meta name="theme-color" content="#0e7c6b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인테리어 계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="아파트 샷시·창호 교체 비용 계산기 — 평수별·브랜드별 예상 견적">
+<meta property="og:description" content="전용면적·창 종류·유리 사양·브랜드·확장 여부·층수를 넣으면 샷시 교체 예상 견적과 항목별 내역이 바로 나옵니다. 2026년 시세 기준.">
+<meta property="og:url" content="https://woomin199-ctrl.github.io/window-calculator.html">
+<meta property="og:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인테리어 계산소 — 아파트 샷시·창호 교체 비용 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아파트 샷시·창호 교체 비용 계산기">
+<meta name="twitter:description" content="전용면적·창 종류·유리 사양·브랜드별 샷시 교체 예상 견적을 계산합니다.">
+<meta name="twitter:image" content="https://woomin199-ctrl.github.io/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261215b">
+<script>try{var t=localStorage.getItem('calc-theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "아파트 샷시·창호 교체 비용 계산기",
+  "url": "https://woomin199-ctrl.github.io/window-calculator.html",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "description": "전용면적, 발코니 확장 여부, 교체 범위, 창 종류(단창·이중창·시스템창호), 유리 사양(22·24·26mm 로이유리), 브랜드, 층수를 입력하면 샷시·창호 교체 예상 견적과 철거·폐기물·양중·마감·부가세 내역, 브랜드별 비교를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "인테리어 계산소", "url": "https://woomin199-ctrl.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "24평 아파트 샷시 전체 교체 비용은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전용 24평(약 79㎡) 기준으로 창호 면적을 약 21㎡로 잡고, 이중창·로이 복층 24mm·KCC·4~10층·부가세 포함으로 계산하면 약 889만 원입니다. 2026년 공개 견적과 시공 사례는 24평 전체 교체 650만~1,000만 원대(일부 1,200만 원까지)로 차이가 큽니다. 브랜드, 유리 사양, 확장 여부, 철거·양중 포함 여부에 따라 달라지므로 실측 견적 2~3곳을 비교하세요." } },
+    { "@type": "Question", "name": "단창과 이중창 중 무엇을 골라야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "발코니를 확장한 세대는 그 창이 곧 외벽이라 이중창이 사실상 표준입니다. 발코니가 남아 있는 비확장 세대는 바깥 공기와 맞닿는 외창만 단창으로 하고 실내 창은 그대로 두는 선택지도 있습니다. 단창은 이중창의 약 70% 수준이고, 시스템창호는 기밀·단열·방음이 가장 좋지만 이중창의 1.5배 안팎입니다." } },
+    { "@type": "Question", "name": "로이유리는 22mm와 24mm, 26mm 중 무엇이 좋나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "22·24·26mm는 유리 한 장 두께가 아니라 유리+공기층+유리를 합친 복층유리 전체 두께입니다(22mm=5+12+5, 24mm=5+14+5, 26mm=5+16+5). 공기층이 넓을수록 단열에 유리하지만 일정 폭을 넘으면 대류가 생겨 이득이 줄어듭니다. 같은 두께라면 로이유리·아르곤가스 적용 여부가 더 중요하고, 외부와 맞닿는 확장 거실·발코니 창에는 로이 24mm 이상을, 실내 방·주방 창은 22mm로도 충분합니다." } },
+    { "@type": "Question", "name": "발코니 확장 여부에 따라 비용이 얼마나 차이 나나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "확장 세대는 창호가 외벽 라인에 맞춰 커져 면적을 약 12% 크게 잡고, 외창이 곧 실내 벽이므로 이중창·로이유리가 필요합니다. 이 계산기에서는 24평 이중창·로이 24mm·KCC 기준으로 비확장 약 889만 원, 확장 약 994만 원으로 약 105만 원 차이가 납니다." } },
+    { "@type": "Question", "name": "그린리모델링 이자지원으로 샷시 교체비를 지원받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2016년 1월 1일 이전에 사용승인을 받은 민간 건축물이 대상입니다. 공동주택은 대출 한도 최대 3,000만 원, 은행 대출은 60개월까지이며 2026년 이자지원율은 기본 4.5%p(에너지 성능개선 20~30% 미만), 성능개선 30% 이상이거나 신혼부부·다자녀·고령자·차상위·국가유공자는 5.5%p입니다. 공사 전에 그린리모델링 창조센터에서 사업확인서를 받아야 하고 이미 끝난 공사는 신청할 수 없으며, 예산 소진 시 조기 종료됩니다." } },
+    { "@type": "Question", "name": "싼 견적이 나중에 더 비싸지는 경우는 어떤 항목 때문인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "철거비, 폐기물 처리비, 사다리차(양중비), 외부 실리콘 코킹과 우레탄폼 충진, 내부 몰딩 마감, 방충망, 래핑 색상, 부가세가 빠진 채로 총액만 적힌 견적이 흔합니다. 또 철거 후에야 보이는 벽체 파손·단열 누락 보수가 추가되기도 합니다. 같은 창 개수·유리 사양·포함 항목으로 2~3곳 실측 견적을 받고, 항목이 분리된 견적서로 비교하세요." } }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4158374258741071"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="인테리어 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 견적 · 공정</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <details class="nav-group">
+        <summary>자재 계산기</summary>
+        <div class="menu">
+          <a href="tile-calculator.html">욕실·타일 자재비</a>
+          <a href="flooring-calculator.html">도배·장판·강마루</a>
+          <a href="wallpaper-calculator.html">벽지 소요량</a>
+          <a href="paint-calculator.html">페인트 소요량</a>
+          <a href="area-calculator.html">평수 ↔ ㎡ 변환</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>견적·공정</summary>
+        <div class="menu">
+          <a href="estimate-checker.html">총견적 판독기</a>
+          <a href="bathroom-option.html">욕실 옵션 계산기</a>
+          <a href="window-calculator.html" aria-current="page">샷시·창호 교체</a>
+          <a href="schedule-planner.html">공사 일정표</a>
+          <a href="checklist.html">공정별 체크리스트</a>
+        </div>
+      </details>
+      <a href="loan-calculator.html">대출·수수료</a>
+      <a href="tips.html">가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환"></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span aria-hidden="true">/</span><span>샷시·창호 교체 비용 계산기</span>
+    </nav>
+    <h1>샷시·창호 교체 비용 계산기</h1>
+    <p class="lead">
+      전용면적과 창 종류(<strong>단창·이중창·시스템창호</strong>), 유리 사양(<strong>22·24·26mm 로이유리</strong>),
+      브랜드(KCC·LX하우시스·현대L&amp;C·중소), 발코니 확장 여부, 층수를 넣으면
+      <strong>자재·시공비 + 철거·폐기물 + 사다리차 양중비 + 실리콘 마감 + 부가세</strong>까지 항목별로 계산합니다.
+      <strong>실측 전 예상치</strong>이며, 현장 층수·사다리차 진입 여부·유리 사양·창 개수에 따라 실제 견적은 달라집니다.
+    </p>
+  </div>
+
+  <div class="wrap">
+    <div class="calc-layout">
+
+      <div class="calc-col">
+        <section class="panel" aria-labelledby="s1">
+          <div class="panel-head">
+            <span class="step">1</span>
+            <h2 id="s1">전용면적과 교체 범위</h2>
+            <span class="hint">1평 = 3.3058㎡</span>
+          </div>
+
+          <div class="field">
+            <label for="pyeong">전용면적</label>
+            <div class="input-group">
+              <input type="number" id="pyeong" value="24" step="0.5" min="8" max="100" inputmode="decimal">
+              <span class="unit">평</span>
+            </div>
+            <div class="chips" role="group" aria-label="전용면적 빠른 선택">
+              <button class="chip" type="button" data-pyeong="18">전용 18평 · 59㎡</button>
+              <button class="chip" type="button" data-pyeong="24" aria-pressed="true">전용 24평 · 79㎡</button>
+              <button class="chip" type="button" data-pyeong="30">전용 30평 · 99㎡</button>
+              <button class="chip" type="button" data-pyeong="34">전용 34평 · 112㎡</button>
+            </div>
+            <span class="field-sub" id="m2Hint">㎡로 환산하면 79.3㎡ · 추정 창호 면적 21.0㎡</span>
+          </div>
+
+          <div class="field">
+            <label for="expand">발코니 확장 여부</label>
+            <select id="expand">
+              <option value="no" selected>비확장 — 발코니가 그대로 있음</option>
+              <option value="yes">발코니 확장 — 창호 면적 약 12% 큼</option>
+            </select>
+            <span class="field-sub">확장 세대는 바깥 창이 곧 실내 벽이 되어 창호가 커지고, 이중창·로이유리가 사실상 필수입니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="scope">교체 범위</label>
+            <select id="scope">
+              <option value="all" selected>전체 교체 — 외창 + 내창(분합창)</option>
+              <option value="living">발코니 + 거실창만 (전체의 약 62%)</option>
+              <option value="balcony">발코니(전면·후면)만 (전체의 약 45%)</option>
+              <option value="room">방·주방 창만 (전체의 약 30%)</option>
+            </select>
+            <span class="field-sub">창호 면적 비율은 평형별 표준 추정치입니다. 실제 창 개수와 크기에 따라 달라집니다.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="s2">
+          <div class="panel-head">
+            <span class="step">2</span>
+            <h2 id="s2">창 종류와 유리 사양</h2>
+          </div>
+
+          <div class="field">
+            <label for="structure">창 종류</label>
+            <select id="structure">
+              <option value="single">하이샷시 단창 — 창 한 겹, 비확장 발코니·환기창에</option>
+              <option value="double" selected>하이샷시 이중창 — 창 두 겹, 가장 보편적</option>
+              <option value="system">시스템창호 — 기밀·단열·방음 최상, 고가</option>
+            </select>
+            <span class="field-sub" id="structureHint">이중창은 창틀 두 겹 사이에 공기층이 생겨 단열·방음이 좋습니다. 단창은 이중창의 약 70% 수준입니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="glass">유리 사양</label>
+            <select id="glass">
+              <option value="normal22">일반 복층 22mm (5+12+5)</option>
+              <option value="lowe22">로이 복층 22mm (5+12+5)</option>
+              <option value="lowe24" selected>로이 복층 24mm (5+14+5) — 표준</option>
+              <option value="lowe26">로이 복층 26mm (5+16+5) + 아르곤</option>
+            </select>
+            <span class="field-sub">22·24·26mm는 유리 한 장이 아니라 유리+공기층+유리를 합친 두께입니다. 같은 두께라면 로이유리·아르곤 적용 여부가 단열에 더 큽니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="brand">브랜드</label>
+            <select id="brand">
+              <option value="budget">중소·지역 업체 — 메이저 대비 약 25% 저렴</option>
+              <option value="kcc" selected>KCC — 가성비 1군</option>
+              <option value="lx">LX하우시스(지인) — 점유율 1위</option>
+              <option value="hyundai">현대L&amp;C — 1군</option>
+              <option value="premium">프리미엄(이건창호 등) — 이중창의 약 1.35배</option>
+            </select>
+            <span class="field-sub">같은 브랜드라도 보급형 라인인지 고단열 라인인지에 따라 금액이 더 크게 달라집니다. 견적서에 제품 모델명까지 적어 달라고 요청하세요.</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="s3">
+          <div class="panel-head">
+            <span class="step">3</span>
+            <h2 id="s3">층수와 추가 항목</h2>
+          </div>
+
+          <div class="field">
+            <label for="floor">층수 (양중 방법)</label>
+            <select id="floor">
+              <option value="low">1~3층 — 인력 양중 (양중비 없음)</option>
+              <option value="mid" selected>4~10층 — 사다리차 (약 22만원)</option>
+              <option value="high">11~15층 — 사다리차 대형 (약 33만원)</option>
+              <option value="top">16층 이상 — 크레인·특수 양중 (약 55만원)</option>
+            </select>
+            <span class="field-sub">큰 창은 엘리베이터에 들어가지 않아 사다리차·크레인이 필요합니다. 사다리차가 진입하지 못하는 동은 특수 장비비가 더 붙습니다.</span>
+          </div>
+
+          <div class="field">
+            <span class="field-label">별도 청구되기 쉬운 항목</span>
+            <div style="display:grid;gap:8px">
+              <label class="check" for="sealCheck">
+                <input type="checkbox" id="sealCheck" checked>
+                <span><b>실리콘·코킹·우레탄폼 마감</b> <span class="small">(자재+시공의 5%)</span></span>
+              </label>
+              <label class="check" for="reinforceCheck">
+                <input type="checkbox" id="reinforceCheck">
+                <span><b>구축(20년 이상) 벽체·단열 보강</b> <span class="small">(자재+시공의 8%)</span></span>
+              </label>
+              <label class="check" for="vatCheck">
+                <input type="checkbox" id="vatCheck" checked>
+                <span><b>부가세 10% 포함</b> <span class="small">(업체 견적은 대부분 별도)</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v6M12 7.6v.9"/></svg></span>
+            <p>이 계산기는 <b>실측 전 예상치</b>입니다. 실제 금액은 <b>현장 층수·사다리차 진입 여부·창 개수와 치수·유리 사양·철거 후 벽체 상태</b>에 따라 달라집니다. 계약 전에는 반드시 2~3곳의 현장 실측 견적을 비교하세요.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-col">
+        <section class="result-card" aria-labelledby="resTitle" aria-live="polite">
+          <div class="result-top">
+            <p class="label" id="resTitle">예상 샷시 교체 비용 (부가세 포함)</p>
+            <p class="amount" id="resTotal">0<small>원</small></p>
+            <p class="sub" id="resSubTotal">자재·시공 0원 + 철거·폐기물 0원</p>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span class="k">추정 창호 면적</span><span class="v" id="resArea">0㎡</span></div>
+            <div class="kv"><span class="k">㎡당 단가 (자재+시공)</span><span class="v" id="resUnit">0원/㎡</span></div>
+            <div class="kv"><span class="k">자재 + 시공비</span><span class="v" id="resMatLabor">0원</span></div>
+            <div class="kv"><span class="k">철거·폐기물 처리비 (12%)</span><span class="v" id="resRemoval">0원</span></div>
+            <div class="kv"><span class="k">양중비 (층수)</span><span class="v" id="resLift">0원</span></div>
+            <div class="kv"><span class="k">실리콘·코킹 마감 (5%)</span><span class="v" id="resSeal">0원</span></div>
+            <div class="kv"><span class="k">구축 벽체·단열 보강 (8%)</span><span class="v" id="resReinforce">0원</span></div>
+            <div class="kv"><span class="k">부가세 (10%)</span><span class="v" id="resVat">0원</span></div>
+            <div class="kv strong"><span class="k">예상 범위 (±15%)</span><span class="v" id="resRange">0원</span></div>
+
+            <h3 class="mt-24" style="font-size:14px">같은 조건, 브랜드별 총액</h3>
+            <table class="mini-table" aria-label="브랜드별 총액 비교">
+              <tbody id="brandBody"></tbody>
+            </table>
+
+            <h3 class="mt-24" style="font-size:14px">같은 조건, 교체 범위별 총액</h3>
+            <table class="mini-table" aria-label="교체 범위별 총액 비교">
+              <tbody id="scopeBody"></tbody>
+            </table>
+
+            <h3 class="mt-24" style="font-size:14px">같은 조건, 창 종류별 총액</h3>
+            <table class="mini-table" aria-label="창 종류별 총액 비교">
+              <tbody id="structureBody"></tbody>
+            </table>
+          </div>
+          <div class="result-note">
+            <p id="resBasis">전용 24평 · 비확장 · 전체 교체 · 이중창 · 로이 24mm · KCC · 4~10층 · 부가세 포함</p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="note-box warn">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5 21 19H3z"/><path d="M12 9.5v4.5M12 16.6v.9"/></svg></span>
+        <p><b>그린리모델링 이자지원(2026년)</b>을 받으면 샷시 교체비 대출 이자의 4.5~5.5%p를 정부가 부담합니다. 2016년 1월 1일 이전 사용승인 민간 건축물이 대상이고, 공동주택은 최대 3,000만원·60개월입니다. 공사 전에 사업확인서를 먼저 받아야 하며, 조건은 아래 <a href="#green">그린리모델링 이자지원 안내</a>에서 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section guide">
+    <div class="wrap">
+      <div class="guide-grid">
+        <article class="prose">
+
+          <h2 id="how">샷시 교체 비용은 어떻게 정해지나</h2>
+          <p>
+            샷시 견적은 “24평이면 얼마”처럼 평수만으로 정해지지 않습니다. 순서대로 보면 이렇습니다.
+          </p>
+          <ol>
+            <li><strong>창호 면적</strong> — 전용면적 1평당 약 0.875㎡(전용 24평이면 약 21㎡, 32평이면 약 28㎡)로 잡고, 발코니 확장 세대는 약 12%를 더합니다. 교체 범위(전체·발코니+거실·발코니만·방 창만)에 따라 비율을 곱합니다.</li>
+            <li><strong>㎡당 자재+시공 단가</strong> — 창 종류(단창 18만 / 이중창 25만 / 시스템창호 46만원)와 유리 사양(로이·아르곤 여부, 22·24·26mm), 브랜드 배수(중소 0.75 / KCC 0.97 / LX하우시스 1.03 / 현대L&amp;C 1.00 / 프리미엄 1.35)를 곱합니다.</li>
+            <li><strong>철거·폐기물 처리비</strong> — 자재+시공비의 약 12%(업계 통용 10~20%의 중간값). 기존 창틀과 유리를 뜯고 버리는 비용입니다.</li>
+            <li><strong>양중비</strong> — 1~3층은 인력 양중으로 0원, 4~10층 20만원대, 11~15층 30만원대, 16층 이상은 크레인·특수 양중으로 50만원대입니다.</li>
+            <li><strong>실리콘·코킹·우레탄폼 마감</strong> — 창틀과 벽 사이 틈을 채우고 안팎을 실리콘으로 막는 비용(자재+시공의 약 5%). 이 마감이 부실하면 새 창을 넣어도 바람이 들어옵니다.</li>
+            <li><strong>부가세 10%</strong> — 공개 가격표와 구두 견적 상당수가 부가세 별도입니다. 포함·별도를 반드시 확인하세요.</li>
+          </ol>
+          <p>
+            이 계산기의 단가는 2026년 공개 견적·시공 사례를 바탕으로 <strong>현실 시세보다 약 10% 여유 있는 기준</strong>을 씁니다.
+            같은 조건에서 실제 견적이 계산값보다 크게 낮다면 철거·폐기물·사다리차·실리콘 마감·부가세 중 빠진 항목이 있는지 먼저 확인하세요.
+          </p>
+
+          <h2 id="table">평수별 예상 견적 (2026년 말 기준)</h2>
+          <p>
+            아래 표는 이 계산기에 <strong>비확장 · 전체 교체 · 이중창 · 로이 복층 24mm · KCC · 4~10층 사다리차 · 실리콘 마감 포함 · 부가세 포함</strong>을 넣었을 때의 결과입니다.
+            같은 조건에서 브랜드만 바꾸면 중소 업체는 메이저 대비 약 25% 내려가고 프리미엄 브랜드는 약 35% 올라갑니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>전용면적별 샷시 전체 교체 예상 비용 (이중창·로이 24mm·KCC·4~10층·부가세 포함)</caption>
+              <thead><tr><th>전용면적</th><th class="num">추정 창호 면적</th><th class="num">㎡당 단가</th><th class="num">자재+시공</th><th class="num">철거·폐기물</th><th class="num">총 예상 비용</th></tr></thead>
+              <tbody>
+                <tr><td>전용 18평 (59㎡)</td><td class="num">15.8㎡</td><td class="num">320,100원</td><td class="num">5,041,575원</td><td class="num">604,989원</td><td class="num"><strong>6,730,507원</strong></td></tr>
+                <tr><td>전용 24평 (79㎡)</td><td class="num">21.0㎡</td><td class="num">320,100원</td><td class="num">6,722,100원</td><td class="num">806,652원</td><td class="num"><strong>8,893,343원</strong></td></tr>
+                <tr><td>전용 30평 (99㎡)</td><td class="num">26.3㎡</td><td class="num">320,100원</td><td class="num">8,402,625원</td><td class="num">1,008,315원</td><td class="num"><strong>11,056,178원</strong></td></tr>
+                <tr><td>전용 34평 (112㎡)</td><td class="num">29.8㎡</td><td class="num">320,100원</td><td class="num">9,522,975원</td><td class="num">1,142,757원</td><td class="num"><strong>12,498,069원</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            2026년 공개된 업체 견적·시공 사례(이중창·로이유리·메이저 브랜드·부가세 포함)는 24평 650만~1,000만원(일부 1,250만원), 32평 850만~1,150만원, 34평 950만~1,500만원 선으로 차이가 큽니다.
+            반대로 비확장 24평에서 외창만 400만원대에 끝낸 사례도 있습니다. 평수보다 <strong>확장 여부·창 개수·유리 사양</strong>이 금액을 더 크게 가릅니다.
+          </p>
+
+          <h2 id="brand-compare">브랜드·창 종류·유리 사양 비교</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>브랜드 구분과 가격 배수 (같은 등급·면적 기준)</caption>
+              <thead><tr><th>구분</th><th class="num">배수</th><th>해당 브랜드</th><th>특징</th></tr></thead>
+              <tbody>
+                <tr><td>중소·비메이커</td><td class="num">×0.75</td><td>지역 창호 제작·시공업체</td><td>유통 마진이 적어 저렴. 업체별 시공 품질 편차가 큼</td></tr>
+                <tr><td>메이저</td><td class="num">×1.00</td><td>현대L&amp;C</td><td>전국 대리점망·부품 호환성</td></tr>
+                <tr><td>메이저(가성비)</td><td class="num">×0.97</td><td>KCC</td><td>같은 등급에서 LX보다 5~10% 저렴한 경우가 많음</td></tr>
+                <tr><td>메이저(1위)</td><td class="num">×1.03</td><td>LX하우시스(지인)</td><td>점유율 1위, 시공 사례·부품 호환성 풍부</td></tr>
+                <tr><td>프리미엄</td><td class="num">×1.35</td><td>이건창호 등 시스템창호 중심</td><td>기밀·방음·디자인. 고급 등급일수록 차액이 커짐</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>창 종류별 비교</caption>
+              <thead><tr><th>종류</th><th class="num">㎡당 단가(기준)</th><th>단열·방음</th><th>이럴 때</th></tr></thead>
+              <tbody>
+                <tr><td><strong>하이샷시 단창</strong></td><td class="num">18만원</td><td>낮음</td><td>비확장 발코니의 외창, 환기창</td></tr>
+                <tr><td><strong>하이샷시 이중창</strong></td><td class="num">25만원</td><td>보통~좋음</td><td>확장 세대의 거실·방 창, 가장 보편적</td></tr>
+                <tr><td><strong>시스템창호</strong></td><td class="num">46만원</td><td>최상</td><td>대로변 소음, 한파가 심한 지역, 고급 마감</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>복층유리 두께와 유리 사양 (5mm 유리 2장 기준)</caption>
+              <thead><tr><th>사양</th><th>구성</th><th class="num">가격 배수</th><th>메모</th></tr></thead>
+              <tbody>
+                <tr><td>일반 복층 22mm</td><td>5 + 12 + 5</td><td class="num">×1.00</td><td>가장 기본. 로이 코팅 없음</td></tr>
+                <tr><td>로이 복층 22mm</td><td>5 + 12 + 5 + 로이</td><td class="num">×1.14</td><td>두께보다 로이 코팅이 체감 차이가 큼</td></tr>
+                <tr><td>로이 복층 24mm</td><td>5 + 14 + 5 + 로이</td><td class="num">×1.20</td><td>요즘 신축·리모델링 표준</td></tr>
+                <tr><td>로이 복층 26mm + 아르곤</td><td>5 + 16 + 5 + 로이 + 아르곤</td><td class="num">×1.26</td><td>확장 거실·발코니, 북향·외풍 심한 집</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            22·24·26mm는 유리 한 장 두께가 아니라 <strong>유리+공기층+유리를 합친 복층유리 전체 두께</strong>입니다.
+            숫자가 커진다는 건 가운데 공기층이 넓어진다는 뜻이고, 공기층은 일정 폭을 넘으면 안에서 대류가 생겨 단열 이득이 줄어듭니다.
+            그래서 26mm 일반유리보다 <strong>22mm 로이유리</strong>가 더 따뜻한 경우가 많습니다.
+            견적서에 “복층유리 24mm”라고만 적혀 있으면 로이유리가 아닐 수 있으니, <strong>로이유리·아르곤가스 충전 여부까지 문장으로 확인</strong>하세요.
+            발코니를 확장한 거실·방처럼 외부 공기와 바로 맞닿는 창은 로이 24mm 이상을, 실내 쪽 방 창·주방 창은 22mm로도 충분합니다.
+          </p>
+
+          <h2 id="expand-scope">확장·비확장, 외창·내창, 교체 범위</h2>
+          <p>
+            같은 평수에서 견적이 두 배 가까이 벌어지는 이유는 대부분 <strong>무엇을 바꾸는지</strong>가 다르기 때문입니다.
+          </p>
+          <ul>
+            <li><strong>외창과 내창</strong> — 아파트 창은 바깥 공기와 맞닿는 외창(발코니창)과 거실과 발코니 사이의 내창(분합창)으로 나뉩니다. 단열·방음을 결정하는 건 외창입니다. 예산이 빠듯하면 외창만 먼저 바꾸는 선택지가 있습니다.</li>
+            <li><strong>비확장 세대</strong> — 발코니가 완충 공간이라 외창을 단창으로 하는 선택이 가능합니다. 24평 비확장에서 외창 전체만 400만원대에 끝낸 사례도 있습니다.</li>
+            <li><strong>확장 세대</strong> — 창이 곧 외벽이라 이중창·로이유리가 사실상 표준이고, 창호 면적도 약 12% 큽니다. 24평 기준으로 비확장 889만원 → 확장 993만원(이중창·로이 24mm·KCC 기준)으로 약 104만원 차이가 납니다.</li>
+            <li><strong>부분 교체</strong> — 방 창 1~2개만 바꾸면 150만~300만원 선입니다. 다만 창 하나만 바꿔도 철거·양중·출동 비용은 똑같이 들어 창 개수에 비례해 싸지지는 않습니다.</li>
+          </ul>
+
+          <h2 id="extra">견적서에서 빠지기 쉬운 추가금 함정</h2>
+          <p>
+            싼 견적과 비싼 견적의 차이는 자재값만이 아닙니다. 아래 항목이 빠진 채 총액만 적힌 견적은 공사 당일에 다시 올라옵니다.
+            계약 전에 포함 여부를 표에다 체크해 두세요.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>샷시 견적서 추가금 점검표</caption>
+              <thead><tr><th>항목</th><th>흔한 누락·분쟁</th><th>확인할 질문</th></tr></thead>
+              <tbody>
+                <tr><td><strong>철거·폐기물</strong></td><td>“폐기물은 고객 처리”로 적어 두고 현장에서 추가 청구</td><td>기존 창틀·유리 폐기물 반출까지 포함인가?</td></tr>
+                <tr><td><strong>사다리차·양중</strong></td><td>층수 조건이 없거나 사다리차 진입 불가로 특수 장비비 추가</td><td>양중비가 포함인가, 별도면 기준 층수와 금액은?</td></tr>
+                <tr><td><strong>실리콘·코킹·우레탄폼</strong></td><td>“마감 포함”이라고만 쓰고 외부 코킹은 빠짐</td><td>외부 실리콘, 내부 실리콘, 틈새 충진까지 포함인가?</td></tr>
+                <tr><td><strong>몰딩·도배 손상 보수</strong></td><td>창틀 주변 몰딩·벽지가 뜯겨 나간 부분은 고객 부담</td><td>내부 몰딩과 손상된 벽지·타일 보수 범위는?</td></tr>
+                <tr><td><strong>방충망·손잡이·잠금장치</strong></td><td>기본 방충망·자동핸들이 별도 옵션</td><td>방충망은 창당 몇 개 포함인가, 미세방충망은 추가 얼마?</td></tr>
+                <tr><td><strong>래핑(색상)</strong></td><td>공개 단가는 대부분 백색 프레임 기준</td><td>외부 래핑·내부 색상 변경 시 창짝당 얼마인가?</td></tr>
+                <tr><td><strong>철거 후 벽체 보수</strong></td><td>결로로 썩은 목재 틀·떨어진 몰탈 보강이 사후 청구</td><td>보수가 필요할 때 사진 공유·동의 절차와 단가 기준은?</td></tr>
+                <tr><td><strong>부가세</strong></td><td>견적서 총액이 부가세 별도</td><td>총액이 부가세 포함인가?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            견적서는 <strong>“일식 ○○○만원”</strong>처럼 뭉뚱그린 것보다 자재비·시공비·철거비·폐기물·양중비·마감비가 나뉜 것이 비교하기 쉽습니다.
+            실측 후 금액이 바뀔 수 있는 항목(치수 변경, 벽체 보수)은 발생 조건과 단가 기준을 계약서에 적어 두세요.
+            같은 유리 사양·같은 포함 항목으로 맞춘 견적을 <strong>최소 2~3곳</strong> 비교하는 것이 가장 확실합니다.
+          </p>
+
+          <h2 id="checklist">실측·계약 전 체크리스트</h2>
+          <ul class="checklist">
+            <li><b>사진 견적인지 실측 견적인지</b> — 전화·사진만으로 받은 금액은 확정가가 아닙니다. 실측 후 서면 확정가를 받으세요.</li>
+            <li><b>창별 가로×세로 치수와 개수</b> — 거실·안방·작은방·주방·발코니(전면·후면)를 나눠 적고, 외창·내창을 구분합니다.</li>
+            <li><b>브랜드·모델명·유리 사양</b> — “LX 창호”만으로는 정보가 없습니다. 제품 라인(모델명), 유리 두께, 로이·아르곤 여부를 적습니다.</li>
+            <li><b>확장 여부와 단열 보강</b> — 확장 세대는 기존 확장부에 단열재가 빠진 경우가 있어, 철거 후 보강이 필요할 수 있습니다.</li>
+            <li><b>층수와 사다리차 자리</b> — 화단·지하주차장 상부·전선 때문에 사다리차를 세울 자리가 있는지 실측 때 함께 확인합니다.</li>
+            <li><b>방범창·차양·빨래건조대</b> — 창에 붙은 것들의 탈거·재설치가 견적에 들어 있는지 확인합니다.</li>
+            <li><b>관리사무소 절차</b> — 공사 신고, 엘리베이터 보양, 작업 가능 시간(주중 09:00~18:00), 소음 공정 제한을 미리 확인합니다.</li>
+            <li><b>하자보수 기간과 방식</b> — 보통 시공 1년·자재 5~10년. 비 오거나 강풍일 때 작업 연기 기준과 재방문 비용 부담 주체를 정합니다.</li>
+            <li><b>시공 당일 확인</b> — 외부 실리콘 코킹이 빈틈없이 찼는지, 우레탄폼 충진과 내부 몰딩 경계가 깔끔한지, 창 개폐와 잠금장치가 부드러운지 직접 열고 닫아 봅니다.</li>
+          </ul>
+          <p>
+            공사 일정은 <a href="schedule-planner.html">공사 일정표 생성기</a>에서 샷시 교체(1~2일, 비 오면 지연)를 넣어 잡을 수 있고,
+            전체 공사비가 적정한지는 <a href="estimate-checker.html">총견적 판독기</a>에서 확인하세요.
+          </p>
+
+          <h2 id="green">그린리모델링 이자지원 (2026년 기준)</h2>
+          <p>
+            창호 교체처럼 건물의 에너지 성능을 높이는 공사를 할 때, 공사비 대출 이자의 일부를 정부가 대신 내 주는 사업입니다.
+            국토교통부가 공고하고 국토안전관리원 <strong>그린리모델링 창조센터</strong>가 시행합니다.
+            2026년 공고(국토교통부 공고 제2026-350호, 3월 17일) 기준 내용은 이렇습니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>2026년 민간건축물 그린리모델링 이자지원 기준</caption>
+              <thead><tr><th>구분</th><th>내용</th></tr></thead>
+              <tbody>
+                <tr><td>지원 대상</td><td>2016년 1월 1일 이전에 사용승인을 받은 민간 건축물 (이미 끝난 공사는 신청 불가)</td></tr>
+                <tr><td>공동주택 지원 한도</td><td>최대 3,000만원 (최소 300만원, 10만원 단위) · 다주택자는 1채만</td></tr>
+                <tr><td>상환 기간</td><td>은행 60개월 (우리·국민·농협·신한) · 카드사 36개월(롯데·삼성) 또는 12·24개월(삼성)</td></tr>
+                <tr><td>이자지원율</td><td>기본 4.5%p (에너지 성능개선 비율 20~30% 미만) · 우대 5.5%p (30% 이상, 신혼부부·다자녀·고령자·차상위·국가유공자)</td></tr>
+                <tr><td>공동주택 지원 기준</td><td>에너지 성능개선 비율 20% 이상 또는 창호 소비효율등급 2등급 이상 적용 + 보일러 교체·단열공사·LED 교체 중 선택</td></tr>
+                <tr><td>고가주택 기준</td><td>2026년 6월 25일 변경공고로 9억원 초과 → 12억원 초과로 상향 (카드사는 고가주택도 신청 가능, 이자지원율 4.5% 고정)</td></tr>
+                <tr><td>신청 절차</td><td>사업자 신청 → 센터 심사 → 사업확인서 발급 → 금융기관 대출 조회 → 공사 → 완료확인서 → 대출 실행</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            예를 들어 3,000만원을 약정금리 6%·60개월 원리금균등으로 빌린다면, 지원 4.5%p를 받을 때 내 금리는 1.5%로 월 약 51만 9,300원,
+            우대 5.5%p면 내 금리 0.5%로 월 약 50만 6,400원입니다. 카드사 36개월(이자지원 4.5%)은 건축주 이자 부담이 없고 월 약 83만 3,300원입니다.
+            다만 <strong>원금은 갚아야 하고</strong>, 2026년 사업 예산(총 80억원)이 소진되면 조기 종료되며, 사업확인서가 있어도 신용도에 따라 대출이 제한될 수 있습니다.
+            조건은 해마다 바뀌므로 신청 전에 그린리모델링 창조센터의 최신 공고를 확인하세요.
+          </p>
+
+          <h2 id="faq">자주 묻는 질문</h2>
+          <div class="faq">
+            <details class="qa">
+              <summary>24평 아파트 샷시 전체 교체 비용은 얼마인가요?</summary>
+              <div class="a"><p>
+                전용 24평(약 79㎡) 기준으로 창호 면적을 약 21㎡로 잡고, 이중창·로이 복층 24mm·KCC·4~10층·부가세 포함으로 계산하면
+                약 889만원입니다. 2026년 공개 견적과 시공 사례는 24평 전체 교체 650만~1,000만원대(일부 1,250만원)로 차이가 큽니다.
+                브랜드, 유리 사양, 확장 여부, 철거·양중 포함 여부에 따라 달라지므로 실측 견적 2~3곳을 비교하세요.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>단창과 이중창 중 무엇을 골라야 하나요?</summary>
+              <div class="a"><p>
+                발코니를 확장한 세대는 그 창이 곧 외벽이라 이중창이 사실상 표준입니다.
+                발코니가 남아 있는 비확장 세대는 바깥 공기와 맞닿는 외창만 단창으로 하고 실내 창은 그대로 두는 선택지도 있습니다.
+                단창은 이중창의 약 70% 수준이고, 시스템창호는 기밀·단열·방음이 가장 좋지만 이중창의 1.5배 안팎입니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>로이유리는 22mm와 24mm, 26mm 중 무엇이 좋나요?</summary>
+              <div class="a"><p>
+                22·24·26mm는 유리 한 장 두께가 아니라 유리+공기층+유리를 합친 복층유리 전체 두께입니다(22mm=5+12+5, 24mm=5+14+5, 26mm=5+16+5).
+                공기층이 넓을수록 단열에 유리하지만 일정 폭을 넘으면 대류가 생겨 이득이 줄어듭니다.
+                같은 두께라면 로이유리·아르곤가스 적용 여부가 더 중요하고, 외부와 맞닿는 확장 거실·발코니 창에는 로이 24mm 이상을,
+                실내 방·주방 창은 22mm로도 충분합니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>발코니 확장 여부에 따라 비용이 얼마나 차이 나나요?</summary>
+              <div class="a"><p>
+                확장 세대는 창호가 외벽 라인에 맞춰 커져 면적을 약 12% 크게 잡고, 외창이 곧 실내 벽이므로 이중창·로이유리가 필요합니다.
+                이 계산기에서는 24평 이중창·로이 24mm·KCC 기준으로 비확장 약 889만원, 확장 약 993만원으로 약 104만원 차이가 납니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>그린리모델링 이자지원으로 샷시 교체비를 지원받을 수 있나요?</summary>
+              <div class="a"><p>
+                2016년 1월 1일 이전에 사용승인을 받은 민간 건축물이 대상입니다. 공동주택은 대출 한도 최대 3,000만원, 은행 대출은 60개월까지이며
+                2026년 이자지원율은 기본 4.5%p(에너지 성능개선 20~30% 미만), 성능개선 30% 이상이거나 신혼부부·다자녀·고령자·차상위·국가유공자는 5.5%p입니다.
+                공사 전에 그린리모델링 창조센터에서 사업확인서를 받아야 하고 이미 끝난 공사는 신청할 수 없으며, 예산 소진 시 조기 종료됩니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>싼 견적이 나중에 더 비싸지는 경우는 어떤 항목 때문인가요?</summary>
+              <div class="a"><p>
+                철거비, 폐기물 처리비, 사다리차(양중비), 외부 실리콘 코킹과 우레탄폼 충진, 내부 몰딩 마감, 방충망, 래핑 색상, 부가세가 빠진 채로
+                총액만 적힌 견적이 흔합니다. 또 철거 후에야 보이는 벽체 파손·단열 누락 보수가 추가되기도 합니다.
+                같은 창 개수·유리 사양·포함 항목으로 2~3곳 실측 견적을 받고, 항목이 분리된 견적서로 비교하세요.
+              </p></div>
+            </details>
+          </div>
+
+          <hr>
+          <p class="small">
+            이 계산기의 단가는 2026년 공개된 업체 견적·시공 사례와 시장 조사 자료를 바탕으로 현실 시세보다 약 10% 여유 있게 잡은 참고값입니다.
+            창호 면적은 전용면적 1평당 0.875㎡(확장 세대 +12%)로 추정한 값이라 실제 창 개수·치수와 다를 수 있고,
+            브랜드·제품 라인·지역·시공 시점·현장 여건에 따라 실제 견적은 달라집니다. 계약 전 현장 실측 견적을 기준으로 판단하세요.
+          </p>
+
+          <h3 id="sources" style="font-size:15px;margin-top:28px">참고 자료</h3>
+          <ul class="small">
+            <li><a href="https://www.gov.kr/portal/ntnadmNews/4681518" target="_blank" rel="noopener noreferrer">정부24 — 국토교통부 「그린리모델링 최대 5.5% 이자 지원」(2026. 3. 17.)</a></li>
+            <li><a href="https://k-esco.co.kr/images/2026_green_remodeling_notice.pdf" target="_blank" rel="noopener noreferrer">국토교통부 공고 제2026-350호 — 2026년 민간건축물 그린리모델링 이자지원 사업 공고</a></li>
+            <li><a href="https://glasswallet.com/calculate/window-frame-cost/cost-by-size/" target="_blank" rel="noopener noreferrer">유리지갑 — 아파트 평형별 샷시 교체 비용(2026년 기준)</a></li>
+            <li><a href="https://glasswallet.com/calculate/window-frame-cost/brand-comparison/" target="_blank" rel="noopener noreferrer">유리지갑 — 샷시 브랜드별 가격 비교</a></li>
+            <li><a href="https://junepost.com/apartment-window-frame-replacement-cost/" target="_blank" rel="noopener noreferrer">아파트 샷시 교체 비용 — 24평·32평 실제 공개 견적 사례</a></li>
+            <li><a href="https://blog.kccjinsung.com/1778/" target="_blank" rel="noopener noreferrer">KCC 진성창호 — 이중창 가격 총정리(24평 800만~1,200만원, 34평 1,200만~1,700만원)</a></li>
+            <li><a href="https://kywindow.com/guide/green-remodeling-loan/" target="_blank" rel="noopener noreferrer">경인창호 — 그린리모델링 이자지원으로 샷시를 바꿀 수 있나요(2026년 공고 대조)</a></li>
+          </ul>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="estimate-checker.html">총견적 판독기로 전체 견적 확인</a>
+            <a class="btn btn-ghost" href="tile-calculator.html">욕실·타일 자재비 계산</a>
+            <a class="btn btn-ghost" href="schedule-planner.html">공사 일정표 짜기</a>
+          </div>
+
+        </article>
+
+        <aside class="toc" aria-label="목차">
+          <h3>이 페이지 목차</h3>
+          <ol>
+            <li><a href="#how">비용 산정 구조</a></li>
+            <li><a href="#table">평수별 예상 견적</a></li>
+            <li><a href="#brand-compare">브랜드·창 종류·유리 비교</a></li>
+            <li><a href="#expand-scope">확장·비확장·교체 범위</a></li>
+            <li><a href="#extra">추가금 함정</a></li>
+            <li><a href="#checklist">실측·계약 체크리스트</a></li>
+            <li><a href="#green">그린리모델링 이자지원</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+            <li><a href="#sources">참고 자료</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="12" width="34" height="40" rx="5" stroke="#fff" stroke-width="4"/><rect x="21" y="18" width="22" height="8" rx="2" fill="#fff"/><circle cx="23" cy="34" r="3" fill="#fff"/><circle cx="32" cy="34" r="3" fill="#fff"/><circle cx="41" cy="34" r="3" fill="#fff"/><circle cx="23" cy="43" r="3" fill="#fff"/><circle cx="32" cy="43" r="3" fill="#fff"/><circle cx="41" cy="43" r="3" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text"><strong>인테리어 계산소</strong><small>자재비 · 견적 · 공정</small></span>
+      </a>
+      <p>인테리어 자재비와 평수, 대출·중개보수를 계산하는 무료 도구 모음입니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h4>자재 계산기</h4>
+        <ul>
+          <li><a href="tile-calculator.html">욕실·타일 자재비</a></li>
+          <li><a href="flooring-calculator.html">도배·장판·강마루</a></li>
+          <li><a href="wallpaper-calculator.html">벽지 소요량</a></li>
+          <li><a href="paint-calculator.html">페인트 도장 면적</a></li>
+          <li><a href="area-calculator.html">평수 ↔ ㎡ 변환</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>견적·공정</h4>
+        <ul>
+          <li><a href="estimate-checker.html">총견적 판독기</a></li>
+          <li><a href="bathroom-option.html">욕실 옵션 계산기</a></li>
+          <li><a href="window-calculator.html">샷시·창호 교체</a></li>
+          <li><a href="schedule-planner.html">공사 일정표</a></li>
+          <li><a href="checklist.html">공정별 체크리스트</a></li>
+          <li><a href="loan-calculator.html">대출·중개수수료</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="tips.html">인테리어 가이드</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개·문의</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> 인테리어 계산소. 모든 계산 결과는 참고용 추정치입니다.</p>
+    <p>표시된 금액은 실제 견적·계약 조건과 다를 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/common.js?v=20261215b" defer></script>
+<script>
+(function () {
+  var PYEONG_M2 = 3.3058;
+  var WIN_M2_PER_PYEONG = 0.875;   // 전용면적 1평당 창호 면적 (24평 21㎡, 32평 28㎡ 기준)
+  var EXPAND_MUL = 1.12;           // 발코니 확장 세대 창호 면적 +12%
+  var MARGIN = 1.10;               // 2026년 실시세 대비 약 10% 여유
+
+  // 2026년 공개 견적·시장 조사 기준 (메이저 브랜드 ×1.0, 자재+시공, ㎡당)
+  var STRUCTURE = {
+    single: { name: '하이샷시 단창', rate: 180000, baseGlass: 1.00 },
+    double: { name: '하이샷시 이중창', rate: 250000, baseGlass: 1.00 },
+    system: { name: '시스템창호', rate: 460000, baseGlass: 1.20 }
+  };
+  var GLASS = {
+    normal22: { name: '일반 복층 22mm', mul: 1.00 },
+    lowe22: { name: '로이 복층 22mm', mul: 1.14 },
+    lowe24: { name: '로이 복층 24mm', mul: 1.20 },
+    lowe26: { name: '로이 복층 26mm+아르곤', mul: 1.26 }
+  };
+  var BRAND = {
+    budget: { name: '중소·지역 업체', mul: 0.75 },
+    kcc: { name: 'KCC', mul: 0.97 },
+    lx: { name: 'LX하우시스(지인)', mul: 1.03 },
+    hyundai: { name: '현대L&C', mul: 1.00 },
+    premium: { name: '프리미엄(이건창호 등)', mul: 1.35 }
+  };
+  var SCOPE = {
+    all: { name: '전체 교체', frac: 1.00 },
+    living: { name: '발코니+거실창', frac: 0.62 },
+    balcony: { name: '발코니만', frac: 0.45 },
+    room: { name: '방·주방 창만', frac: 0.30 }
+  };
+  var FLOOR = {
+    low: { name: '1~3층 (인력 양중)', lift: 0 },
+    mid: { name: '4~10층 (사다리차)', lift: 200000 },
+    high: { name: '11~15층 (사다리차 대형)', lift: 300000 },
+    top: { name: '16층 이상 (크레인·특수 양중)', lift: 500000 }
+  };
+  var DEMO_RATE = 0.12;       // 철거·폐기물 처리비
+  var SEAL_RATE = 0.05;       // 실리콘·코킹·우레탄폼 마감
+  var REINFORCE_RATE = 0.08;  // 구축 벽체·단열 보강
+  var VAT_RATE = 0.10;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    pyeong: $('pyeong'), expand: $('expand'), scope: $('scope'), structure: $('structure'),
+    glass: $('glass'), brand: $('brand'), floor: $('floor'),
+    sealCheck: $('sealCheck'), reinforceCheck: $('reinforceCheck'), vatCheck: $('vatCheck')
+  };
+  var BRAND_ORDER = ['budget', 'kcc', 'lx', 'hyundai', 'premium'];
+  var SCOPE_ORDER = ['all', 'living', 'balcony', 'room'];
+  var STRUCTURE_ORDER = ['single', 'double', 'system'];
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function man(n) { return Math.round(n / 10000).toLocaleString('ko-KR') + '만원'; }
+
+  function compute(o) {
+    var winArea = o.pyeong * WIN_M2_PER_PYEONG * (o.expand ? EXPAND_MUL : 1) * SCOPE[o.scope].frac;
+    var s = STRUCTURE[o.structure], g = GLASS[o.glass], b = BRAND[o.brand];
+    var unit = s.rate * (g.mul / s.baseGlass) * b.mul * MARGIN;
+    var matLabor = Math.round(winArea * unit);
+    var removal = Math.round(matLabor * DEMO_RATE);
+    var lift = Math.round(FLOOR[o.floor].lift * MARGIN / 10000) * 10000;
+    var seal = o.seal ? Math.round(matLabor * SEAL_RATE) : 0;
+    var reinforce = o.reinforce ? Math.round(matLabor * REINFORCE_RATE) : 0;
+    var sub = matLabor + removal + lift + seal + reinforce;
+    var vat = o.vat ? Math.round(sub * VAT_RATE) : 0;
+    var total = sub + vat;
+    return { winArea: winArea, unit: unit, matLabor: matLabor, removal: removal, lift: lift,
+      seal: seal, reinforce: reinforce, vat: vat, total: total,
+      low: Math.round(total * 0.85), high: Math.round(total * 1.15) };
+  }
+
+  function readOpts() {
+    return {
+      pyeong: Math.min(100, Math.max(8, num(els.pyeong.value, 24))),
+      expand: els.expand.value === 'yes',
+      scope: els.scope.value,
+      structure: els.structure.value,
+      glass: els.glass.value,
+      brand: els.brand.value,
+      floor: els.floor.value,
+      seal: els.sealCheck.checked,
+      reinforce: els.reinforceCheck.checked,
+      vat: els.vatCheck.checked
+    };
+  }
+
+  function calc() {
+    var o = readOpts();
+    var r = compute(o);
+    var pyeong = o.pyeong;
+    var areaM2 = o.pyeong * PYEONG_M2;
+
+    $('resTitle').textContent = '예상 샷시 교체 비용' + (o.vat ? ' (부가세 포함)' : ' (부가세 별도)');
+    $('resTotal').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
+    $('resSubTotal').textContent = '자재·시공 ' + man(r.matLabor) + ' + 철거·폐기물 ' + man(r.removal)
+      + ' + 양중 ' + man(r.lift)
+      + (r.seal ? ' + 마감 ' + man(r.seal) : '')
+      + (r.reinforce ? ' + 보강 ' + man(r.reinforce) : '')
+      + (r.vat ? ' + 부가세 ' + man(r.vat) : '');
+
+    $('resArea').textContent = r.winArea.toFixed(1) + '㎡' + (o.expand ? ' (확장 +12% 반영)' : '');
+    $('resUnit').textContent = won(r.unit) + '/㎡';
+    $('resMatLabor').textContent = won(r.matLabor);
+    $('resRemoval').textContent = won(r.removal);
+    $('resLift').textContent = r.lift ? won(r.lift) + ' (' + FLOOR[o.floor].name + ')' : '없음 (' + FLOOR[o.floor].name + ')';
+    $('resSeal').textContent = r.seal ? won(r.seal) : '미포함';
+    $('resReinforce').textContent = r.reinforce ? won(r.reinforce) : '미포함';
+    $('resVat').textContent = r.vat ? won(r.vat) : '미포함 (부가세 별도)';
+    $('resRange').textContent = man(r.low) + ' ~ ' + man(r.high);
+
+    var body = '';
+    BRAND_ORDER.forEach(function (k, i) {
+      var c = Object.assign({}, o, { brand: k });
+      var e = compute(c);
+      var bold = (k === o.brand);
+      body += '<tr' + (i === BRAND_ORDER.length - 1 ? ' style="border-bottom:0"' : '') + '>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>' + BRAND[k].name + '</td>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:800"' : '') + '>'
+        + won(e.total) + '</td></tr>';
+    });
+    $('brandBody').innerHTML = body;
+
+    var sbody = '';
+    SCOPE_ORDER.forEach(function (k, i) {
+      var e = compute(Object.assign({}, o, { scope: k }));
+      var bold = (k === o.scope);
+      sbody += '<tr' + (i === SCOPE_ORDER.length - 1 ? ' style="border-bottom:0"' : '') + '>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>' + SCOPE[k].name + '</td>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:800"' : '') + '>'
+        + won(e.total) + '</td></tr>';
+    });
+    $('scopeBody').innerHTML = sbody;
+
+    var tbody = '';
+    STRUCTURE_ORDER.forEach(function (k, i) {
+      var e = compute(Object.assign({}, o, { structure: k }));
+      var bold = (k === o.structure);
+      tbody += '<tr' + (i === STRUCTURE_ORDER.length - 1 ? ' style="border-bottom:0"' : '') + '>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:750"' : '') + '>' + STRUCTURE[k].name + '</td>'
+        + '<td' + (bold ? ' style="color:var(--brand-strong);font-weight:800"' : '') + '>'
+        + won(e.total) + '</td></tr>';
+    });
+    $('structureBody').innerHTML = tbody;
+
+    $('resBasis').textContent = '전용 ' + pyeong.toFixed(1) + '평 · ' + (o.expand ? '발코니 확장' : '비확장') + ' · '
+      + SCOPE[o.scope].name + ' · ' + STRUCTURE[o.structure].name + ' · ' + GLASS[o.glass].name + ' · '
+      + BRAND[o.brand].name + ' · ' + FLOOR[o.floor].name
+      + (o.seal ? ' · 실리콘 마감 포함' : ' · 실리콘 마감 미포함')
+      + (o.reinforce ? ' · 구축 보강 포함' : '')
+      + (o.vat ? ' · 부가세 포함' : ' · 부가세 별도');
+
+    $('m2Hint').textContent = '㎡로 환산하면 ' + areaM2.toFixed(1) + '㎡ · 추정 창호 면적 '
+      + (o.pyeong * WIN_M2_PER_PYEONG * (o.expand ? EXPAND_MUL : 1) * SCOPE[o.scope].frac).toFixed(1) + '㎡';
+
+    $('structureHint').textContent = o.structure === 'single'
+      ? '단창은 창 한 겹으로, 비확장 발코니 외창·환기창에 씁니다. 이중창의 약 70% 수준입니다.'
+      : o.structure === 'system'
+        ? '시스템창호는 다중 잠금으로 창틀에 압착해 기밀·단열·방음이 가장 좋습니다. 이중창의 1.5배 안팎입니다.'
+        : '이중창은 창틀 두 겹 사이에 공기층이 생겨 단열·방음이 좋습니다. 확장 세대의 표준입니다.';
+  }
+
+  Object.keys(els).forEach(function (k) {
+    els[k].addEventListener('input', calc);
+    els[k].addEventListener('change', calc);
+  });
+
+  var chips = document.querySelectorAll('.chip[data-pyeong]');
+  Array.prototype.forEach.call(chips, function (chip) {
+    chip.addEventListener('click', function () {
+      els.pyeong.value = chip.getAttribute('data-pyeong');
+      Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      calc();
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

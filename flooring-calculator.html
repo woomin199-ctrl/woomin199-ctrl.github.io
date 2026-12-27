@@ -58,7 +58,11 @@
     { "@type": "Question", "name": "장판과 강마루 중 어떤 게 나을까요?",
       "acceptedAnswer": { "@type": "Answer", "text": "물을 자주 쓰는 주방·욕실 인접 공간과 빠른 시공이 필요하면 장판이 낫고, 바닥 질감과 수명(15년 이상)을 중시하고 걸레질을 자주 한다면 강마루가 낫습니다. 비용은 24평 기준 장판 2.2T 약 150만원, 강마루 약 320만원 수준으로 강마루가 두 배 정도입니다." } },
     { "@type": "Question", "name": "벽지 1롤은 몇 평인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "소폭 벽지는 폭 106cm에 합지 12.5m, 실크 15.5m라 이론 면적이 합지 13.3㎡, 실크 16.4㎡입니다. 무늬 맞춤과 모서리 로스 때문에 실제 시공 가능 면적은 합지 약 11.5㎡(3.5평), 실크 약 14.5㎡(4.4평)로 보는 것이 안전합니다." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "소폭 벽지는 폭 106cm에 합지 12.5m, 실크 15.5m라 이론 면적이 합지 13.3㎡, 실크 16.4㎡입니다. 무늬 맞춤과 모서리 로스 때문에 실제 시공 가능 면적은 합지 약 11.5㎡(3.5평), 실크 약 14.5㎡(4.4평)로 보는 것이 안전합니다." } },
+    { "@type": "Question", "name": "전용 24평 도배+장판 비용은 실제로 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "천장까지 포함하면 24평 기준 합지 24롤, 실크 19롤, 장판 2.2T 47m가 필요합니다. 계산기 기준 합지+장판 301만원, 실크+장판 381만원(자재+품값+철거, 걸레받이·문컷팅·폐기물 제외)이고, 업체 이윤·부가세와 바탕 퍼티·가구 이동이 더해지면 실제 견적은 10~20% 높아집니다." } },
+    { "@type": "Question", "name": "장판 1.8T·2.2T·3.2T는 어떻게 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "두께가 올라갈수록 자재비가 오르고 시공비는 2.2T 이상이면 거의 같습니다. 전용 24평 바닥 기준 장판 1.8T 123만원, 2.2T 152만원, 3.2T 186만원, 강마루 324만원 선입니다. 1.8T는 임대·단기 거주, 2.2T는 자가 아파트 기본, 3.2T는 상가·고급 마감, 강마루는 15년 이상 거주하며 나무 질감을 원할 때 고릅니다." } }
   ]
 }
 </script>
@@ -92,6 +96,7 @@
         <div class="menu">
           <a href="estimate-checker.html">총견적 판독기</a>
           <a href="bathroom-option.html">욕실 옵션 계산기</a>
+          <a href="window-calculator.html">샷시·창호 교체</a>
           <a href="schedule-planner.html">공사 일정표</a>
           <a href="checklist.html">공정별 체크리스트</a>
         </div>
@@ -374,6 +379,93 @@
             거실처럼 넓고 눈에 잘 띄는 공간은 업체에 맡기고, 작은 방만 직접 하는 방식이 현실적입니다.
           </p>
 
+          <h2 id="examples">전용면적별 도배·장판·강마루 계산 예시</h2>
+          <p>
+            계산기에 <strong>전용면적, 천장까지 도배 체크, 업체 시공</strong>을 넣은 기본 결과입니다. 벽지 롤 수는 합지 소폭 11.5㎡·실크 소폭 14.5㎡를 1롤 유효면적으로 계산했고,
+            바닥은 장판 2.2T(폭 1.8m)·강마루(1박스 1.8㎡) 기준입니다.
+          </p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>전용면적별 소요량과 예상 비용 (천장 포함 · 자재+품값+철거 · 걸레받이 별도)</caption>
+              <thead><tr><th>전용면적</th><th class="num">벽+천장 면적</th><th class="num">합지/실크 롤</th><th class="num">장판 2.2T</th><th class="num">강마루</th><th class="num">합지+장판</th><th class="num">실크+장판</th><th class="num">실크+강마루</th></tr></thead>
+              <tbody>
+                <tr><td>18평 (59㎡)</td><td class="num">190㎡</td><td class="num">18롤 / 15롤</td><td class="num">35m</td><td class="num">36박스</td><td class="num">2,260,414원</td><td class="num">2,890,414원</td><td class="num">4,186,414원</td></tr>
+                <tr><td>24평 (79㎡)</td><td class="num">254㎡</td><td class="num">24롤 / 19롤</td><td class="num">47m</td><td class="num">48박스</td><td class="num">3,018,685원</td><td class="num">3,810,685원</td><td class="num">5,533,885원</td></tr>
+                <tr><td>32평 (106㎡)</td><td class="num">339㎡</td><td class="num">32롤 / 26롤</td><td class="num">62m</td><td class="num">63박스</td><td class="num">4,015,314원</td><td class="num">5,103,314원</td><td class="num">7,370,514원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            위 금액에는 업체 이윤과 부가세가 빠져 있습니다. 실제 견적에는 보통 10~20%가 더해지며, 문컷팅·폐기물·가구 이동·바닥 퍼티가 붙으면 추가됩니다.
+            계산기에서 ‘천장까지 도배’를 끄면 벽 면적이 24평 기준 254㎡에서 175㎡로 줄어 실크 도배가 약 32만원(35만→197만), 합지 도배가 약 23만원(150만→127만) 저렴해집니다.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data">
+              <caption>전용 24평 기준, 도배·바닥재만 따로 계산한 금액 (천장 포함 · 철거 포함)</caption>
+              <thead><tr><th>항목</th><th class="num">소요량</th><th class="num">예상 금액</th><th>메모</th></tr></thead>
+              <tbody>
+                <tr><td>합지 도배만</td><td class="num">24롤</td><td class="num">1,501,885원</td><td>평당 품값 2만 5천원, 자재 52만 8천원</td></tr>
+                <tr><td>실크 도배만</td><td class="num">19롤</td><td class="num">2,293,885원</td><td>평당 품값 4만 2천원, 자재 91만 2천원</td></tr>
+                <tr><td>장판 1.8T</td><td class="num">47m</td><td class="num">1,227,600원</td><td>임대·가성비. 평당 4~5만원</td></tr>
+                <tr><td>장판 2.2T</td><td class="num">47m</td><td class="num">1,516,800원</td><td>아파트 기본. 평당 5~7만원</td></tr>
+                <tr><td>장판 3.2T</td><td class="num">47m</td><td class="num">1,855,200원</td><td>상가·고급 마감. 평당 7~9만원</td></tr>
+                <tr><td>강마루</td><td class="num">48박스</td><td class="num">3,240,000원</td><td>자재+시공 평당 11~15만원. 문컷팅 별도</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="thickness">장판 두께와 강마루, 어떻게 고르나</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>장판 두께별 비교</caption>
+              <thead><tr><th>구분</th><th class="num">평당 단가(자재+시공)</th><th>내구성·특징</th><th>이럴 때</th></tr></thead>
+              <tbody>
+                <tr><td><strong>장판 1.8T</strong></td><td class="num">4~5만원</td><td>얇고 가벼움. 충격·찍힘에 약함. 수명 5~7년</td><td>임대·원룸·가성비·짧은 거주</td></tr>
+                <tr><td><strong>장판 2.2T</strong></td><td class="num">5~7만원</td><td>아파트 기본 두께. 시공비는 1.8T와 큰 차이 없음</td><td>자가 아파트 일반. 가장 무난</td></tr>
+                <tr><td><strong>장판 3.2T</strong></td><td class="num">7~9만원</td><td>쿠션감·소음 차단 좋음. 무겁고 자재비 높음</td><td>상가·고급 마감·아이가 있는 집</td></tr>
+                <tr><td><strong>강마루</strong></td><td class="num">11~15만원</td><td>나무 질감, 수명 15~20년. 물에 약하고 단차·문컷팅 필요</td><td>15년 이상 거주, 마루 질감 선호</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            장판은 두께보다 <strong>표면층(UV 코팅)과 뒷면 재질</strong>이 찍힘·변색을 좌우합니다. 같은 2.2T라도 제품에 따라 가격이 두 배 차이 나므로,
+            견적서에는 “장판 2.2T”만 적지 말고 제조사·두께·표면 처리를 적어 달라고 요청하세요.
+            강마루는 시공 두께 8~10mm라 기존 바닥보다 높아져 <strong>현관문·방문 밑단 컷팅</strong>(문 5~6개 기준 10~20만원)이 필요합니다.
+          </p>
+
+          <h2 id="extra">견적서에서 추가금이 붙는 함정</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>도배·장판 견적서 추가금 점검표</caption>
+              <thead><tr><th>항목</th><th>흔한 누락·분쟁</th><th>확인할 질문</th></tr></thead>
+              <tbody>
+                <tr><td><strong>바탕 퍼티·초배</strong></td><td>철거 후 벽면이 거칠면 퍼티·초배지가 추가 (평당 1만~2만원)</td><td>초배지·퍼티·바탕면 보수가 품값에 포함인가?</td></tr>
+                <tr><td><strong>문컷팅·문틀</strong></td><td>강마루 시공 시 문 밑단 절단·문틀 마감이 별도</td><td>문 5~6개 기준 컷팅비 포함인가?</td></tr>
+                <tr><td><strong>걸레받이·몰딩</strong></td><td>재사용 시 단차·파손. 교체 시 재료비+시공비 별도</td><td>걸레받이 교체가 포함인가, 평당 단가는 얼마인가?</td></tr>
+                <tr><td><strong>폐기물 처리</strong></td><td>기존 벽지·장판은 종량제 봉투·대형폐기물 처리 필요</td><td>철거 후 폐기물 반출까지 포함인가?</td></tr>
+                <tr><td><strong>가구 이동·보양</strong></td><td>장판·마루는 가구를 모두 빼야 하는데 보통 고객 부담. 붙박이장 뒤는 생략</td><td>가구 이동과 바닥 보양은 누가 하는가?</td></tr>
+                <tr><td><strong>천장 도배</strong></td><td>“도배 24평”에 천장이 빠져 있으면 롤 수가 8롤 적음</td><td>천장 면적과 롤 수가 견적서에 적혀 있는가?</td></tr>
+                <tr><td><strong>곰팡이·결로 보수</strong></td><td>외벽·욕실 인접 벽은 도배만 하면 재발</td><td>결로·곰팡이 원인 처리까지 범위인가?</td></tr>
+                <tr><td><strong>부가세</strong></td><td>견적 총액이 부가세 별도</td><td>총액이 부가세 포함인가?</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="process">도배·장판은 어떤 순서로 며칠 걸리나</h2>
+          <ol>
+            <li><strong>철거·바탕 정리 (0.5~1일)</strong> — 기존 벽지·장판을 제거하고, 벽면 크랙·못자국에 퍼티를 바릅니다. 퍼티가 마르는 시간이 하루 더 필요합니다.</li>
+            <li><strong>도배 (1.5~2일)</strong> — 초배 → 실크·합지 순서. 풀 건조에 12~24시간이 필요합니다.</li>
+            <li><strong>바닥 시공 (장판 0.5일 / 강마루 2~3일)</strong> — 도배 건조 뒤에 깝니다. 강마루는 판재 적응·양생 시간이 포함됩니다.</li>
+            <li><strong>걸레받이·문틀 마감 (0.5일)</strong> — 마루와 벽 경계를 가리고, 문 컷팅이 필요하면 이 단계에서 합니다.</li>
+            <li><strong>시공 후 점검</strong> — 이음매·들뜸은 1~2주 안에 확인하고, 소량의 남은 벽지·마루는 보관합니다.</li>
+          </ol>
+          <p>
+            전용 24평 기준 도배+장판은 도배 2일 + 바닥 1일 + 마감 반나절로 <strong>3~4일</strong>, 도배+강마루는 <strong>5~7일</strong>이 걸립니다.
+            일정에 여유가 없으면 <a href="schedule-planner.html">공사 일정표 생성기</a>에서 부분수리/중간수리 조건으로 날짜를 잡아 보세요.
+            전체 공사비 비교는 <a href="estimate-checker.html">총견적 판독기</a>에서 확인할 수 있습니다.
+          </p>
+
           <h2 id="faq">자주 묻는 질문</h2>
           <div class="faq">
             <details class="qa">
@@ -408,6 +500,29 @@
                 더 사야 합니다. 남은 박스는 1~2년 보관하면 파손 시 보수가 가능합니다.
               </p></div>
             </details>
+            <details class="qa">
+              <summary>전용 24평 도배+장판 비용은 실제로 얼마인가요?</summary>
+              <div class="a"><p>
+                천장까지 포함하면 24평 기준 합지 24롤·실크 19롤, 장판 2.2T는 47m가 필요합니다. 계산기 기준으로
+                <strong>합지+장판 301만원</strong>, <strong>실크+장판 381만원</strong>(자재+품값+철거, 걸레받이·문컷팅·폐기물 제외)입니다.
+                여기에 업체 이윤·부가세와 바탕 퍼티, 가구 이동이 더해지면 실제 견적은 10~20% 높아집니다.
+                실크+강마루로 가면 바닥재만 324만원이라 총액이 553만원이 됩니다.
+              </p></div>
+            </details>
+            <details class="qa">
+              <summary>장판 1.8T·2.2T·3.2T는 어떻게 다른가요?</summary>
+              <div class="a"><p>
+                두께가 올라갈수록 자재비가 오르고, 시공비는 2.2T 이상이면 거의 같습니다. 전용 24평 기준(천장 제외 바닥만)
+                장판 1.8T 123만원, 2.2T 152만원, 3.2T 186만원, 강마루 324만원 선입니다.
+                1.8T는 임대·단기 거주, 2.2T는 자가 아파트 기본, 3.2T는 상가·아이가 있는 집, 강마루는 15년 이상 거주하며 나무 질감을 원할 때 고릅니다.
+              </p></div>
+            </details>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="wallpaper-calculator.html">벽지 소요량 계산기</a>
+            <a class="btn btn-ghost" href="paint-calculator.html">페인트 소요량 계산</a>
+            <a class="btn btn-ghost" href="estimate-checker.html">총견적 판독기</a>
           </div>
 
           <hr>
@@ -427,6 +542,10 @@
             <li><a href="#silk-vs-jipji">합지 vs 실크</a></li>
             <li><a href="#floor">장판 vs 강마루</a></li>
             <li><a href="#hidden-cost">숨은 비용 체크</a></li>
+            <li><a href="#examples">전용면적별 계산 예시</a></li>
+            <li><a href="#thickness">장판 두께 비교</a></li>
+            <li><a href="#extra">추가금 함정</a></li>
+            <li><a href="#process">시공 순서·기간</a></li>
             <li><a href="#self">셀프 도배 판단</a></li>
             <li><a href="#faq">자주 묻는 질문</a></li>
           </ol>
@@ -464,6 +583,7 @@
         <ul>
           <li><a href="estimate-checker.html">총견적 판독기</a></li>
           <li><a href="bathroom-option.html">욕실 옵션 계산기</a></li>
+          <li><a href="window-calculator.html">샷시·창호 교체</a></li>
           <li><a href="schedule-planner.html">공사 일정표</a></li>
           <li><a href="checklist.html">공정별 체크리스트</a></li>
           <li><a href="loan-calculator.html">대출·중개수수료</a></li>
