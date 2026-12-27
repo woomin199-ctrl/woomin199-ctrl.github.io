@@ -474,13 +474,13 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; appe
 
 /* ---------- 가이드 본문 ---------- */
 .guide { padding: 18px 0 10px; }
-.guide-grid { display: grid; gap: 28px; grid-template-columns: 1fr; }
+.guide-grid { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 960px) {
   .guide-grid { grid-template-columns: minmax(0, 1fr) 268px; align-items: start; }
   .toc { position: sticky; top: calc(var(--header-h) + 20px); }
 }
 
-.prose { max-width: 74ch; }
+.prose { max-width: 74ch; min-width: 0; }
 .prose > * + * { margin-top: 14px; }
 .prose h2 {
   margin-top: 40px; padding-top: 6px; scroll-margin-top: calc(var(--header-h) + 16px);
